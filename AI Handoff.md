@@ -29,9 +29,11 @@ here, not into any single agent's private memory.
 
 **Pending Sam actions:**
 - Review the spec.
+- Register a personal Europeana API key before launch (development is unblocked by the
+  shared `api2demo` key, but don't ship depending on it).
 - Not needed for v1, but eventually: request a DPLA key
-  (`curl -XPOST "https://api.dp.la/v2/api_key/<email>"`) and a Smithsonian
-  api.data.gov key. Both are tied to his identity; agents must not request them.
+  (`curl -XPOST "https://api.dp.la/v2/api_key/<email>"`), a Smithsonian api.data.gov key,
+  and an NLI key. All are tied to his identity; **agents must not request them.**
 
 **Open decisions:** none blocking. See "Open questions" at the end of the spec.
 
@@ -54,6 +56,16 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   githubusercontent, 317 MB actual. Fetch it via LFS or media.githubusercontent.com.
 - **The Met's dump is stale** (last pushed 2024-07-31). Cleveland's is current, AIC's is
   from Aug 2025. Approved objects must be re-verified against the live API at build time.
+- **Europeana works without registration** via the shared `api2demo` key and is the richest
+  Judaica source in v1: 3,221 records for `judaica`, **1,073** after
+  `reusability=open&qf=TYPE:IMAGE&media=true`. Treat the demo key as development-only —
+  unknown rate limit, could be withdrawn — and cache aggressively.
+- **Europeana is multilingual; English-only queries make it look empty.** "seder plate" → 1
+  hit, titled *Seder-Teller*. "oil lamp" → *Λυχνάρι*. Concept label sets must carry German,
+  Dutch, Polish, and French terms. If a Europeana query returns near-zero, suspect the
+  labels before concluding the holdings are thin.
+- **NLI returns 403 without a registered key.** Deferred to v2; its depth is manuscripts and
+  printed books, which v1 doesn't cover.
 - **Rights are default-deny at ingest.** CC0 and Public Domain Mark only. Ambiguous rights
   are rejected, never flagged-and-shipped — this site republishes images publicly.
 - **`open-museum-mcp` is a curation aid, never a build dependency.** It's a query-time
@@ -88,3 +100,24 @@ probe results for Met/Cleveland/AIC only; Europeana, NLI, DPLA, and Smithsonian 
 **Do not redo:** the API probes listed under Gotchas, or the Wikidata join investigation.
 
 **Next:** Sam reviews the spec, then write the implementation plan.
+
+### 2026-07-24 — Europeana added to v1 (Claude)
+
+Sam challenged the decision to defer NLI and Europeana past v1. That decision had rested on
+an assumption rather than a measurement, so it got measured.
+
+**Outcome:** Europeana moved into v1, NLI stayed in v2. Europeana needs no registration and
+yields 1,073 openly-licensed Judaica images — more than the Met's whole Judaica
+classification — and its native `reusability=open` filter maps onto the rights gate at
+essentially no integration cost. NLI needs a registered key and serves the manuscript layer
+v1 doesn't include.
+
+**Landmine found:** Europeana is multilingual, and English-only queries undercount it
+severely (see Gotchas). The concept schema gained a `labels_eu` field for continental terms.
+
+**Verification status:** counts are from live API calls this session. The 1,073 records were
+**counted, not inspected** — relevance and image quality are unverified. Per-concept English
+queries returned thin numbers (hanukkah lamp 7, seder plate 1), which is believed to be the
+multilingual undercount rather than genuine scarcity, but that belief is **untested**.
+
+**Do not redo:** the Europeana filter-count probes or the NLI 403 check.

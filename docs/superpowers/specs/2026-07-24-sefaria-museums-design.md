@@ -56,6 +56,15 @@ These were verified by direct API probes on 2026-07-24, not assumed.
    `enNliLink` — a lead toward the richest Hebrew-source holdings.
 8. **Bulk dumps exist and are the right ingestion path.** `MetObjects.csv` is a Git LFS
    pointer to a 317 MB file; Cleveland and AIC both publish maintained dumps.
+9. **Europeana needs no registration and is the strongest Judaica source available.** The
+   `api2demo` key works; `query=judaica` returns 3,221 records, and **1,073** survive
+   `reusability=open` + `TYPE:IMAGE` + `media=true` — more openly-reusable Judaica imagery
+   than the Met's entire Judaica classification. Its native `reusability=open` parameter
+   maps directly onto the rights gate.
+10. **Europeana is multilingual and English-only queries badly undercount it.** "seder
+    plate" returned 1 result, titled *Seder-Teller*; "oil lamp" surfaced *Λυχνάρι*. Label
+    sets need German, Dutch, Polish, and French terms alongside English and Hebrew.
+11. **NLI requires a registered key** — `api.nli.org.il` returns 403 without one.
 
 ## Architecture
 
@@ -90,14 +99,17 @@ current IIIF image URLs at build time.
 slug            oil-lamp
 labels_en       oil lamp, lamp, ner
 labels_he       נר, מנורה
+labels_eu       Öllampe, olielamp, lampka oliwna, lampe à huile, λυχνάρι
 sefaria_topics  [oil-lamp, shabbat-candles]
 aat             300037588
 layers          [biblical-world, ritual-object]
 portions        [Terumah, Tetzaveh, Emor]
 ```
 
-`labels_*` is a query set, not a display name — finding 4 above is why. `portions` is what
-makes the Gallery a filter rather than a second pipeline.
+`labels_*` is a query set, not a display name — finding 4 is why. `labels_eu` carries the
+continental-European terms Europeana actually indexes under, per finding 10; without it
+Europeana looks empty when it isn't. `portions` is what makes the Gallery a filter rather
+than a second pipeline.
 
 Concepts are seeded from Sefaria's topic list (filtered to concrete topics with meaningful
 `numSources`), proposed in batches, and accepted or cut by hand. The spine is built
@@ -134,9 +146,19 @@ Chosen by which layer they serve, not by API quality.
 | Manuscripts | NLI, Europeana, IIIF libraries; joins to Sefaria's own manuscripts endpoint |
 | Jewish-subject fine art | AIC, NGA, Rijksmuseum, Harvard |
 
-**Build order:** Met + Cleveland + AIC first (no keys, real dumps, two layers covered).
-Then Smithsonian and DPLA once keys are obtained. Europeana and NLI last — highest Judaica
-value, most integration work.
+**Build order:** Met + Cleveland + AIC + **Europeana** in v1. The first three need no keys
+and ship as bulk dumps; Europeana needs no registration (`api2demo`) and is queried live
+with caching rather than dumped. Together they cover the biblical-world, ritual-object, and
+fine-art layers.
+
+Then Smithsonian and DPLA once keys are obtained. **NLI last** — it requires a registered
+key (finding 11) and its depth is in manuscripts and printed books, a layer v1 does not
+include: real cost, deferred payoff.
+
+**Europeana caveats.** `api2demo` is a shared demo key of unknown rate limit that could be
+throttled or withdrawn; Sam should register a free key of his own before the site depends on
+it, and the pipeline must cache aggressively so a rebuild is not hundreds of live calls.
+Query construction must be multilingual per finding 10.
 
 **Deferred:** Rijksmuseum, Harvard, NGA, Walters. Modest volume against real integration
 cost. Walters returned HTTP 301 and needs a health check before anyone relies on it.
@@ -169,7 +191,7 @@ whole project depends on.
 bridge line written, the design actually good.
 
 Explicitly *not* in v1: the full 150-concept spine, full-text search, filtering across the
-whole atlas, user accounts, any museum source beyond Met/Cleveland/AIC.
+whole atlas, user accounts, any museum source beyond Met / Cleveland / AIC / Europeana.
 
 The spine scales later if the project still holds interest. If it doesn't, v1 is still worth
 having on its own.
@@ -181,7 +203,9 @@ the same object says something different beside a different passage.
 
 ## Open questions
 
-- DPLA and Smithsonian API keys must be requested by Sam directly (tied to his email);
-  neither is needed for v1.
+- DPLA, Smithsonian, and NLI API keys must be requested by Sam directly (tied to his
+  identity); none is needed for v1. A personal Europeana key is wanted before launch but
+  `api2demo` unblocks development now.
 - Walters API health unverified (HTTP 301).
-- Whether Europeana's Judaica holdings justify the integration cost — assess after v1.
+- The 1,073 openly-licensed Europeana Judaica records were counted, not inspected. Relevance
+  and image quality are unverified; the review page is what catches this.
