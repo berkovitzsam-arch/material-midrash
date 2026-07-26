@@ -1,0 +1,14 @@
+{
+  "calendar_items": [
+    {
+      "title": {"en": "Parashat Hashavua", "he": "פרשת השבוע"},
+      "displayValue": {"en": "Eikev", "he": "עקב"},
+      "ref": "Deuteronomy 7:12-11:25"
+    },
+    {
+      "title": {"en": "Haftarah", "he": "הפטרה"},
+      "displayValue": {"en": "Isaiah 49:14-51:3", "he": ""},
+      "ref": "Isaiah 49:14-51:3"
+    }
+  ]
+}

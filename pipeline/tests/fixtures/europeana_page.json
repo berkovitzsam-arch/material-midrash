@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "totalResults": 2,
+  "items": [
+    {
+      "id": "/90402/BK_1970_116",
+      "title": ["Hanukkah Lamp"],
+      "dcDescription": ["Silver Hanukkah lamp, Amsterdam"],
+      "edmIsShownAt": ["https://www.rijksmuseum.nl/en/collection/BK-1970-116"],
+      "edmPreview": ["https://api.europeana.eu/thumbnail/v2/url.json?uri=example"],
+      "rights": ["http://creativecommons.org/publicdomain/mark/1.0/"],
+      "dataProvider": ["Rijksmuseum"],
+      "year": ["1750"],
+      "edmConceptLabel": [{"def": "lamp"}]
+    },
+    {
+      "id": "/111/restricted_item",
+      "title": ["Restricted Menorah"],
+      "edmIsShownAt": ["https://example.test/restricted"],
+      "edmPreview": ["https://example.test/thumb.jpg"],
+      "rights": ["http://rightsstatements.org/vocab/InC/1.0/"],
+      "dataProvider": ["Some Archive"],
+      "year": ["1800"]
+    }
+  ]
+}

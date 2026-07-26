@@ -1,0 +1,35 @@
+{
+  "info": {"total": 2},
+  "data": [
+    {
+      "id": 1335,
+      "accession_number": "1915.501",
+      "share_license_status": "CC0",
+      "title": "Roman Oil Lamp",
+      "creation_date": "100-200",
+      "creation_date_earliest": 100,
+      "creation_date_latest": 200,
+      "culture": ["Roman"],
+      "type": "Ceramic",
+      "technique": "earthenware",
+      "department": "Greek and Roman Art",
+      "url": "https://www.clevelandart.org/art/1915.501",
+      "images": {"web": {"url": "https://openaccess-cdn.clevelandart.org/1915.501/web.jpg"}}
+    },
+    {
+      "id": 9999,
+      "accession_number": "1990.1",
+      "share_license_status": "Copyrighted",
+      "title": "Modern Sculpture",
+      "creation_date": "1990",
+      "creation_date_earliest": 1990,
+      "creation_date_latest": 1990,
+      "culture": ["America"],
+      "type": "Sculpture",
+      "technique": "bronze",
+      "department": "Contemporary Art",
+      "url": "https://www.clevelandart.org/art/1990.1",
+      "images": {"web": {"url": "https://openaccess-cdn.clevelandart.org/1990.1/web.jpg"}}
+    }
+  ]
+}

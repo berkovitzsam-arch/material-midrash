@@ -1,0 +1,42 @@
+{
+  "pagination": {"total": 3, "limit": 2, "current_page": 1, "total_pages": 2},
+  "data": [
+    {
+      "id": 24552,
+      "title": "Pair of Candelabra",
+      "date_display": "c. 1789",
+      "date_start": 1789,
+      "date_end": 1789,
+      "artist_display": "In the manner of Pierre Gouthière",
+      "medium_display": "Bronze and gilding",
+      "classification_title": "candleholder - candelabra",
+      "is_public_domain": true,
+      "image_id": "c5e599d7-bc66-1111-2222-333344445555"
+    },
+    {
+      "id": 59426,
+      "title": "White Crucifixion",
+      "date_display": "1938",
+      "date_start": 1938,
+      "date_end": 1938,
+      "artist_display": "Marc Chagall",
+      "medium_display": "Oil on canvas",
+      "classification_title": "painting",
+      "is_public_domain": false,
+      "image_id": "cefba431-1241-6240-3a92-ffa787e5fa49"
+    },
+    {
+      "id": 70001,
+      "title": "Object Without Image",
+      "date_display": "1900",
+      "date_start": 1900,
+      "date_end": 1900,
+      "artist_display": "Unknown",
+      "medium_display": "Wood",
+      "classification_title": "sculpture",
+      "is_public_domain": true,
+      "image_id": null
+    }
+  ],
+  "config": {"iiif_url": "https://www.artic.edu/iiif/2"}
+}

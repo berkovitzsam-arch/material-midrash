@@ -1,0 +1,10 @@
+{
+  "slug": "menorah",
+  "titles": [
+    {"text": "Chanukkiah", "lang": "en", "primary": true},
+    {"text": "חנוכיה", "lang": "he", "primary": true},
+    {"text": "Chanukkah Menorah", "lang": "en"},
+    {"text": "Candelabras", "lang": "en"},
+    {"text": "#Menorah", "lang": "en"}
+  ]
+}

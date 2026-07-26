@@ -1,0 +1,20 @@
+{
+  "ref": "Exodus 25:31",
+  "heRef": "שמות כ״ה:ל״א",
+  "versions": [
+    {
+      "language": "en",
+      "actualLanguage": "en",
+      "versionTitle": "THE JPS TANAKH: Gender-Sensitive Edition",
+      "license": "CC-BY-NC",
+      "text": "You shall make a lampstand of pure gold; the lampstand shall be made of hammered work."
+    },
+    {
+      "language": "he",
+      "actualLanguage": "he",
+      "versionTitle": "Miqra according to the Masorah",
+      "license": "CC-BY-SA",
+      "text": "וְעָשִׂ֥יתָ מְנֹרַ֖ת זָהָ֣ב טָה֑וֹר<sup class=\"footnote-marker\">*</sup><i class=\"footnote\">note</i> מִקְשָׁ֞ה"
+    }
+  ]
+}
