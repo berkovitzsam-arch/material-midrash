@@ -31,7 +31,14 @@ here, not into any single agent's private memory.
 | Atlas spec | Written and approved |
 | Atlas plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
 | Bridge spec | Written, pending Sam's review |
-| Bridge plan | Not started |
+| Bridge plan | Written: `docs/superpowers/plans/2026-07-24-bridge-layer.md`, 9 tasks |
+| Atlas pipeline | **Built and tested**, 137 tests passing |
+| Museum ingest | Met 104,545 objects · Cleveland 41,432 · AIC in progress |
+| Concept spine | 12 concepts, all AAT ids verified against live Getty |
+| Review page | Built, not yet used |
+| Astro site | Built, renders from `site/src/data/pairings.json` |
+| Bridge layer | Vocabulary + normalization + claim store built; Path A/B not started |
+| Curation | **Not done — this is Sam's call** |
 | Ingest pipeline | Not started |
 | Concept spine (`concepts.json`) | Not started |
 | Review page | Not started |
@@ -92,6 +99,20 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
 - **Keyless and working:** OpenAlex (email param), Crossref, Unpaywall (email param),
   OpenCitations, Getty SPARQL, Pleiades. **Key required:** Semantic Scholar (429 without),
   CORE (also timed out), NLI/RAMBI.
+- **Getty SPARQL: use `luc:term`, never a FILTER over labels.** A `FILTER(LCASE(STR(?label))
+  = "...")` across all of AAT returns Getty's own 499 timeout on common words like
+  "candelabrum". `luc:term` hits their Lucene index and is fast. `getty.lookup` swallows
+  transport errors and returns `[]` so one slow term cannot abort a spine check.
+- **Every hand-written AAT id was wrong.** All eleven. Menorah pointed at a non-menorah,
+  shofar at "horn weights", creation at "creation date description". They are now verified —
+  do not hand-write an AAT id again; run `bridge/verify_spine.py`.
+- **SQLite allows one writer.** Never run two `cli ingest` commands at once; the second
+  dies with "database is locked". Ingest sources sequentially.
+- **Contentless FTS5 tables (`content=''`) reject DELETE**, which breaks re-ingest. The
+  `objects_fts` table is deliberately a regular FTS5 table. Don't "optimize" it back.
+- **`python -m pipeline.cli` needs the package installed** (`pip install -e ./pipeline`).
+  pytest works without it via `pythonpath` in pyproject.toml, so tests passing does not
+  mean the CLI will run.
 - **Rights are default-deny at ingest.** CC0 and Public Domain Mark only. Ambiguous rights
   are rejected, never flagged-and-shipped — this site republishes images publicly.
 - **`open-museum-mcp` is a curation aid, never a build dependency.** It's a query-time
@@ -211,3 +232,38 @@ taxonomy, and the coverage-reporting design are all **untested proposals**.
 
 **Do not redo:** the OpenAlex/Crossref/Semantic Scholar/CORE/Unpaywall/OpenCitations/Getty/
 Pleiades probes, or the Sperber coverage test.
+
+### 2026-07-26 — Atlas built and ingested (Claude, unattended)
+
+Sam asked for the Atlas plan updated with provenance, the Bridge plan written, and then to
+keep going on judgment while he was out.
+
+**Plans:** the Atlas plan now captures `link_type` and citation during review (three keys
+on the review page instead of a yes/no), and the build raises `UnsupportedClaimError` rather
+than rendering a `direct`/`contextual` pairing with no citation. `bridges.json` was replaced
+by the Bridge's `claims.json` contract, so the two subsystems now meet at one file. The
+Bridge plan is nine TDD tasks, normalization layer first.
+
+**Built and tested (137 tests passing):** the whole Atlas pipeline — object model, SQLite
+with FTS5, rights gate, adapters for Met/Cleveland/AIC/Europeana, Sefaria client, concept
+spine, candidate scoring, build step — plus the review page, the Astro site, and the
+Bridge's vocabulary, normalization, facet-search, and claim-store modules.
+
+**Ingested for real:** Met 104,545 objects (317 MB dump), Cleveland 41,432, AIC running.
+
+**Landmines found while building, all now in Gotchas:** contentless FTS5 rejects DELETE
+(caught by a test on the second commit); concurrent ingests deadlock SQLite; Getty's
+FILTER query 499s and needs `luc:term`; and **every one of the eleven hand-written AAT ids
+was wrong**, which is exactly why the verifier was worth writing.
+
+**Deviation from the plans:** `start_year`/`end_year` were added to the object model up
+front rather than in Bridge Task 5, to avoid a schema migration mid-build. Cleveland and
+AIC get date parsing the Atlas plan didn't specify, because faceted search needs it.
+
+**Verification status:** 137 tests pass — real, run, and green. The **curation pass has not
+been done**, so the site currently builds with zero approved pairings. Nothing about the
+quality of the actual pairings has been verified by anyone, because that is Sam's call, not
+Claude's: approving a pairing is a decision to publish someone's image on a public site.
+
+**Not done, deliberately:** no deployment anywhere, no API keys requested, no approvals
+made.
