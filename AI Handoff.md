@@ -18,8 +18,8 @@ here, not into any single agent's private memory.
 
 | Component | Status |
 |---|---|
-| Design spec | Written and approved in conversation, awaiting Sam's read-through |
-| Implementation plan | Not started |
+| Design spec | Written and approved |
+| Implementation plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
 | Ingest pipeline | Not started |
 | Concept spine (`concepts.json`) | Not started |
 | Review page | Not started |
@@ -121,3 +121,31 @@ queries returned thin numbers (hanukkah lamp 7, seder plate 1), which is believe
 multilingual undercount rather than genuine scarcity, but that belief is **untested**.
 
 **Do not redo:** the Europeana filter-count probes or the NLI 403 check.
+
+### 2026-07-24 — Implementation plan written (Claude)
+
+Wrote `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`: 15 TDD tasks from empty
+repo to deployed site. Verified every endpoint the plan depends on before writing it, so
+the URLs, field names, and CSV columns in it are real rather than remembered.
+
+**New findings, now in Gotchas:** the Met CSV carries `Tags AAT URL` and
+`Object Wikidata URL` columns — the semantic join exists on the *museum* side even though
+Sefaria has none, so AAT matches are scored higher than any keyword match. Sefaria text
+versions are CC-BY-NC (JPS English) and CC-BY-SA (Masoretic Hebrew), not CC0, which
+constrains the site to non-commercial use and requires per-passage attribution.
+
+**Defect caught in self-review, worth knowing about:** the Met dump has no image column,
+so Met objects would have been rejected by the "no image" rule and the Judaica layer would
+have silently produced zero candidates. The plan now hydrates Met images from the live API
+*after* scoring, which doubles as the spec's required re-verification against the stale
+dump.
+
+**Deliberate deviation from the spec:** Cleveland and AIC are read through paginated APIs
+rather than bulk dumps. Only the Met's dump path was verified; theirs were not, and the
+HTTP cache makes crawling cheap enough that guessing at dump filenames wasn't worth it.
+
+**Verification status:** the plan is **entirely unexecuted**. No code has been written and
+no test has been run. Test counts stated in the plan's expected output are derived by
+counting test functions, not by running pytest.
+
+**Next:** execute the plan task by task.
