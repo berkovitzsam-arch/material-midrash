@@ -1,0 +1,87 @@
+---
+const { concept } = Astro.props;
+const lead = concept.objects[0];
+const rest = concept.objects.slice(1);
+
+// What the reader is being told about the strength of the connection.
+// Stated plainly, because "these two look alike" and "a scholar argued this"
+// are very different claims and the site should never blur them.
+const LINK_LABELS = {
+  direct: 'A scholar discusses this text and this object',
+  contextual: 'A scholar connects this text to this kind of object',
+  parallel: 'Visual parallel — no scholarly claim',
+};
+---
+<article class="card">
+  <figure>
+    <img src={lead.image_url} alt={lead.title} loading="lazy" />
+  </figure>
+  <div class="body">
+    <h2>{concept.display_en} <span class="he">{concept.display_he}</span></h2>
+    <p class="hook">
+      {lead.assertion
+        ? lead.assertion
+        : `${lead.title}${lead.date_display ? `, ${lead.date_display}` : ''}`}
+      {concept.objects.length > 1 ? ` · ${concept.objects.length} objects` : ''}
+    </p>
+
+    <p class={`link-type link-${lead.link_type}`}>
+      {LINK_LABELS[lead.link_type]}
+    </p>
+
+    <div class="layers">
+      {concept.layers.map((layer) => <span class="layer">{layer.replace('-', ' ')}</span>)}
+    </div>
+
+    <details>
+      <summary>Read the source and see every object</summary>
+
+      {concept.passages.map((passage) => (
+        <div class="passage">
+          <div class="ref">{passage.ref} · {passage.he_ref}</div>
+          <p class="he">{passage.hebrew}</p>
+          <p>{passage.english}</p>
+          <p class="attribution">
+            Hebrew: {passage.hebrew_version} ({passage.hebrew_license}).
+            English: {passage.english_version} ({passage.english_license}).
+            Courtesy of <a href="https://www.sefaria.org">Sefaria</a>.
+          </p>
+        </div>
+      ))}
+
+      {rest.map((obj) => (
+        <div class="passage">
+          <img src={obj.image_url} alt={obj.title} loading="lazy" />
+          <div class="object-meta">
+            <strong>{obj.title}</strong><br />
+            {obj.assertion ? <><em>{obj.assertion}</em><br /></> : null}
+            <span class={`link-type link-${obj.link_type}`}>
+              {LINK_LABELS[obj.link_type]}
+            </span><br />
+            {obj.citation_display ? <>{obj.citation_display}<br /></> : null}
+            {[obj.date_display, obj.culture, obj.medium].filter(Boolean).join(' · ')}<br />
+            <a href={obj.page_url} target="_blank" rel="noopener">
+              {obj.source} ↗
+            </a> · {obj.rights}
+          </div>
+        </div>
+      ))}
+
+      <p class="object-meta">
+        <a href={lead.page_url} target="_blank" rel="noopener">
+          {lead.title} at {lead.source} ↗
+        </a> · {lead.rights}
+      </p>
+
+      {lead.citation_display ? (
+        <p class="citation">
+          {lead.citation_url ? (
+            <a href={lead.citation_url} target="_blank" rel="noopener">
+              {lead.citation_display}
+            </a>
+          ) : lead.citation_display}
+        </p>
+      ) : null}
+    </details>
+  </div>
+</article>

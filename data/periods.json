@@ -1,0 +1,22 @@
+[
+  {"slug": "sasanian", "label": "Sasanian", "start_year": 224, "end_year": 651,
+   "aliases": ["Sassanian", "Sassanid", "Sasanid", "Sasanian Persia", "Sasanian Empire"]},
+  {"slug": "parthian", "label": "Parthian", "start_year": -247, "end_year": 224,
+   "aliases": ["Arsacid"]},
+  {"slug": "achaemenid", "label": "Achaemenid", "start_year": -550, "end_year": -330,
+   "aliases": ["Persian Empire"]},
+  {"slug": "hellenistic", "label": "Hellenistic", "start_year": -323, "end_year": -31,
+   "aliases": ["Seleucid", "Ptolemaic"]},
+  {"slug": "roman", "label": "Roman", "start_year": -27, "end_year": 476,
+   "aliases": ["Roman Imperial", "Imperial Roman"]},
+  {"slug": "byzantine", "label": "Byzantine", "start_year": 330, "end_year": 1453,
+   "aliases": ["Late Antique", "Eastern Roman"]},
+  {"slug": "second-temple", "label": "Second Temple", "start_year": -516, "end_year": 70,
+   "aliases": ["Herodian", "Hasmonean"]},
+  {"slug": "iron-age", "label": "Iron Age", "start_year": -1200, "end_year": -586,
+   "aliases": ["Israelite", "First Temple"]},
+  {"slug": "neo-assyrian", "label": "Neo-Assyrian", "start_year": -911, "end_year": -609,
+   "aliases": ["Assyrian"]},
+  {"slug": "neo-babylonian", "label": "Neo-Babylonian", "start_year": -626, "end_year": -539,
+   "aliases": ["Babylonian", "Chaldean"]}
+]

@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import PairingCard from '../components/PairingCard.astro';
+import data from '../data/pairings.json';
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sefaria × Museums — an atlas of texts and objects</title>
+  <meta name="description" content="Jewish texts beside the objects they argue about, drawn from open-access museum collections." />
+</head>
+<body>
+  <main>
+    <h1>An atlas of texts and objects</h1>
+    <p class="lede">
+      Jewish texts beside the things they argue about — excavated lamps, ritual
+      silver, and the paintings that reinterpret them. Every object is openly
+      licensed; every passage is credited to its edition.
+    </p>
+    <p class="lede"><a href="/parashah/">This week's portion →</a></p>
+
+    {data.concepts.length === 0 ? (
+      <p class="lede">
+        Nothing has been curated yet. Run the pipeline and approve some pairings
+        through the review page.
+      </p>
+    ) : (
+      <div class="grid">
+        {data.concepts.map((concept) => <PairingCard concept={concept} />)}
+      </div>
+    )}
+
+    <div class="colophon">
+      <p>
+        Texts from <a href="https://www.sefaria.org">Sefaria</a>, under the licenses
+        named on each passage. Objects from the Metropolitan Museum of Art, the
+        Cleveland Museum of Art, the Art Institute of Chicago, and Europeana, each
+        under CC0 or the Public Domain Mark, linked back to its source.
+      </p>
+      <p>
+        Every pairing states how strong its connection is. Most are visual
+        parallels — nobody has claimed a scholarly link between the text and the
+        object. Where a scholar has, the card names them.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

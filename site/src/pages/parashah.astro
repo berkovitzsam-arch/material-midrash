@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import PairingCard from '../components/PairingCard.astro';
+import data from '../data/pairings.json';
+
+const portion = data.current_portion;
+const slugs = data.portions[portion] ?? [];
+const concepts = data.concepts.filter((c) => slugs.includes(c.slug));
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{portion ? `Parashat ${portion}` : 'This week'} — Sefaria × Museums</title>
+</head>
+<body>
+  <main>
+    <p class="lede"><a href="/">← Atlas</a></p>
+    {portion ? <h1>Parashat {portion}</h1> : <h1>This week</h1>}
+
+    {concepts.length > 0 ? (
+      <>
+        <p class="lede">
+          The objects this week's portion argues about, as they survive in
+          museum collections.
+        </p>
+        <div class="grid">
+          {concepts.map((concept) => <PairingCard concept={concept} />)}
+        </div>
+      </>
+    ) : (
+      <p class="lede">
+        No concepts in the atlas cover {portion || 'this portion'} yet — the atlas
+        currently spans three portions out of fifty-four.
+        <a href="/">Browse the whole atlas →</a>
+      </p>
+    )}
+  </main>
+</body>
+</html>
