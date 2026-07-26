@@ -17,6 +17,8 @@
 - **Europeana queries must be multilingual.** English-only queries undercount it severely (`seder plate` → 1 result, titled *Seder-Teller*). Every concept carries a `labels_eu` list.
 - **The `api2demo` Europeana key is development-only.** Read the key from the `EUROPEANA_KEY` environment variable, defaulting to `api2demo`. Never commit a personal key.
 - **Nothing renders unapproved.** The build reads `data/approvals.json`; a pairing absent from it does not appear on the site.
+- **Every approved pairing carries a `link_type`**: `direct` (a named scholar discusses this text *and* this object), `contextual` (a scholar connects the text to this object type or practice; the specific object is our choice), or `parallel` (no scholarly claim — period, place, and material match, offered as a visual parallel). Most v1 pairings are honestly `parallel`, and the card says so. See [the Bridge spec](../specs/2026-07-24-bridge-layer-design.md).
+- **A `direct` or `contextual` pairing must have a citation.** The build fails rather than rendering an unsupported scholarly claim.
 - **v1 scope is 12–15 concepts across 3 Torah portions.** Do not expand the spine. Out of scope: full-text search, atlas-wide filtering, user accounts, NLI, DPLA, Smithsonian.
 
 ## File Structure
@@ -2817,9 +2819,12 @@ git commit -m "feat(pipeline): ingest and candidate-generation CLI"
 
 **Interfaces:**
 - Consumes: `data/candidates.json` (Task 11)
-- Produces: `data/approvals.json` — `{"approved": ["oil-lamp::met:241000", ...], "rejected": [...]}`
+- Produces: `data/approvals.json` —
+  `{"approved": [{"id": "oil-lamp::met:241000", "link_type": "parallel"}, ...], "rejected": ["..."]}`
 
 A single local file, opened from disk, never deployed. It exists because hand-editing approval flags across hundreds of noisy candidates is where this project would quietly die.
+
+Approving now records **what kind of link this is**, not just that it passed. The keys are `1` parallel, `2` contextual, `3` direct — approving with a number instead of `y` sets the type. Plain `y` means `parallel`, which is the honest default for a match found by label similarity.
 
 - [ ] **Step 1: Write the review page**
 
@@ -2862,10 +2867,19 @@ A single local file, opened from disk, never deployed. It exists because hand-ed
     <div><a id="page" target="_blank" rel="noopener">View at museum ↗</a><br>
          <span id="rights"></span></div>
   </div>
-  <button data-verdict="approve">Approve <kbd>y</kbd></button>
+  <button data-verdict="parallel">Parallel <kbd>1</kbd></button>
+  <button data-verdict="contextual">Contextual <kbd>2</kbd></button>
+  <button data-verdict="direct">Direct <kbd>3</kbd></button>
   <button data-verdict="reject">Reject <kbd>n</kbd></button>
   <button data-verdict="skip">Skip <kbd>?</kbd></button>
   <button id="download">Download approvals.json</button>
+  <p class="reasons">
+    <strong>parallel</strong> — looks alike, nobody claimed a link ·
+    <strong>contextual</strong> — a scholar connects this text to this kind of object ·
+    <strong>direct</strong> — a scholar discusses this text and this object.
+    Contextual and direct need a citation added to <code>data/claims.json</code>,
+    or the build will refuse them.
+  </p>
 </main>
 <script>
 let items = [], index = 0;
@@ -2896,10 +2910,12 @@ function render() {
   $('rights').textContent = it.object.rights;
 }
 
+const LINK_TYPES = ['parallel', 'contextual', 'direct'];
+
 function verdict(kind) {
   if (index >= items.length) return;
   const id = items[index].id;
-  if (kind === 'approve') approved.push(id);
+  if (LINK_TYPES.includes(kind)) approved.push({ id, link_type: kind });
   if (kind === 'reject') rejected.push(id);
   index++;
   render();
@@ -2919,7 +2935,9 @@ document.addEventListener('drop', e => {
   e.dataTransfer.files[0].text().then(load);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'y') verdict('approve');
+  if (e.key === '1' || e.key === 'y') verdict('parallel');
+  if (e.key === '2') verdict('contextual');
+  if (e.key === '3') verdict('direct');
   if (e.key === 'n') verdict('reject');
   if (e.key === '?' || e.key === 's') verdict('skip');
 });
@@ -2949,11 +2967,16 @@ Local curation UI. Never deployed.
 1. Generate candidates: `cd pipeline && python -m pipeline.cli candidates`
 2. Open `review/index.html` in a browser
 3. Drag `data/candidates.json` onto the page
-4. Judge with `y` (approve), `n` (reject), `?` (skip)
+4. Judge with `1` parallel, `2` contextual, `3` direct, `n` reject, `?` skip
 5. Click **Download approvals.json** and save it over `data/approvals.json`
 
 Approving is a publishing decision: the image goes on a public site under the
 rights shown on the card. When unsure, skip.
+
+Choosing `2` or `3` is a scholarly claim, not a vibe. It means you can name the
+scholar and the work — add them to `data/claims.json` keyed by the pairing id, or
+the build will refuse to render the pairing. `1` (parallel) is the honest label for
+anything found by label matching, which is most of what the pipeline proposes.
 ```
 
 - [ ] **Step 2: Review candidates for real**
@@ -2981,13 +3004,26 @@ git commit -m "feat(review): local curation page and first approvals"
 **Interfaces:**
 - Consumes: `data/approvals.json` (Task 12), `data/candidates.json` (Task 11), `sefaria.fetch_passage` (Task 8), `concepts.load` (Task 9)
 - Produces:
-  - `build.build_payload(candidate_entries, approvals, spine, passages, bridges=None) -> dict` — the exact shape `site/src/data/pairings.json` takes
+  - `build.build_payload(candidate_entries, approvals, spine, passages, claims=None) -> dict` — the exact shape `site/src/data/pairings.json` takes
+  - `build.UnsupportedClaimError` — raised when a `direct` or `contextual` pairing has no citation
   - `cli.cmd_build(args) -> int`
-  - `data/bridges.json` — `{"<pairing id>": "one-line bridge text", ...}`
+  - `data/claims.json` — the Bridge layer's output contract
 
 The site reads only this file. Anything absent from `approvals["approved"]` never reaches it.
 
-**Bridge text** lives in `data/bridges.json`, keyed by the same pairing id the review page emits, because the same object says something different beside a different passage. A pairing with no bridge line falls back to the object's title and date — the card still works, it is just less interesting.
+**`data/claims.json`** is keyed by pairing id and is where scholarship lives. It is written by hand in v1 and by the Bridge layer later — the Atlas does not care which:
+
+```json
+{
+  "oil-lamp::met:241000": {
+    "assertion": "The wick the Mishnah forbids, in the clay it was actually burned in.",
+    "citation_display": "",
+    "citation_url": ""
+  }
+}
+```
+
+`assertion` doubles as the card's hook. A `parallel` pairing may have an assertion with no citation, or nothing at all — it falls back to the object's title and date. A `direct` or `contextual` pairing **must** have a `citation_display`, and the build raises `UnsupportedClaimError` if it doesn't, because rendering an unattributed scholarly claim is the one failure mode that would make this project dishonest rather than merely incomplete.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -3050,10 +3086,13 @@ def passages():
     )}
 
 
+def approve(link_type="parallel", pairing_id="oil-lamp::met:241000"):
+    return {"approved": [{"id": pairing_id, "link_type": link_type}], "rejected": []}
+
+
 def test_only_approved_pairings_appear():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
     )
     objects = payload["concepts"][0]["objects"]
     assert len(objects) == 1
@@ -3069,8 +3108,7 @@ def test_concept_with_no_approvals_is_dropped():
 
 def test_passages_carry_versions_and_licenses_for_attribution():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
     )
     passage = payload["concepts"][0]["passages"][0]
     assert passage["hebrew"] == "וְאַתָּה תְּצַוֶּה"
@@ -3081,37 +3119,86 @@ def test_passages_carry_versions_and_licenses_for_attribution():
 
 def test_portions_index_maps_portion_to_concept_slugs():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
     )
     assert payload["portions"]["Terumah"] == ["oil-lamp"]
 
 
 def test_layers_are_carried_for_card_grouping():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
     )
     assert payload["concepts"][0]["layers"] == ["biblical-world", "ritual-object"]
 
 
-def test_bridge_text_is_attached_to_its_pairing():
+def test_link_type_is_carried_onto_the_object():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
-        bridges={"oil-lamp::met:241000": "The wick the Mishnah forbids, in clay."},
+        candidate_entries(), approve("parallel"), spine(), passages(),
     )
-    assert payload["concepts"][0]["objects"][0]["bridge"] == \
-        "The wick the Mishnah forbids, in clay."
+    assert payload["concepts"][0]["objects"][0]["link_type"] == "parallel"
 
 
-def test_missing_bridge_text_is_empty_not_absent():
+def test_assertion_is_attached_from_claims():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
+        claims={"oil-lamp::met:241000": {
+            "assertion": "The wick the Mishnah forbids, in clay.",
+            "citation_display": "", "citation_url": "",
+        }},
     )
-    assert payload["concepts"][0]["objects"][0]["bridge"] == ""
+    obj = payload["concepts"][0]["objects"][0]
+    assert obj["assertion"] == "The wick the Mishnah forbids, in clay."
+    assert obj["citation_display"] == ""
+
+
+def test_missing_claim_yields_empty_strings_not_absent_keys():
+    payload = build.build_payload(
+        candidate_entries(), approve(), spine(), passages(),
+    )
+    obj = payload["concepts"][0]["objects"][0]
+    assert obj["assertion"] == ""
+    assert obj["citation_display"] == ""
+    assert obj["citation_url"] == ""
+
+
+def test_contextual_pairing_without_citation_is_refused():
+    """Rendering an unattributed scholarly claim is the one unacceptable failure."""
+    with pytest.raises(build.UnsupportedClaimError) as excinfo:
+        build.build_payload(
+            candidate_entries(), approve("contextual"), spine(), passages(),
+        )
+    assert "oil-lamp::met:241000" in str(excinfo.value)
+
+
+def test_direct_pairing_without_citation_is_refused():
+    with pytest.raises(build.UnsupportedClaimError):
+        build.build_payload(
+            candidate_entries(), approve("direct"), spine(), passages(),
+        )
+
+
+def test_contextual_pairing_with_citation_is_allowed():
+    payload = build.build_payload(
+        candidate_entries(), approve("contextual"), spine(), passages(),
+        claims={"oil-lamp::met:241000": {
+            "assertion": "Sasanian silver marked status.",
+            "citation_display": "Daniel Sperber, Persica 5 (1970-71): 103-105.",
+            "citation_url": "",
+        }},
+    )
+    obj = payload["concepts"][0]["objects"][0]
+    assert obj["link_type"] == "contextual"
+    assert obj["citation_display"].startswith("Daniel Sperber")
+
+
+def test_parallel_pairing_needs_no_citation():
+    payload = build.build_payload(
+        candidate_entries(), approve("parallel"), spine(), passages(),
+    )
+    assert payload["concepts"][0]["objects"][0]["link_type"] == "parallel"
 ```
+
+The test module needs `import pytest` at the top.
 
 - [ ] **Step 2: Run the test to verify it fails**
 
@@ -3125,11 +3212,19 @@ Expected: FAIL — `ModuleNotFoundError: No module named 'pipeline.build'`
 ```python
 """Compile approved pairings into the single JSON file the site reads.
 
-Nothing absent from approvals["approved"] reaches this output.
+Nothing absent from approvals["approved"] reaches this output, and nothing
+claiming scholarly support reaches it without a citation.
 """
 
 from pipeline.concepts import Concept
 from pipeline.sefaria import Passage
+
+#: Link types that assert a scholar said something, and therefore need a citation.
+SCHOLARLY_LINK_TYPES = frozenset({"direct", "contextual"})
+
+
+class UnsupportedClaimError(Exception):
+    """A pairing claims scholarly support but carries no citation."""
 
 
 def _passage_dict(passage: Passage) -> dict:
@@ -3150,17 +3245,35 @@ def build_payload(
     approvals: dict,
     spine: list[Concept],
     passages: dict[str, Passage],
-    bridges: dict[str, str] | None = None,
+    claims: dict[str, dict] | None = None,
 ) -> dict:
-    approved_ids = set(approvals.get("approved", []))
-    bridges = bridges or {}
+    claims = claims or {}
+    link_types = {
+        entry["id"]: entry.get("link_type", "parallel")
+        for entry in approvals.get("approved", [])
+    }
     by_concept: dict[str, list[dict]] = {}
 
     for entry in candidate_entries:
-        if entry["id"] not in approved_ids:
+        pairing_id = entry["id"]
+        if pairing_id not in link_types:
             continue
+
+        link_type = link_types[pairing_id]
+        claim = claims.get(pairing_id, {})
+        citation = claim.get("citation_display", "")
+
+        if link_type in SCHOLARLY_LINK_TYPES and not citation:
+            raise UnsupportedClaimError(
+                f"{pairing_id} is marked '{link_type}' but has no citation_display "
+                f"in claims.json. Add the citation or downgrade it to 'parallel'."
+            )
+
         obj = dict(entry["object"])
-        obj["bridge"] = bridges.get(entry["id"], "")
+        obj["link_type"] = link_type
+        obj["assertion"] = claim.get("assertion", "")
+        obj["citation_display"] = citation
+        obj["citation_url"] = claim.get("citation_url", "")
         by_concept.setdefault(entry["concept"]["slug"], []).append(obj)
 
     concepts_payload = []
@@ -3195,11 +3308,11 @@ In `pipeline/src/pipeline/cli.py`, add after the `CANDIDATES_PATH` definition:
 
 ```python
 APPROVALS_PATH = DATA_DIR / "approvals.json"
-BRIDGES_PATH = DATA_DIR / "bridges.json"
+CLAIMS_PATH = DATA_DIR / "claims.json"
 SITE_DATA_PATH = REPO_ROOT / "site" / "src" / "data" / "pairings.json"
 ```
 
-Create `data/bridges.json` with an empty object so the first build works:
+Create `data/claims.json` with an empty object so the first build works:
 
 ```json
 {}
@@ -3215,7 +3328,7 @@ def cmd_build(args) -> int:
     spine = concepts_mod.load(CONCEPTS_PATH)
     candidate_entries = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8"))
     approvals = json.loads(APPROVALS_PATH.read_text(encoding="utf-8"))
-    bridges = json.loads(BRIDGES_PATH.read_text(encoding="utf-8"))
+    claims = json.loads(CLAIMS_PATH.read_text(encoding="utf-8"))
 
     passages = {}
     for concept in spine:
@@ -3224,7 +3337,7 @@ def cmd_build(args) -> int:
                 passages[ref] = sefaria.fetch_passage(ref, CACHE_DIR)
 
     payload = build_mod.build_payload(
-        candidate_entries, approvals, spine, passages, bridges=bridges
+        candidate_entries, approvals, spine, passages, claims=claims
     )
     SITE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     SITE_DATA_PATH.write_text(
@@ -3257,22 +3370,25 @@ cd pipeline && python -m pipeline.cli build
 
 Expected: `site/src/data/pairings.json` exists, reporting 3 portions.
 
-- [ ] **Step 7: Write bridge text**
+- [ ] **Step 7: Write the assertions**
 
-For each approved pairing in `site/src/data/pairings.json`, add a one-line entry to
-`data/bridges.json` keyed by its pairing id. One sentence, concrete, saying what this
-object has to do with this passage — not a caption of the object.
+For each approved pairing, add an entry to `data/claims.json` keyed by its pairing id.
+The `assertion` is one concrete sentence saying what this object has to do with this
+passage — not a caption of the object.
 
 Good: `"The wick the Mishnah forbids, in the clay it was actually burned in."`
 Bad: `"A Roman terracotta oil lamp from the 1st century."`
+
+Any pairing approved as `contextual` or `direct` also needs `citation_display`, naming
+the scholar and work. The build refuses it otherwise — that refusal is the feature.
 
 Then rerun `python -m pipeline.cli build` to fold them in.
 
 - [ ] **Step 8: Commit**
 
 ```bash
-git add pipeline/src/pipeline/build.py pipeline/src/pipeline/cli.py pipeline/tests/test_build.py data/bridges.json site/src/data/pairings.json
-git commit -m "feat(pipeline): compile approved pairings and bridge text into site JSON"
+git add pipeline/src/pipeline/build.py pipeline/src/pipeline/cli.py pipeline/tests/test_build.py data/claims.json site/src/data/pairings.json
+git commit -m "feat(pipeline): compile approved pairings and claims into site JSON"
 ```
 
 ---
@@ -3410,6 +3526,20 @@ summary { cursor: pointer; font-family: system-ui, sans-serif; font-size: .85rem
 
 .object-meta { font-family: system-ui, sans-serif; font-size: .82rem;
                color: var(--muted); }
+
+.link-type {
+  font-family: system-ui, sans-serif;
+  font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+  margin-top: .9rem; color: var(--muted);
+}
+.link-type::before { content: '— '; }
+.link-direct, .link-contextual { color: var(--accent); }
+
+.citation {
+  font-family: system-ui, sans-serif; font-size: .78rem;
+  color: var(--muted); border-left: 2px solid var(--accent);
+  padding-left: .8rem; margin-top: 1.2rem;
+}
 ```
 
 - [ ] **Step 3: Write the card component**
@@ -3421,6 +3551,15 @@ summary { cursor: pointer; font-family: system-ui, sans-serif; font-size: .85rem
 const { concept } = Astro.props;
 const lead = concept.objects[0];
 const rest = concept.objects.slice(1);
+
+// What the reader is being told about the strength of the connection.
+// Stated plainly, because "these two look alike" and "a scholar argued this"
+// are very different claims and the site should never blur them.
+const LINK_LABELS = {
+  direct: 'A scholar discusses this text and this object',
+  contextual: 'A scholar connects this text to this kind of object',
+  parallel: 'Visual parallel — no scholarly claim',
+};
 ---
 <article class="card">
   <figure>
@@ -3429,10 +3568,14 @@ const rest = concept.objects.slice(1);
   <div class="body">
     <h2>{concept.display_en} <span class="he">{concept.display_he}</span></h2>
     <p class="hook">
-      {lead.bridge
-        ? lead.bridge
+      {lead.assertion
+        ? lead.assertion
         : `${lead.title}${lead.date_display ? `, ${lead.date_display}` : ''}`}
       {concept.objects.length > 1 ? ` · ${concept.objects.length} objects` : ''}
+    </p>
+
+    <p class={`link-type link-${lead.link_type}`}>
+      {LINK_LABELS[lead.link_type]}
     </p>
 
     <div class="layers">
@@ -3460,7 +3603,11 @@ const rest = concept.objects.slice(1);
           <img src={obj.image_url} alt={obj.title} loading="lazy" />
           <div class="object-meta">
             <strong>{obj.title}</strong><br />
-            {obj.bridge ? <><em>{obj.bridge}</em><br /></> : null}
+            {obj.assertion ? <><em>{obj.assertion}</em><br /></> : null}
+            <span class={`link-type link-${obj.link_type}`}>
+              {LINK_LABELS[obj.link_type]}
+            </span><br />
+            {obj.citation_display ? <>{obj.citation_display}<br /></> : null}
             {[obj.date_display, obj.culture, obj.medium].filter(Boolean).join(' · ')}<br />
             <a href={obj.page_url} target="_blank" rel="noopener">
               {obj.source} ↗
@@ -3474,6 +3621,16 @@ const rest = concept.objects.slice(1);
           {lead.title} at {lead.source} ↗
         </a> · {lead.rights}
       </p>
+
+      {lead.citation_display ? (
+        <p class="citation">
+          {lead.citation_url ? (
+            <a href={lead.citation_url} target="_blank" rel="noopener">
+              {lead.citation_display}
+            </a>
+          ) : lead.citation_display}
+        </p>
+      ) : null}
     </details>
   </div>
 </article>
@@ -3585,16 +3742,15 @@ Append to `pipeline/tests/test_build.py`:
 ```python
 def test_current_portion_is_recorded_when_known():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(), current_portion="Terumah",
+        candidate_entries(), approve(), spine(), passages(),
+        current_portion="Terumah",
     )
     assert payload["current_portion"] == "Terumah"
 
 
 def test_current_portion_defaults_to_empty():
     payload = build.build_payload(
-        candidate_entries(), {"approved": ["oil-lamp::met:241000"], "rejected": []},
-        spine(), passages(),
+        candidate_entries(), approve(), spine(), passages(),
     )
     assert payload["current_portion"] == ""
 ```
@@ -3614,7 +3770,7 @@ def build_payload(
     approvals: dict,
     spine: list[Concept],
     passages: dict[str, Passage],
-    bridges: dict[str, str] | None = None,
+    claims: dict[str, dict] | None = None,
     current_portion: str = "",
 ) -> dict:
 ```
@@ -3633,7 +3789,7 @@ In `cmd_build` in `pipeline/src/pipeline/cli.py`, replace this call:
 
 ```python
     payload = build_mod.build_payload(
-        candidate_entries, approvals, spine, passages, bridges=bridges
+        candidate_entries, approvals, spine, passages, claims=claims
     )
 ```
 
@@ -3643,7 +3799,7 @@ with:
     portion_name, _portion_ref = sefaria.current_parashah(CACHE_DIR)
     payload = build_mod.build_payload(
         candidate_entries, approvals, spine, passages,
-        bridges=bridges, current_portion=portion_name,
+        claims=claims, current_portion=portion_name,
     )
 ```
 
@@ -3779,6 +3935,8 @@ Not a task — a one-time manual step for Sam, since it requires his accounts:
 - `data/concepts.json` holds 12–15 concepts across exactly 3 portions, at least 3 per portion.
 - Every rendered object carries an open license and links back to its museum.
 - Every rendered passage displays its version title and license.
-- Every approved pairing has a bridge line in `data/bridges.json`.
+- Every rendered pairing states its link type in words a reader understands.
+- No pairing marked `direct` or `contextual` renders without a citation — verified by
+  `test_contextual_pairing_without_citation_is_refused`.
 - `/parashah/` shows either the current portion's concepts or a deliberate empty state.
 - The site builds with no console errors and no horizontal scroll at 375 px wide.
