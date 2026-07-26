@@ -3,10 +3,20 @@
 ## Read this first
 
 This project builds a public, visual website pairing Jewish texts (via Sefaria's API) with
-museum objects (via open-access collections) — an **Atlas** of concepts and a weekly
-**Parashah Gallery**, both views onto one dataset. The authoritative document is
-[`docs/superpowers/specs/2026-07-24-sefaria-museums-design.md`](docs/superpowers/specs/2026-07-24-sefaria-museums-design.md);
-read it before proposing anything.
+museum objects (via open-access collections). It has **two subsystems**, each with its own
+spec — read the relevant one before proposing anything:
+
+1. **The Atlas** — concepts and a weekly Parashah Gallery, joined by label matching plus
+   human curation.
+   [`docs/superpowers/specs/2026-07-24-sefaria-museums-design.md`](docs/superpowers/specs/2026-07-24-sefaria-museums-design.md)
+   · plan: [`docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`](docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md)
+2. **The Bridge** — evidence chains linking passages to objects *through scholarship*, so
+   non-obvious connections (a Sasanian silver vessel beside Bava Kamma 117a) can exist and
+   carry their attribution.
+   [`docs/superpowers/specs/2026-07-24-bridge-layer-design.md`](docs/superpowers/specs/2026-07-24-bridge-layer-design.md)
+
+They meet at one data contract: the Bridge emits `link_type` + citation per pairing, and the
+Atlas renders it.
 
 **Working agreement:** Sam works with multiple AI agents. Any agent touching this project
 reads Current state and Gotchas before acting, updates both *in place* when they change,
@@ -18,8 +28,10 @@ here, not into any single agent's private memory.
 
 | Component | Status |
 |---|---|
-| Design spec | Written and approved |
-| Implementation plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
+| Atlas spec | Written and approved |
+| Atlas plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
+| Bridge spec | Written, pending Sam's review |
+| Bridge plan | Not started |
 | Ingest pipeline | Not started |
 | Concept spine (`concepts.json`) | Not started |
 | Review page | Not started |
@@ -31,6 +43,10 @@ here, not into any single agent's private memory.
 - Review the spec.
 - Register a personal Europeana API key before launch (development is unblocked by the
   shared `api2demo` key, but don't ship depending on it).
+- **Request an NLI API key** — this is now the highest-leverage pending action in the
+  project. It unlocks RAMBI, the only index curated for pre-DOI Jewish studies, which is
+  where the open scholarly graph fails worst.
+- Request a free Semantic Scholar key (raises the anonymous 429 limit).
 - Not needed for v1, but eventually: request a DPLA key
   (`curl -XPOST "https://api.dp.la/v2/api_key/<email>"`), a Smithsonian api.data.gov key,
   and an NLI key. All are tied to his identity; **agents must not request them.**
@@ -64,8 +80,18 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   hit, titled *Seder-Teller*. "oil lamp" → *Λυχνάρι*. Concept label sets must carry German,
   Dutch, Polish, and French terms. If a Europeana query returns near-zero, suspect the
   labels before concluding the holdings are thin.
-- **NLI returns 403 without a registered key.** Deferred to v2; its depth is manuscripts and
-  printed books, which v1 doesn't cover.
+- **NLI returns 403 without a registered key** — and so does the public RAMBI web page. NLI
+  matters twice over: as a Judaica image source, and as the host of RAMBI, which is the
+  highest-value unlock in the whole project (see Bridge spec).
+- **The open scholarly graph does not cover this corpus.** Measured against Sperber on Rav
+  Kahana: neither target work findable by title in OpenAlex or Crossref; OpenAlex's record
+  for *Nautica Talmudica* is a book review with `referenced_works: 0`, `cited_by_count: 0`,
+  `topics: []`. **There is no citation graph to traverse for pre-DOI Jewish studies.** Do
+  not design anything that assumes one, and do not re-derive this — it is written up as
+  findings 1–11 in the Bridge spec.
+- **Keyless and working:** OpenAlex (email param), Crossref, Unpaywall (email param),
+  OpenCitations, Getty SPARQL, Pleiades. **Key required:** Semantic Scholar (429 without),
+  CORE (also timed out), NLI/RAMBI.
 - **Rights are default-deny at ingest.** CC0 and Public Domain Mark only. Ambiguous rights
   are rejected, never flagged-and-shipped — this site republishes images publicly.
 - **`open-museum-mcp` is a curation aid, never a build dependency.** It's a query-time
@@ -149,3 +175,39 @@ no test has been run. Test counts stated in the plan's expected output are deriv
 counting test functions, not by running pytest.
 
 **Next:** execute the plan task by task.
+
+### 2026-07-24 — Bridge layer spec (Claude)
+
+Sam identified a real gap: the Atlas can only surface connections that are *visible*. A
+connection that exists because a scholar argued it — his example: Sperber on Rav Kahana and
+silver in Sasanian Persia — had no mechanism at all. He asked for the full academic
+discovery pipeline. Claude recommended against building it as v1, Sam chose it anyway, and
+it is being built.
+
+**What was measured first** (against Sam's own example, so the test was fair): the open
+scholarly graph does not cover this corpus. Details are findings 1–11 in the Bridge spec;
+the headline is that neither Sperber work is findable by title, and there is no citation
+graph for pre-DOI Jewish studies.
+
+**How the design responds:** the human-seeded path (Path A) is load-bearing and always
+works — it needs Sam to *know* a paper exists, not for an API to find it. Automated
+prospecting (Path B) is opportunistic and instrumented with coverage reporting, so its
+value is measured rather than assumed. The spec explicitly says to delete Path B if the
+promotion rate is near zero.
+
+**The genuinely valuable component turned out to be the one nobody asked for:** concept
+normalization via Getty AAT/TGN, Pleiades, and Wikidata — all keyless and working. It turns
+a prose assertion into museum-queryable facets (culture, date range, medium, place), which
+upgrades museum querying from label matching to faceted search *whether or not any
+scholarship is ever auto-discovered*. Build it first.
+
+**Consequence for the Atlas:** `link_type` and citation must be captured during review, so
+the Atlas plan needs updating before execution — retrofitting means re-curating every
+approved pairing. Not yet done.
+
+**Verification status:** all eleven findings are from live API calls this session. **No
+Bridge code exists and no Bridge plan is written.** The claim schema, the link-type
+taxonomy, and the coverage-reporting design are all **untested proposals**.
+
+**Do not redo:** the OpenAlex/Crossref/Semantic Scholar/CORE/Unpaywall/OpenCitations/Getty/
+Pleiades probes, or the Sperber coverage test.
