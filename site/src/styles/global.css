@@ -43,6 +43,10 @@ a { color: inherit; }
   margin-top: 3rem;
 }
 
+/* One concept on its own page: a single readable column, not a lone card
+   stranded in a multi-column grid. */
+.single { margin-top: 3rem; max-width: 38rem; }
+
 .card {
   border: 1px solid var(--rule);
   border-radius: 2px;

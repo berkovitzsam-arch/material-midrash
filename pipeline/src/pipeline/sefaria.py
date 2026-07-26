@@ -16,6 +16,25 @@ TOPIC_URL = "https://www.sefaria.org/api/v2/topics/{slug}"
 CALENDAR_URL = "https://www.sefaria.org/api/calendars"
 RELATED_URL = "https://www.sefaria.org/api/related/{ref}"
 
+
+def _url_ref(ref: str) -> str:
+    """Sefaria wants underscores, not dots, between words.
+
+    "Mishnah Shabbat 2:1" -> "Mishnah.Shabbat.2:1" returns 404; the same ref
+    with underscores returns 200. Dots separate depth levels, not words.
+    """
+    return (ref or "").strip().replace(" ", "_")
+
+
+# Footnotes must be removed with their contents, not just unwrapped. Sefaria
+# marks them up as <sup class="footnote-marker">*</sup><i class="footnote">…</i>,
+# and merely stripping tags splices the editor's note into the middle of the
+# verse: "מִקְשָׁ֞ה תֵּעָשֶׂ֤ה * (בספרי ספרד…".
+_FOOTNOTE = re.compile(
+    r"<sup[^>]*class=\"[^\"]*footnote-marker[^\"]*\"[^>]*>.*?</sup>"
+    r"|<i[^>]*class=\"[^\"]*footnote[^\"]*\"[^>]*>.*?</i>",
+    re.DOTALL,
+)
 _TAG = re.compile(r"<[^>]+>")
 _WHITESPACE = re.compile(r"\s+")
 
@@ -33,8 +52,13 @@ class Passage:
 
 
 def strip_html(value: str) -> str:
-    """Remove Sefaria's footnote markup and collapse whitespace."""
-    return _WHITESPACE.sub(" ", _TAG.sub(" ", value or "")).strip()
+    """Remove Sefaria's footnotes and markup, and collapse whitespace.
+
+    Footnotes go first, contents and all, so an editor's note never ends up
+    reading as part of the verse.
+    """
+    without_notes = _FOOTNOTE.sub("", value or "")
+    return _WHITESPACE.sub(" ", _TAG.sub(" ", without_notes)).strip()
 
 
 def _flatten(text) -> str:
@@ -49,7 +73,7 @@ def fetch_passage(
     fetch=http_cache.get_json,
 ) -> Passage:
     payload = fetch(
-        TEXTS_URL.format(ref=ref.replace(" ", ".")),
+        TEXTS_URL.format(ref=_url_ref(ref)),
         {"version": ["english", "hebrew"]},
         cache_dir,
     )
@@ -103,7 +127,7 @@ def fetch_related_topics(
     returns 'laws-of-theft' and 'nations-of-the-world', not 'Rav Kahana' or
     'Babylonia'. Useful, but never sufficient on its own.
     """
-    payload = fetch(RELATED_URL.format(ref=ref.replace(" ", ".")), {}, cache_dir)
+    payload = fetch(RELATED_URL.format(ref=_url_ref(ref)), {}, cache_dir)
     topics: list[str] = []
     for entry in payload.get("topics", []):
         slug = entry.get("topic") if isinstance(entry, dict) else entry

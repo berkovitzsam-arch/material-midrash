@@ -11,9 +11,20 @@ def loader(name):
     return lambda url, params, cache_dir, session=None: payload
 
 
-def test_strip_html_removes_footnote_markup():
+def test_strip_html_removes_footnotes_with_their_contents():
+    """An editor's note must never read as part of the verse."""
     raw = 'וְעָשִׂ֥יתָ<sup class="footnote-marker">*</sup><i class="footnote">note</i> מִקְשָׁ֞ה'
-    assert sefaria.strip_html(raw) == "וְעָשִׂ֥יתָ * note מִקְשָׁ֞ה"
+    assert sefaria.strip_html(raw) == "וְעָשִׂ֥יתָ מִקְשָׁ֞ה"
+
+
+def test_strip_html_drops_multiple_footnotes():
+    raw = ('a<sup class="footnote-marker">*</sup><i class="footnote">one</i> b'
+           '<sup class="footnote-marker">**</sup><i class="footnote">two</i> c')
+    assert sefaria.strip_html(raw) == "a b c"
+
+
+def test_strip_html_keeps_ordinary_markup_contents():
+    assert sefaria.strip_html("a <b>bold</b> c") == "a bold c"
 
 
 def test_strip_html_collapses_whitespace():
@@ -65,3 +76,10 @@ def test_current_parashah_extracts_name_and_ref():
     )
     assert name == "Eikev"
     assert ref == "Deuteronomy 7:12-11:25"
+
+
+def test_url_ref_uses_underscores_not_dots():
+    """"Mishnah Shabbat 2:1" -> "Mishnah.Shabbat.2:1" 404s on the live API."""
+    assert sefaria._url_ref("Mishnah Shabbat 2:1") == "Mishnah_Shabbat_2:1"
+    assert sefaria._url_ref("Exodus 25:31") == "Exodus_25:31"
+    assert sefaria._url_ref("  Genesis 1:1  ") == "Genesis_1:1"
