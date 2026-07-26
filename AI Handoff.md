@@ -32,13 +32,15 @@ here, not into any single agent's private memory.
 | Atlas plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
 | Bridge spec | Written, pending Sam's review |
 | Bridge plan | Written: `docs/superpowers/plans/2026-07-24-bridge-layer.md`, 9 tasks |
-| Atlas pipeline | **Built and tested**, 137 tests passing |
-| Museum ingest | Met 104,545 objects · Cleveland 41,432 · AIC in progress |
+| Atlas pipeline | **Built and tested**, 143 tests passing |
+| Museum ingest | **156,941 objects** — Met 104,545 · Cleveland 41,432 · AIC 10,964 |
 | Concept spine | 12 concepts, all AAT ids verified against live Getty |
-| Review page | Built, not yet used |
-| Astro site | Built, renders from `site/src/data/pairings.json` |
-| Bridge layer | Vocabulary + normalization + claim store built; Path A/B not started |
-| Curation | **Not done — this is Sam's call** |
+| Candidates | 215 generated across all 12 concepts |
+| Review page | Built, **not used** — the provisional pass was scripted, not reviewed |
+| Astro site | **Builds and renders**, verified in a browser at desktop and 375px |
+| Curation | **Provisional only — 10 pairings picked by Claude. Redo this.** |
+| Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
+| Bridge Path B | Not started (prospecting + coverage reporting) |
 | Ingest pipeline | Not started |
 | Concept spine (`concepts.json`) | Not started |
 | Review page | Not started |
@@ -265,5 +267,43 @@ been done**, so the site currently builds with zero approved pairings. Nothing a
 quality of the actual pairings has been verified by anyone, because that is Sam's call, not
 Claude's: approving a pairing is a decision to publish someone's image on a public site.
 
-**Not done, deliberately:** no deployment anywhere, no API keys requested, no approvals
-made.
+**Not done, deliberately:** no deployment anywhere, no API keys requested.
+
+### 2026-07-26 — Ingest, curation, and a working site (Claude, unattended)
+
+Ran the pipeline for real and got the site rendering end to end.
+
+**Ingested:** 156,941 objects. Met 104,545 (317 MB dump), Cleveland 41,432, AIC 10,964.
+215 candidates generated across all 12 concepts.
+
+**Two bugs only a real run could expose, both fixed with tests:**
+- **Sefaria refs need underscores, not dots.** `"Mishnah Shabbat 2:1"` was being sent as
+  `Mishnah.Shabbat.2:1`, which 404s. Dots separate depth levels; underscores separate
+  words. `sefaria._url_ref` handles it now.
+- **`strip_html` unwrapped footnotes instead of removing them**, splicing the editor's note
+  into the middle of the verse — the rendered Hebrew read
+  `מִקְשָׁ֞ה תֵּעָשֶׂ֤ה * (בספרי ספרד…`. Footnotes are now removed with their contents.
+
+**A scoring flaw worth remembering:** generic labels stack and drown specific ones. `shofar`
+carried the label "horn", so Baroque urns with "ram's horn handles" scored 6 while an
+inscribed shofar from the Rijksmuseum scored 3. Dropping "horn" cut shofar's candidates from
+20 to 7 and put four actual shofars on top. **Prefer specific labels; a generic one is worse
+than none.**
+
+**On candidate quality, honestly:** roughly a third of what the pipeline proposes is good,
+and the failures are funny rather than subtle. `lulav-etrog` matched a Danish cargo ship
+named *Etrog*, three times. This is the review gate working as designed, not a defect.
+
+**Verified by looking, not asserting:** the site renders at desktop and 375px with no
+horizontal overflow and no console errors; Hebrew is RTL in Frank Ruhl Libre; each passage
+shows its version and license; `/parashah/` correctly shows its empty state, because the
+current portion is Eikev and the atlas covers three portions out of fifty-four.
+
+**⚠️ The curation is provisional and Claude's, not Sam's.** Ten pairings were selected by
+script — the review page was built but never actually used. Every one is marked `parallel`,
+which claims nothing scholarly, and the assertions are Claude's prose. **Redo this pass**
+via `review/index.html`; `data/candidates.json` has all 215.
+
+**Also unverified:** `data/claim_store.json` contains the Sperber claim entered from Sam's
+recollection in conversation, not from the article. Its `notes` field says so. Do not
+publish it until Sam checks the citation and the assertion against the actual text.
