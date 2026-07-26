@@ -1,0 +1,10 @@
+{
+  "id": "893990",
+  "title": "D(o)ura/Europos",
+  "placeTypes": ["settlement", "archaeological-site"],
+  "names": [
+    {"attested": "Δοῦρα", "romanized": "Doura"},
+    {"attested": "Europos", "romanized": "Europos"}
+  ],
+  "uri": "https://pleiades.stoa.org/places/893990"
+}

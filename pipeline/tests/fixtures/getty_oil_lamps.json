@@ -1,0 +1,15 @@
+{
+  "head": {"vars": ["s", "label"]},
+  "results": {
+    "bindings": [
+      {
+        "s": {"type": "uri", "value": "http://vocab.getty.edu/aat/300037630"},
+        "label": {"type": "literal", "value": "oil lamps"}
+      },
+      {
+        "s": {"type": "uri", "value": "http://vocab.getty.edu/aat/300037588"},
+        "label": {"type": "literal", "value": "lamps"}
+      }
+    ]
+  }
+}

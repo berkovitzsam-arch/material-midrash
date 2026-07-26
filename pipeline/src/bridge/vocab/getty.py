@@ -15,11 +15,13 @@ from pipeline import http_cache
 
 SPARQL_URL = "https://vocab.getty.edu/sparql.json"
 
-_QUERY = """SELECT ?s ?label WHERE {{
-  ?s a skos:Concept ;
-     skos:inScheme aat: ;
+# luc:term hits Getty's Lucene index. The obvious alternative - FILTER over
+# every xl:prefLabel in AAT - times out with Getty's own 499 code on common
+# words like "candelabrum". Do not "simplify" this back to a FILTER.
+_QUERY = """SELECT ?s ?label {{
+  ?s a skos:Concept ; skos:inScheme aat: ;
+     luc:term "{term}" ;
      xl:prefLabel [ xl:literalForm ?label ] .
-  FILTER(LCASE(STR(?label)) = "{term}")
 }} LIMIT 10"""
 
 
@@ -47,20 +49,31 @@ def lookup(
     cache_dir: Path,
     fetch=http_cache.get_json,
 ) -> list[AATConcept]:
-    """AAT concepts whose preferred label exactly matches `term`."""
+    """AAT concepts matching `term` in Getty's full-text index.
+
+    This is a search, not an exact-label match: results are candidates for a
+    human to choose between, not an answer. Returns [] on a transport error
+    rather than raising, so one slow term cannot abort a whole spine check.
+    """
     cleaned = _escape(term).lower()
     if not cleaned:
         return []
 
-    payload = fetch(SPARQL_URL, {"query": _QUERY.format(term=cleaned)}, cache_dir)
+    try:
+        payload = fetch(SPARQL_URL, {"query": _QUERY.format(term=cleaned)}, cache_dir)
+    except Exception:
+        return []
+
     bindings = (payload.get("results") or {}).get("bindings") or []
 
     concepts: list[AATConcept] = []
+    seen: set[str] = set()
     for row in bindings:
         uri = (row.get("s") or {}).get("value", "")
         label = (row.get("label") or {}).get("value", "")
-        if not uri:
+        if not uri or uri in seen:
             continue
+        seen.add(uri)
         concepts.append(AATConcept(
             aat_id=uri.rsplit("/", 1)[-1],
             label=label,
