@@ -1,0 +1,3527 @@
+{
+  "world": {
+    "slug": "babylonian-talmud",
+    "title": "The Physical World of the Babylonian Talmud",
+    "corpus": "Babylonian Talmud",
+    "start_year": 224,
+    "end_year": 651,
+    "culture_terms": [
+      "Sasanian",
+      "Sassanian",
+      "Sasanid",
+      "Persia",
+      "Iran",
+      "Iraq",
+      "Mesopotamia",
+      "Babylonia"
+    ],
+    "corpus_filters": [
+      "Talmud/Bavli/Seder Zeraim",
+      "Talmud/Bavli/Seder Moed",
+      "Talmud/Bavli/Seder Nashim",
+      "Talmud/Bavli/Seder Nezikin",
+      "Talmud/Bavli/Seder Kodashim",
+      "Talmud/Bavli/Seder Tahorot"
+    ]
+  },
+  "generated_at": "2026-08-02T02:45:32.516400+00:00",
+  "status": "unreviewed discovery output; not approved for publication",
+  "stats": {
+    "families": 6,
+    "catalog_objects": 29,
+    "unique_text_refs": 71,
+    "pairing_candidates": 108
+  },
+  "families": [
+    {
+      "slug": "table-vessels",
+      "display": "Table and serving vessels",
+      "objects": [
+        {
+          "key": "cleveland:115083",
+          "source": "cleveland",
+          "source_id": "115083",
+          "title": "Bowl",
+          "date_display": "222–650 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Ceramic",
+          "medium": "earthenware",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1935.242/1935.242_web.jpg",
+          "page_url": "https://clevelandart.org/art/1935.242",
+          "score": 10,
+          "matched_terms": [
+            "bowl"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:124123",
+          "source": "cleveland",
+          "source_id": "124123",
+          "title": "Silver Dish",
+          "date_display": "226–641 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Metalwork",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1945.12/1945.12_web.jpg",
+          "page_url": "https://clevelandart.org/art/1945.12",
+          "score": 10,
+          "matched_terms": [
+            "dish"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'dish'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322800",
+          "source": "met",
+          "source_id": "322800",
+          "title": "Goblet",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Glass-Vessels",
+          "medium": "Glass",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/me32_150_231.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322800",
+          "score": 10,
+          "matched_terms": [
+            "goblet"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322973",
+          "source": "met",
+          "source_id": "322973",
+          "title": "Plate with king hunting rams",
+          "date_display": "ca. mid-5th–mid-6th century CE",
+          "culture": "Sasanian",
+          "classification": "Metalwork-Vessels",
+          "medium": "Silver, mercury gilding, niello inlay",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-42233-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322973",
+          "score": 10,
+          "matched_terms": [
+            "plate"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'plate'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:328670",
+          "source": "met",
+          "source_id": "328670",
+          "title": "Footed cup with human busts in medallions",
+          "date_display": "ca. 3rd–4th century CE",
+          "culture": "Kushano-Sasanian",
+          "classification": "Metalwork-Vessels",
+          "medium": "Silver, gilt",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP100288.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/328670",
+          "score": 10,
+          "matched_terms": [
+            "cup"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:137194",
+          "source": "cleveland",
+          "source_id": "137194",
+          "title": "Dish with King Hormizd II or Hormizd III Hunting Lions",
+          "date_display": "400–600 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Metalwork",
+          "medium": "silver gilt",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1962.150/1962.150_web.jpg",
+          "page_url": "https://clevelandart.org/art/1962.150",
+          "score": 10,
+          "matched_terms": [
+            "dish"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'dish'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "קערה",
+          "gloss": "bowl",
+          "museum_terms": [
+            "bowl"
+          ],
+          "note": "Verify each occurrence's sense; the lemmatizer may return prefixed forms.",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 42,
+          "hits": [
+            {
+              "ref": "Shabbat 44a:8",
+              "language": "he",
+              "snippet": "הָתָם קְעָרָה דּוּמְיָא דְנֵר, הָכָא קְעָרָה דּוּמְיָא דְכוֹס.",
+              "matched_forms": [
+                "קְעָרָה"
+              ],
+              "search_score": 14.2627735,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_44a:8"
+            },
+            {
+              "ref": "Shabbat 43a:1",
+              "language": "he",
+              "snippet": "אֵיתִיבֵיהּ: כּוֹפִין קְעָרָה עַל הַנֵּר שֶׁלֹּא יֵאָחֵז בַּקּוֹרָה? — בְּבָתֵּי גְּחִינִי דִּשְׁכִיחַ בְּהוּ דְּלֵיקָה.",
+              "matched_forms": [
+                "קְעָרָה"
+              ],
+              "search_score": 12.252959,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_43a:1"
+            },
+            {
+              "ref": "Chullin 16a:11",
+              "language": "he",
+              "snippet": "וה\"ק הכופה קערה על הכותל בשביל שתודח ה\"ז בכי יותן הא בשביל שיודח הכותל אין זה בכי יותן",
+              "matched_forms": [
+                "קערה"
+              ],
+              "search_score": 11.752899,
+              "sefaria_url": "https://www.sefaria.org/Chullin_16a:11"
+            },
+            {
+              "ref": "Chullin 16a:7",
+              "language": "he",
+              "snippet": "לענין הכשר זרעים תנאי היא דתנן הכופה קערה על הכותל בשביל שתודח הרי זה בכי יותן בשביל שלא ילקה הכותל אינו בכי יותן",
+              "matched_forms": [
+                "קערה"
+              ],
+              "search_score": 11.292055,
+              "sefaria_url": "https://www.sefaria.org/Chullin_16a:7"
+            },
+            {
+              "ref": "Bava Batra 16a:11",
+              "language": "he",
+              "snippet": "כתנאי ארץ נתנה ביד רשע רבי אליעזר אומר בקש איוב להפוך קערה על פיה אמר לו רבי יהושע לא דבר איוב אלא כלפי שטן",
+              "matched_forms": [
+                "קערה"
+              ],
+              "search_score": 11.204189,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_16a:11"
+            }
+          ]
+        },
+        {
+          "term": "כוס",
+          "gloss": "cup",
+          "museum_terms": [
+            "cup",
+            "goblet"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 297,
+          "hits": [
+            {
+              "ref": "Sukkah 47b:3",
+              "language": "he",
+              "snippet": "מ\"מ כוס בעינן לימא מסייע ליה לר\"נ דאמר רב נחמן זמן אומרו אפילו בשוק דאי אמרת בעינן כוס כוס כל יומא מי איכא דלמא דאיקלע ליה כוס",
+              "matched_forms": [
+                "כוס"
+              ],
+              "search_score": 11.980744,
+              "sefaria_url": "https://www.sefaria.org/Sukkah_47b:3"
+            },
+            {
+              "ref": "Shabbat 76b:7",
+              "language": "he",
+              "snippet": "גְּמָ׳ תָּנָא: כְּדֵי מְזִיגַת כּוֹס יָפֶה. וּמַאי כּוֹס יָפֶה — כּוֹס שֶׁל בְּרָכָה. … אָמַר רַב נַחְמָן אָמַר רַבָּה בַּר אֲבוּהּ: כּוֹס שֶׁל בְּרָכָה צָרִיךְ שֶׁיְּהֵא בּוֹ רוֹבַע רְבִיעִית, כְּדֵי שֶׁיִּמְזְגֶנּוּ וְיַעֲמוֹד עַל רְבִיעִית.",
+              "matched_forms": [
+                "כּוֹס"
+              ],
+              "search_score": 11.822179,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_76b:7"
+            },
+            {
+              "ref": "Berakhot 51b:8",
+              "language": "he",
+              "snippet": "אָמַר רַב אַסִּי: אֵין מַסִּיחִין עַל כּוֹס שֶׁל בְּרָכָה. וְאָמַר רַב אַסִּי: אֵין מְבָרְכִין עַל כּוֹס שֶׁל פּוּרְעָנוּת. מַאי ״ כּוֹס שֶׁל פּוּרְעָנוּת״? … אָמַר רַב נַחְמָן בַּר יִצְחָק: כּוֹס שֵׁנִי. תַּנְיָא נָמֵי הָכִי: הַשּׁוֹתֶה כִּפְלַיִם לֹא יְבָרֵךְ, מִשּׁוּם שֶׁנֶּאֱמַר ״הִכּוֹן לִקְרַאת אֱלֹהֶיךָ יִשְׂרָאֵל״, וְהַאי לָא מְתַקַּן.",
+              "matched_forms": [
+                "כּוֹס"
+              ],
+              "search_score": 11.458219,
+              "sefaria_url": "https://www.sefaria.org/Berakhot_51b:8"
+            },
+            {
+              "ref": "Pesachim 105b:5",
+              "language": "he",
+              "snippet": "וש\"מ ברכה טעונה כוס וש\"מ כוס של ברכה צריך שיעור",
+              "matched_forms": [
+                "כוס"
+              ],
+              "search_score": 11.454559,
+              "sefaria_url": "https://www.sefaria.org/Pesachim_105b:5"
+            },
+            {
+              "ref": "Temurah 22b:12",
+              "language": "he",
+              "snippet": "ואליבא דמאן דאמר כוס עושה חבירו דחוי לא תיבעי לך כי תיבעי לך אליבא דמ\"ד כוס עושה חבירו שיריים",
+              "matched_forms": [
+                "כוס"
+              ],
+              "search_score": 10.949099,
+              "sefaria_url": "https://www.sefaria.org/Temurah_22b:12"
+            }
+          ]
+        },
+        {
+          "term": "צלחת",
+          "gloss": "dish or plate",
+          "museum_terms": [
+            "dish",
+            "plate"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 0,
+          "hits": []
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::table-vessels::cleveland:115083::Bava Batra 16a:11::קערה",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'קערה' (bowl)"
+          ],
+          "lexeme": {
+            "term": "קערה",
+            "gloss": "bowl"
+          },
+          "object_key": "cleveland:115083",
+          "text_ref": "Bava Batra 16a:11"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::cleveland:115083::Chullin 16a:11::קערה",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'קערה' (bowl)"
+          ],
+          "lexeme": {
+            "term": "קערה",
+            "gloss": "bowl"
+          },
+          "object_key": "cleveland:115083",
+          "text_ref": "Chullin 16a:11"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::cleveland:115083::Chullin 16a:7::קערה",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'קערה' (bowl)"
+          ],
+          "lexeme": {
+            "term": "קערה",
+            "gloss": "bowl"
+          },
+          "object_key": "cleveland:115083",
+          "text_ref": "Chullin 16a:7"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:322800::Pesachim 105b:5::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:322800",
+          "text_ref": "Pesachim 105b:5"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:322800::Sukkah 47b:3::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:322800",
+          "text_ref": "Sukkah 47b:3"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:322800::Temurah 22b:12::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:322800",
+          "text_ref": "Temurah 22b:12"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:328670::Pesachim 105b:5::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:328670",
+          "text_ref": "Pesachim 105b:5"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:328670::Sukkah 47b:3::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:328670",
+          "text_ref": "Sukkah 47b:3"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:328670::Temurah 22b:12::כוס",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:328670",
+          "text_ref": "Temurah 22b:12"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::cleveland:115083::Shabbat 43a:1::קערה",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'קערה' (bowl)"
+          ],
+          "lexeme": {
+            "term": "קערה",
+            "gloss": "bowl"
+          },
+          "object_key": "cleveland:115083",
+          "text_ref": "Shabbat 43a:1"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::cleveland:115083::Shabbat 44a:8::קערה",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bowl'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'קערה' (bowl)"
+          ],
+          "lexeme": {
+            "term": "קערה",
+            "gloss": "bowl"
+          },
+          "object_key": "cleveland:115083",
+          "text_ref": "Shabbat 44a:8"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:322800::Berakhot 51b:8::כוס",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:322800",
+          "text_ref": "Berakhot 51b:8"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:322800::Shabbat 76b:7::כוס",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'goblet'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:322800",
+          "text_ref": "Shabbat 76b:7"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:328670::Berakhot 51b:8::כוס",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:328670",
+          "text_ref": "Berakhot 51b:8"
+        },
+        {
+          "id": "babylonian-talmud::table-vessels::met:328670::Shabbat 76b:7::כוס",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'cup'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'כוס' (cup)"
+          ],
+          "lexeme": {
+            "term": "כוס",
+            "gloss": "cup"
+          },
+          "object_key": "met:328670",
+          "text_ref": "Shabbat 76b:7"
+        }
+      ]
+    },
+    {
+      "slug": "storage-vessels",
+      "display": "Storage and transport vessels",
+      "objects": [
+        {
+          "key": "met:322676",
+          "source": "met",
+          "source_id": "322676",
+          "title": "Storage jar",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Ceramics-Vessels",
+          "medium": "Ceramic",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-31260-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322676",
+          "score": 15,
+          "matched_terms": [
+            "jar",
+            "storage jar"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:136662",
+          "source": "cleveland",
+          "source_id": "136662",
+          "title": "Hunt Pitcher",
+          "date_display": "500–600",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Metalwork",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1961.200/1961.200_web.jpg",
+          "page_url": "https://clevelandart.org/art/1961.200",
+          "score": 10,
+          "matched_terms": [
+            "pitcher"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pitcher'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322402",
+          "source": "met",
+          "source_id": "322402",
+          "title": "Jug",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Ceramics-Vessels",
+          "medium": "Ceramic",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-14245-013.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322402",
+          "score": 10,
+          "matched_terms": [
+            "jug"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jug'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322436",
+          "source": "met",
+          "source_id": "322436",
+          "title": "Bottle",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Glass-Vessels",
+          "medium": "Glass",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/vs36_30_58.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322436",
+          "score": 10,
+          "matched_terms": [
+            "bottle"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'bottle'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:123945",
+          "source": "cleveland",
+          "source_id": "123945",
+          "title": "Jar",
+          "date_display": "222–650 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Ceramic",
+          "medium": "earthenware",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1944.459/1944.459_web.jpg",
+          "page_url": "https://clevelandart.org/art/1944.459",
+          "score": 10,
+          "matched_terms": [
+            "jar"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:142398",
+          "source": "cleveland",
+          "source_id": "142398",
+          "title": "Stepped Pitcher",
+          "date_display": "400–600 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE)",
+          "classification": "Metalwork",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1966.21/1966.21_web.jpg",
+          "page_url": "https://clevelandart.org/art/1966.21",
+          "score": 10,
+          "matched_terms": [
+            "pitcher"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pitcher'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "חבית",
+          "gloss": "cask or storage jar",
+          "museum_terms": [
+            "jar",
+            "storage jar"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 384,
+          "hits": [
+            {
+              "ref": "Beitzah 37b:8",
+              "language": "he",
+              "snippet": "אתמר שנים שלקחו חבית ובהמה בשותפות רב אמר חבית מותרת ובהמה אסורה ושמואל אמר חבית נמי אסורה",
+              "matched_forms": [
+                "חבית"
+              ],
+              "search_score": 12.409607,
+              "sefaria_url": "https://www.sefaria.org/Beitzah_37b:8"
+            },
+            {
+              "ref": "Avodah Zarah 65a:9",
+              "language": "he",
+              "snippet": "וְהָתַנְיָא: הַשּׂוֹכֵר אֶת הַפּוֹעֵל, וְאָמַר לוֹ: ״הַעֲבֵר לִי מֵאָה חָבִיּוֹת בְּמֵאָה פְּרוּטוֹת״, וְנִמְצֵאת חָבִית שֶׁל יֵין נֶסֶךְ בֵּינֵיהֶן — שְׂכָרוֹ אָסוּר. … חָבִית חָבִית בִּפְרוּטָה, וְנִמְצֵאת חָבִית שֶׁל יֵין נֶסֶךְ בֵּינֵיהֶן — שְׂכָרוֹ מוּתָּר.",
+              "matched_forms": [
+                "חָבִית"
+              ],
+              "search_score": 12.399931,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_65a:9"
+            },
+            {
+              "ref": "Bava Kamma 32a:2",
+              "language": "he",
+              "snippet": "היה בעל חבית ראשון ובעל קורה אחרון נשברה חבית בקורה חייב ואם עמד בעל חבית פטור ואם אמר לבעל קורה עמוד חייב וכן זה בא בנרו וזה בפשתנו:",
+              "matched_forms": [
+                "חבית"
+              ],
+              "search_score": 11.944204,
+              "sefaria_url": "https://www.sefaria.org/Bava_Kamma_32a:2"
+            },
+            {
+              "ref": "Bava Kamma 32a:14",
+              "language": "he",
+              "snippet": "אלא סיפא דמתני' מסייע ליה לר\"ל דקתני היה בעל חבית ראשון ובעל קורה אחרון נשברה חבית בקורה חייב ואם עמד בעל חבית פטור והא הכא דכמהלכת ברבוצה דמי וקתני פטור",
+              "matched_forms": [
+                "חבית"
+              ],
+              "search_score": 11.863312,
+              "sefaria_url": "https://www.sefaria.org/Bava_Kamma_32a:14"
+            },
+            {
+              "ref": "Zevachim 25b:6",
+              "language": "he",
+              "snippet": "רַב כָּהֲנָא מַתְנֵי: חָבִית בְּעָא מִינֵּיהּ, וּפְשַׁט לֵיהּ חָבִית .",
+              "matched_forms": [
+                "חָבִית"
+              ],
+              "search_score": 11.800995,
+              "sefaria_url": "https://www.sefaria.org/Zevachim_25b:6"
+            }
+          ]
+        },
+        {
+          "term": "כד",
+          "gloss": "jar or pitcher",
+          "museum_terms": [
+            "jug",
+            "pitcher"
+          ],
+          "note": "Unpointed כד is usually the Aramaic conjunction 'when' in search results. Keep visible for lexical investigation but do not generate pairings without sense disambiguation.",
+          "search_field": "exact",
+          "pairable": false,
+          "raw_total": 133,
+          "hits": [
+            {
+              "ref": "Bava Batra 91b:6",
+              "language": "he",
+              "snippet": "ואמר רבי יוחנן נהירנא כד הוה בצע ינוקא חרובא והוה נגיד חוטא דדובשא על תרין דרעוהי ואמר רבי אלעזר נהירנא כד הוה נטיל עורבא בשרא ונגיד חוטא דמשחא מריש שורא ועד לארעא ואמר רבי יוחנן נהירנא כד הוו מטיילין … טליא וטלייתא בשוקא כבר שית עשרה וכבר שב עשרה ולא הוו חטאן ואמר רבי יוחנן נהירנא כד הוו אמרין בי מדרשא דמודי להון נפיל בידיהון דמתרחיץ עליהון דיליה דילהון:",
+              "matched_forms": [
+                "כד"
+              ],
+              "search_score": 9.229942,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_91b:6"
+            },
+            {
+              "ref": "Bava Batra 91b:5",
+              "language": "he",
+              "snippet": "דאמר רבי יוחנן נהירנא כד הוו קיימין ארבע סאין בסלע והוו נפישי נפיחי כפן בטבריא מדלית איסר ואמר רבי יוחנן נהירנא כד לא הוו מיתגרין פועליא למדנח קרתא מריח פיתא מייתין",
+              "matched_forms": [
+                "כד"
+              ],
+              "search_score": 8.842664,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_91b:5"
+            },
+            {
+              "ref": "Yoma 53a:24",
+              "language": "he",
+              "snippet": "כִּי הָא דְּרַבִּי אֶלְעָזָר כַּד הֲוָה מִיפְּטַר מִינֵּיהּ דְּרַבִּי יוֹחָנָן, כַּד הֲוָה בָּעֵי רַבִּי יוֹחָנָן לְסַגּוֹיֵי, הֲוָה גָּחֵין קָאֵי רַבִּי אֶלְעָזָר אַדּוּכְתֵּיהּ עַד דַּהֲוָה מִיכַּסֵּי",
+              "matched_forms": [
+                "כַּד"
+              ],
+              "search_score": 8.488817,
+              "sefaria_url": "https://www.sefaria.org/Yoma_53a:24"
+            },
+            {
+              "ref": "Bava Batra 154a:8",
+              "language": "he",
+              "snippet": "וכן אמר רבה ראיה בעדים א\"ל אביי מאי טעמא אי נימא מדכולהו כתיב בהו כד הוה מהלך על רגלוהי בשוקא ובהא לא כתיב בה שמע מינה שכיב מרע הוי אדרבה מדכולהו כתיב בהו כד קציר ורמי בערסיה והא לא כתיב בה שמע מינה בריא",
+              "matched_forms": [
+                "כד"
+              ],
+              "search_score": 8.340483,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_154a:8"
+            },
+            {
+              "ref": "Avodah Zarah 40b:2",
+              "language": "he",
+              "snippet": "וְהֵיכִי מַשְׁכַּחַתְּ בְּסִימָנֵי קִירְבֵי דָגִים שֶׁיְּהֵא כַּד וְחַד? מַשְׁכַּחַתְּ לַהּ בְּשִׁילְפּוּחָא.",
+              "matched_forms": [
+                "כַּד"
+              ],
+              "search_score": 8.26399,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_40b:2"
+            }
+          ]
+        },
+        {
+          "term": "בקבוק",
+          "gloss": "bottle or flask",
+          "museum_terms": [
+            "bottle",
+            "flask"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 0,
+          "hits": []
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::storage-vessels::met:322676::Bava Kamma 32a:14::חבית",
+          "score": 19,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "met:322676",
+          "text_ref": "Bava Kamma 32a:14"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::met:322676::Bava Kamma 32a:2::חבית",
+          "score": 19,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "met:322676",
+          "text_ref": "Bava Kamma 32a:2"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::met:322676::Beitzah 37b:8::חבית",
+          "score": 19,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "met:322676",
+          "text_ref": "Beitzah 37b:8"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::met:322676::Avodah Zarah 65a:9::חבית",
+          "score": 17,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "met:322676",
+          "text_ref": "Avodah Zarah 65a:9"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::met:322676::Zevachim 25b:6::חבית",
+          "score": 17,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "title contains 'storage jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "met:322676",
+          "text_ref": "Zevachim 25b:6"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::cleveland:123945::Bava Kamma 32a:14::חבית",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "cleveland:123945",
+          "text_ref": "Bava Kamma 32a:14"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::cleveland:123945::Bava Kamma 32a:2::חבית",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "cleveland:123945",
+          "text_ref": "Bava Kamma 32a:2"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::cleveland:123945::Beitzah 37b:8::חבית",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "cleveland:123945",
+          "text_ref": "Beitzah 37b:8"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::cleveland:123945::Avodah Zarah 65a:9::חבית",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "cleveland:123945",
+          "text_ref": "Avodah Zarah 65a:9"
+        },
+        {
+          "id": "babylonian-talmud::storage-vessels::cleveland:123945::Zevachim 25b:6::חבית",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'jar'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חבית' (cask or storage jar)"
+          ],
+          "lexeme": {
+            "term": "חבית",
+            "gloss": "cask or storage jar"
+          },
+          "object_key": "cleveland:123945",
+          "text_ref": "Zevachim 25b:6"
+        }
+      ]
+    },
+    {
+      "slug": "markets-money",
+      "display": "Markets, money, and measurement",
+      "objects": [
+        {
+          "key": "aic:36673",
+          "source": "aic",
+          "source_id": "36673",
+          "title": "Drachm (Coin) Portraying King Varahran II",
+          "date_display": "238-275",
+          "culture": "Sasanian; Persian (now Iran)",
+          "classification": "coin",
+          "medium": "Silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://www.artic.edu/iiif/2/433cbc17-4f56-a66b-f929-d9fbf3d1b26b/full/843,/0/default.jpg",
+          "page_url": "https://www.artic.edu/artworks/36673",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:140462",
+          "source": "cleveland",
+          "source_id": "140462",
+          "title": "Drachm: Bust of Hormizd II (obverse); Fire Altar with Bust (reverse)",
+          "date_display": "302–9 CE",
+          "culture": "Iran, (minted), Sasanian Empire (224–651 CE), reign of Hormizd II (303–309)",
+          "classification": "Coins",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1964.377/1964.377_web.jpg",
+          "page_url": "https://clevelandart.org/art/1964.377",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:141735",
+          "source": "cleveland",
+          "source_id": "141735",
+          "title": "Drachma: Bust of Hormizd II, r., wearing crown (obverse)",
+          "date_display": "302–9 CE",
+          "culture": "Iran, (minted), Sasanian Empire (224–651 CE), reign of Hormizd II (303–309)",
+          "classification": "Coins",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1965.316.a/1965.316.a_web.jpg",
+          "page_url": "https://clevelandart.org/art/1965.316.a",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "cleveland:143004",
+          "source": "cleveland",
+          "source_id": "143004",
+          "title": "Drachm: Bust of Hormizd II, r., wearing crown (obverse)",
+          "date_display": "303–9 CE",
+          "culture": "Iran, (minted), Sasanian Empire (224–651 CE), reign of Hormizd II (303–309)",
+          "classification": "Coins",
+          "medium": "silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1966.738.a/1966.738.a_web.jpg",
+          "page_url": "https://clevelandart.org/art/1966.738.a",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322363",
+          "source": "met",
+          "source_id": "322363",
+          "title": "Drachm of Bahram IV",
+          "date_display": "ca. 388–99 CE",
+          "culture": "Sasanian",
+          "classification": "Metalwork-Coins-Inscribed",
+          "medium": "Silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP364273.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322363",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322364",
+          "source": "met",
+          "source_id": "322364",
+          "title": "Drachm",
+          "date_display": "ca. 399–420 CE",
+          "culture": "Sasanian",
+          "classification": "Metalwork-Coins-Inscribed",
+          "medium": "Silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-36517-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322364",
+          "score": 10,
+          "matched_terms": [
+            "drachm"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "זוז",
+          "gloss": "zuz coin",
+          "museum_terms": [
+            "drachm"
+          ],
+          "note": "A drachm is a materially closer lead than a generic coin, but denomination and monetary system still require historical review.",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 361,
+          "hits": [
+            {
+              "ref": "Bava Kamma 34a:3",
+              "language": "he",
+              "snippet": "ת\"ר שור שוה מאתים שנגח שור שוה מאתים וחבל בו בחמשים זוז ושבח ועמד על ארבע מאות זוז שאלמלא הזיקו היה עומד על שמנה מאות זוז נותן כשעת הנזק",
+              "matched_forms": [
+                "זוז"
+              ],
+              "search_score": 12.359739,
+              "sefaria_url": "https://www.sefaria.org/Bava_Kamma_34a:3"
+            },
+            {
+              "ref": "Bava Kamma 36b:7",
+              "language": "he",
+              "snippet": "חָזַר וְנָגַח שׁוֹר אַחֵר שָׁוֶה מָאתַיִם – הָאַחֲרוֹן נוֹטֵל מָנֶה, וְשֶׁלְּפָנָיו – זֶה נוֹטֵל חֲמִשִּׁים זוּז , וְזֶה נוֹטֵל חֲמִשִּׁים זוּז . … חָזַר וְנָגַח שׁוֹר שָׁוֶה מָאתַיִם – הָאַחֲרוֹן נוֹטֵל מָנֶה, וְשֶׁלְּפָנָיו נוֹטֵל חֲמִשִּׁים זוּז , וּשְׁנַיִם הָרִאשׁוֹנִים דִּינַר זָהָב.",
+              "matched_forms": [
+                "זוּז"
+              ],
+              "search_score": 12.15331,
+              "sefaria_url": "https://www.sefaria.org/Bava_Kamma_36b:7"
+            },
+            {
+              "ref": "Ketubot 65b:2",
+              "language": "he",
+              "snippet": "וכלים של חמשים זוז : אמר אביי חמשים זוזי פשיטי ממאי מדקתני במה דברים אמורים בעני שבישראל אבל במכובד הכל לפי כבודו ואי ס\"ד חמשים זוז ממש עני חמשים זוז מנא ליה אלא ש\"מ חמשים זוזי פשיטי:",
+              "matched_forms": [
+                "זוז"
+              ],
+              "search_score": 12.072656,
+              "sefaria_url": "https://www.sefaria.org/Ketubot_65b:2"
+            },
+            {
+              "ref": "Bekhorot 48b:5",
+              "language": "he",
+              "snippet": "אֶלָּא פְּשִׁיטָא, עֲשָׂרָה זוּז דִּירוּשָּׁה לָזֶה, וַעֲשָׂרָה זוּז דִּירוּשָּׁה לָזֶה, אַלְמָא: חָמֵשׁ וְלֹא חֲצִי חָמֵשׁ סְבִירָא לֵיהּ!",
+              "matched_forms": [
+                "זוּז"
+              ],
+              "search_score": 12.010396,
+              "sefaria_url": "https://www.sefaria.org/Bekhorot_48b:5"
+            },
+            {
+              "ref": "Bava Metzia 77b:8",
+              "language": "he",
+              "snippet": "רשב\"ג אומר מלמדין אותן שלא יחזרו כיצד כותב לו אני פלוני בן פלוני מכרתי שדה פלונית לפלוני באלף זוז ונתן לי מהם מאתים זוז והריני נושה בו ח' מאות זוז קנה ומחזיר לו את השאר אפי' לאחר כמה שנים",
+              "matched_forms": [
+                "זוז"
+              ],
+              "search_score": 11.953663,
+              "sefaria_url": "https://www.sefaria.org/Bava_Metzia_77b:8"
+            }
+          ]
+        },
+        {
+          "term": "דינר",
+          "gloss": "dinar",
+          "museum_terms": [
+            "dinar"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 330,
+          "hits": [
+            {
+              "ref": "Kiddushin 8a:16",
+              "language": "he",
+              "snippet": "דְּקָא תָנֵי סֵיפָא: אָמַר לָהּ ״הִתְקַדְּשִׁי לִי בְּמָנֶה זֶה״ וְנִמְצָא מָנֶה חָסֵר דִּינָר , אוֹ דִּינָר שֶׁל נְחֹשֶׁת – אֵינָהּ מְקוּדֶּשֶׁת. דִּינָר רַע – הֲרֵי זוֹ מְקוּדֶּשֶׁת, וְיַחְלִיף.",
+              "matched_forms": [
+                "דִּינָר"
+              ],
+              "search_score": 12.230318,
+              "sefaria_url": "https://www.sefaria.org/Kiddushin_8a:16"
+            },
+            {
+              "ref": "Bava Batra 146a:4",
+              "language": "he",
+              "snippet": "גְּמָ׳ אָמַר רָבָא: דַּוְקָא דִּינָר , אֲבָל פָּחוֹת מִדִּינָר – לָא. פְּשִׁיטָא, דִּינָר תְּנַן! … מַהוּ דְּתֵימָא: הוּא הַדִּין דַּאֲפִילּוּ פָּחוֹת מִדִּינָר, וְהַאי דְּקָתָנֵי דִּינָר – אוֹרְחָא דְּמִילְּתָא קָתָנֵי; קָא מַשְׁמַע לַן.",
+              "matched_forms": [
+                "דִּינָר"
+              ],
+              "search_score": 12.10525,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_146a:4"
+            },
+            {
+              "ref": "Shabbat 142a:1",
+              "language": "he",
+              "snippet": "מַאי אִירְיָא אֶבֶן, אֲפִילּוּ דִּינָר נָמֵי! אַלְּמָה אָמַר רָבָא: לֹא שָׁנוּ אֶלָּא אֶבֶן, אֲבָל דִּינָר — אָסוּר! אֶבֶן, אִי נָפְלָה — לָא אָתֵי אֲבוּהּ לְאֵיתוֹיֵי. … דִּינָר , אִי נָפֵיל — אָתֵי אֲבוּהּ לְאֵתוֹיֵי.",
+              "matched_forms": [
+                "דִּינָר"
+              ],
+              "search_score": 12.064127,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_142a:1"
+            },
+            {
+              "ref": "Ketubot 91a:6",
+              "language": "he",
+              "snippet": "והא ר\"ש דינר קאמר וכי תימא איפוך ת\"ק דמתני' נמי דינר קאמר",
+              "matched_forms": [
+                "דינר"
+              ],
+              "search_score": 12.02075,
+              "sefaria_url": "https://www.sefaria.org/Ketubot_91a:6"
+            },
+            {
+              "ref": "Shevuot 40a:7",
+              "language": "he",
+              "snippet": "אָמַר רַב אָשֵׁי, הָכִי קָאָמַר: כׇּל הָאוֹמֵר ״ דִּינַר זָהָב״, כְּאוֹמֵר ״ דִּינַר זָהָב זָהוּב״ דָּמֵי.",
+              "matched_forms": [
+                "דִּינַר"
+              ],
+              "search_score": 11.89991,
+              "sefaria_url": "https://www.sefaria.org/Shevuot_40a:7"
+            }
+          ]
+        },
+        {
+          "term": "מאזנים",
+          "gloss": "scales",
+          "museum_terms": [
+            "weighing scale",
+            "balance"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 36,
+          "hits": [
+            {
+              "ref": "Chullin 12b:8",
+              "language": "he",
+              "snippet": "דתנן האלון והרמון והאגוז שחקקום תינוקות למוד בהן עפר או שהתקינום לכף מאזנים טמאין מפני שיש להן מעשה",
+              "matched_forms": [
+                "מאזנים"
+              ],
+              "search_score": 11.998652,
+              "sefaria_url": "https://www.sefaria.org/Chullin_12b:8"
+            },
+            {
+              "ref": "Bava Batra 89b:3",
+              "language": "he",
+              "snippet": "מאי קמ\"ל תנינא חוט מאזנים של חנוני ושל בעלי בתים טפח קנה ומתנא שלה איצטריכא ליה דלא תנן",
+              "matched_forms": [
+                "מאזנים"
+              ],
+              "search_score": 11.998652,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_89b:3"
+            },
+            {
+              "ref": "Beitzah 28a:1",
+              "language": "he",
+              "snippet": "מתני׳ ר' יהודה אומר שוקל אדם בשר כנגד הכלי או כנגד הקופיץ וחכ\"א אין משגיחין בכף מאזנים כל עיקר:",
+              "matched_forms": [
+                "מאזנים"
+              ],
+              "search_score": 11.90151,
+              "sefaria_url": "https://www.sefaria.org/Beitzah_28a:1"
+            },
+            {
+              "ref": "Niddah 31a:12",
+              "language": "he",
+              "snippet": "דבר אחר אדם נותן חפציו לכף מאזנים כל זמן שמכביד יורד למטה ואילו הקב\"ה כל זמן שמכביד הולד עולה למעלה",
+              "matched_forms": [
+                "מאזנים"
+              ],
+              "search_score": 11.805926,
+              "sefaria_url": "https://www.sefaria.org/Niddah_31a:12"
+            },
+            {
+              "ref": "Bava Batra 88a:13",
+              "language": "he",
+              "snippet": "חנווני מקנח מדותיו פעמים בשבת וממחה משקלותיו פעם אחת בשבת ומקנח מאזנים על כל משקל ומשקל אמר רשב\"ג במה דברים אמורים בלח אבל ביבש אינו צריך",
+              "matched_forms": [
+                "מאזנים"
+              ],
+              "search_score": 11.263187,
+              "sefaria_url": "https://www.sefaria.org/Bava_Batra_88a:13"
+            }
+          ]
+        },
+        {
+          "term": "משקל",
+          "gloss": "weight",
+          "museum_terms": [
+            "commercial weight",
+            "balance weight",
+            "weight standard"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 136,
+          "hits": [
+            {
+              "ref": "Yoma 42a:1",
+              "language": "he",
+              "snippet": "שֶׁל פָּרָה — מִשְׁקַל עֲשָׂרָה זוּז, וְשֶׁל שָׂעִיר הַמִּשְׁתַּלֵּחַ — מִשְׁקַל שְׁנֵי סְלָעִים, וְשֶׁל מְצוֹרָע — מִשְׁקַל שֶׁקֶל.",
+              "matched_forms": [
+                "מִשְׁקַל"
+              ],
+              "search_score": 13.268962,
+              "sefaria_url": "https://www.sefaria.org/Yoma_42a:1"
+            },
+            {
+              "ref": "Yoma 41b:21",
+              "language": "he",
+              "snippet": "כי אתא רב דימי א\"ר יוחנן שלש לשונות שמעתי אחת של פרה ואחת של שעיר המשתלח ואחת של מצורע אחת משקל עשרה זוז ואחת משקל שני סלעים ואחת משקל שקל ואין לי לפרש",
+              "matched_forms": [
+                "משקל"
+              ],
+              "search_score": 12.468306,
+              "sefaria_url": "https://www.sefaria.org/Yoma_41b:21"
+            },
+            {
+              "ref": "Yoma 42a:2",
+              "language": "he",
+              "snippet": "אמר ר' יוחנן פליגי בה ר\"ש בן חלפתא ורבנן בפרה חד אמר משקל עשרה וחד אמר משקל שקל וסימניך אחד המרבה ואחד הממעיט",
+              "matched_forms": [
+                "משקל"
+              ],
+              "search_score": 11.926206,
+              "sefaria_url": "https://www.sefaria.org/Yoma_42a:2"
+            },
+            {
+              "ref": "Arakhin 19b:2",
+              "language": "he",
+              "snippet": "משקל ידי עלי וכו': ת\"ר משקל ידי ומשקל רגלי עלי רבי יהודה אומר מביא חבית וממלא מים ומכניס ביד עד האציל וברגל עד הארכובה",
+              "matched_forms": [
+                "משקל"
+              ],
+              "search_score": 11.869119,
+              "sefaria_url": "https://www.sefaria.org/Arakhin_19b:2"
+            },
+            {
+              "ref": "Gittin 56b:16",
+              "language": "he",
+              "snippet": "תַּנְיָא, אָמַר רַבִּי פִּנְחָס בֶּן עֲרוּבָא: אֲנִי הָיִיתִי בֵּין גְּדוֹלֵי רוֹמִי, וּכְשֶׁמֵּת פָּצְעוּ אֶת מוֹחוֹ, וּמָצְאוּ בּוֹ כְּצִפּוֹר דְּרוֹר מִשְׁקַל שְׁנֵי סְלָעִים. … בְּמַתְנִיתָא תָּנָא: כְּגוֹזָל בֶּן שָׁנָה – מִשְׁקַל שְׁנֵי לִיטְרִין.",
+              "matched_forms": [
+                "מִשְׁקַל"
+              ],
+              "search_score": 11.53775,
+              "sefaria_url": "https://www.sefaria.org/Gittin_56b:16"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::markets-money::aic:36673::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "aic:36673",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::aic:36673::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "aic:36673",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::aic:36673::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "aic:36673",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:140462::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:140462",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:140462::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:140462",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:140462::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:140462",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:141735::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:141735",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:141735::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:141735",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:141735::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:141735",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:143004::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:143004",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:143004::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:143004",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:143004::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:143004",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322363::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322363",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322363::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322363",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322363::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322363",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322364::Bava Kamma 34a:3::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322364",
+          "text_ref": "Bava Kamma 34a:3"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322364::Bava Metzia 77b:8::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322364",
+          "text_ref": "Bava Metzia 77b:8"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322364::Ketubot 65b:2::זוז",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322364",
+          "text_ref": "Ketubot 65b:2"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::aic:36673::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "aic:36673",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::aic:36673::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "aic:36673",
+          "text_ref": "Bekhorot 48b:5"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:140462::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:140462",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:140462::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:140462",
+          "text_ref": "Bekhorot 48b:5"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:141735::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:141735",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:141735::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:141735",
+          "text_ref": "Bekhorot 48b:5"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:143004::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:143004",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::cleveland:143004::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "cleveland:143004",
+          "text_ref": "Bekhorot 48b:5"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322363::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322363",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322363::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322363",
+          "text_ref": "Bekhorot 48b:5"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322364::Bava Kamma 36b:7::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322364",
+          "text_ref": "Bava Kamma 36b:7"
+        },
+        {
+          "id": "babylonian-talmud::markets-money::met:322364::Bekhorot 48b:5::זוז",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'זוז' (zuz coin)"
+          ],
+          "lexeme": {
+            "term": "זוז",
+            "gloss": "zuz coin"
+          },
+          "object_key": "met:322364",
+          "text_ref": "Bekhorot 48b:5"
+        }
+      ]
+    },
+    {
+      "slug": "seals-documents",
+      "display": "Seals, writing, and legal documents",
+      "objects": [
+        {
+          "key": "cleveland:132030",
+          "source": "cleveland",
+          "source_id": "132030",
+          "title": "Fire Altar Intaglio",
+          "date_display": "c. 400 CE",
+          "culture": "Iran, Sasanian Empire (224–651 CE), reign of Hormizd II (303–309)",
+          "classification": "Glyptic",
+          "medium": "chalcedony",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://openaccess-cdn.clevelandart.org/1954.593/1954.593_web.jpg",
+          "page_url": "https://clevelandart.org/art/1954.593",
+          "score": 10,
+          "matched_terms": [
+            "intaglio"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:321489",
+          "source": "met",
+          "source_id": "321489",
+          "title": "Stamp seal",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Stone-Stamp Seals",
+          "medium": "Hematite",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ss74_51_4411.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/321489",
+          "score": 10,
+          "matched_terms": [
+            "seal"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:321564",
+          "source": "met",
+          "source_id": "321564",
+          "title": "Ellipsoid stamp seal: tulips",
+          "date_display": "ca. 4th century CE",
+          "culture": "Sasanian",
+          "classification": "Stone-Stamp Seals-Inscribed",
+          "medium": "Yellow chalcedony",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-31584-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/321564",
+          "score": 10,
+          "matched_terms": [
+            "seal"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:321574",
+          "source": "met",
+          "source_id": "321574",
+          "title": "Inscribed stamp seal with elephant's head",
+          "date_display": "ca. 4th century CE",
+          "culture": "Sasanian",
+          "classification": "Stone-Stamp Seals-Inscribed",
+          "medium": "Garnet, almandine",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ss81_6_278.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/321574",
+          "score": 10,
+          "matched_terms": [
+            "seal"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:321582",
+          "source": "met",
+          "source_id": "321582",
+          "title": "Seal with head of an antelope",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Stone-Stamp Seals",
+          "medium": "Hematite",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ss81_6_286.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/321582",
+          "score": 10,
+          "matched_terms": [
+            "seal"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322513",
+          "source": "met",
+          "source_id": "322513",
+          "title": "Stamp seal: standing noble holding a flower",
+          "date_display": "ca. 3rd–early 4th century CE",
+          "culture": "Sasanian",
+          "classification": "Stone-Stamp Seals",
+          "medium": "Sardonyx",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-31844-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322513",
+          "score": 10,
+          "matched_terms": [
+            "seal"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "חותם",
+          "gloss": "seal",
+          "museum_terms": [
+            "seal",
+            "sealstone",
+            "intaglio"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 93,
+          "hits": [
+            {
+              "ref": "Avodah Zarah 31a:10",
+              "language": "he",
+              "snippet": "הֵיכִי דָּמֵי חוֹתָם בְּתוֹךְ חוֹתָם ? אָמַר רָבָא: אַגָּנָא דְּפוּמָּא דְּחָבִיתָא שְׁרִיקָא וַחֲתִימָא — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם , וְאִי לָא — לָא. … דִּיקּוּלָא וּמִיהַדַּק — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם , לָא מִיהַדַּק — לָא הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם . … נוֹד בְּדִיסַקַּיָּא, חֲתִימַת פִּיו לְמַטָּה — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם , פִּיו לְמַעְלָה — לָא הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם , וְכִי כַּיִיף פּוּמֵּיהּ לְגָיו וְצַיִיר וַחֲתִים — הָוֵי חוֹתָם בְּתוֹךְ … חוֹתָם .",
+              "matched_forms": [
+                "חוֹתָם"
+              ],
+              "search_score": 14.024538,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_31a:10"
+            },
+            {
+              "ref": "Avodah Zarah 31a:9",
+              "language": "he",
+              "snippet": "איכא דאמרי א\"ר אלעזר הכל משתמר בחותם בתוך חותם חוץ מן היין שאין משתמר בחותם בתוך חותם ורבי יוחנן אמר אפילו יין משתמר בחותם בתוך חותם ותרוייהו כרבנן מר סבר כי פליגי רבנן עליה דר\"א בחותם אחד אבל בחותם בתוך … חותם שרו ומר סבר אפילו חותם בתוך חותם אסרי",
+              "matched_forms": [
+                "חותם"
+              ],
+              "search_score": 13.069058,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_31a:9"
+            },
+            {
+              "ref": "Shabbat 59b:16",
+              "language": "he",
+              "snippet": "וְלֹא בְּטַבַּעַת שֶׁאֵין עָלֶיהָ חוֹתָם . הָא יֵשׁ עָלֶיהָ חוֹתָם — חַיֶּיבֶת. אַלְמָא לָאו תַּכְשִׁיט הוּא.",
+              "matched_forms": [
+                "חוֹתָם"
+              ],
+              "search_score": 12.143965,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_59b:16"
+            },
+            {
+              "ref": "Shabbat 60a:2",
+              "language": "he",
+              "snippet": "רָבָא אָמַר, לִצְדָדִים קָתָנֵי: יֵשׁ עָלֶיהָ חוֹתָם — תַּכְשִׁיט דְּאִישׁ, אֵין עָלֶיהָ חוֹתָם — תַּכְשִׁיט דְּאִשָּׁה.",
+              "matched_forms": [
+                "חוֹתָם"
+              ],
+              "search_score": 12.143965,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_60a:2"
+            },
+            {
+              "ref": "Avodah Zarah 29b:14",
+              "language": "he",
+              "snippet": "אָמַר רַב אָשֵׁי: הָא אֲתָא לְאַשְׁמוֹעִינַן חוֹמֶץ שֶׁלָּנוּ בְּיַד גּוֹי אֵין צָרִיךְ חוֹתָם בְּתוֹךְ חוֹתָם . … אִי מִשּׁוּם אִינַּסּוֹכֵי — לָא מְנַסְּכִי, וְאִי מִשּׁוּם אִיחַלּוֹפֵי — כֵּיוָן דְּאִיכָּא חוֹתָם לָא טָרַח וּמְזַיֵּיף.",
+              "matched_forms": [
+                "חוֹתָם"
+              ],
+              "search_score": 11.868063,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_29b:14"
+            }
+          ]
+        },
+        {
+          "term": "שטר",
+          "gloss": "legal document",
+          "museum_terms": [
+            "document",
+            "tablet"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 607,
+          "hits": [
+            {
+              "ref": "Ketubot 19b:3",
+              "language": "he",
+              "snippet": "מאן דאמר שטר פרוע כל שכן שטר אמנה ומאן דאמר שטר אמנה אבל שטר פרוע לא דזמנין דמשהי ליה אפשיטי דספרא",
+              "matched_forms": [
+                "שטר"
+              ],
+              "search_score": 10.195553,
+              "sefaria_url": "https://www.sefaria.org/Ketubot_19b:3"
+            },
+            {
+              "ref": "Kiddushin 5a:4",
+              "language": "he",
+              "snippet": "אִי הָכִי, שְׁטָר נָמֵי יֹאמְרוּ: שְׁטָר מוֹצִיא, שְׁטָר מַכְנִיס, קָטֵיגוֹר יֵעָשֶׂה סָנֵיגוֹר?",
+              "matched_forms": [
+                "שְׁטָר"
+              ],
+              "search_score": 9.759831,
+              "sefaria_url": "https://www.sefaria.org/Kiddushin_5a:4"
+            },
+            {
+              "ref": "Shabbat 78b:7",
+              "language": "he",
+              "snippet": "ת\"ר המוציא שטר חוב עד שלא פרעו חייב משפרעו פטור רבי יהודה אומר אף משפרעו חייב מפני שצריך לו מאי בינייהו אמר רב יוסף אסור לשהות שטר פרוע איכא בינייהו רבנן סברי אסור לשהות שטר פרוע ורבי יהודה סבר מותר לשהות … שטר פרוע",
+              "matched_forms": [
+                "שטר"
+              ],
+              "search_score": 9.643425,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_78b:7"
+            },
+            {
+              "ref": "Ketubot 110a:4",
+              "language": "he",
+              "snippet": "מתני׳ שנים שהוציאו שטר חוב זה על זה אדמון אומר אילו הייתי חייב לך כיצד אתה לוה ממני וחכ\"א זה גובה שטר חובו וזה גובה שטר חובו:",
+              "matched_forms": [
+                "שטר"
+              ],
+              "search_score": 9.592922,
+              "sefaria_url": "https://www.sefaria.org/Ketubot_110a:4"
+            },
+            {
+              "ref": "Gittin 41b:4",
+              "language": "he",
+              "snippet": "מַקִּישׁ שְׁטָר לְכֶסֶף, מָה כֶּסֶף – בֵּין כּוּלּוֹ בֵּין חֶצְיוֹ, אַף שְׁטָר נָמֵי – בֵּין כּוּלּוֹ בֵּין חֶצְיוֹ;",
+              "matched_forms": [
+                "שְׁטָר"
+              ],
+              "search_score": 9.304521,
+              "sefaria_url": "https://www.sefaria.org/Gittin_41b:4"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::seals-documents::cleveland:132030::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "cleveland:132030",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321489::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321489",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321564::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321564",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321574::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321574",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321582::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321582",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:322513::Avodah Zarah 31a:9::חותם",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:322513",
+          "text_ref": "Avodah Zarah 31a:9"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::cleveland:132030::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "cleveland:132030",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::cleveland:132030::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "cleveland:132030",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::cleveland:132030::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "cleveland:132030",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::cleveland:132030::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'intaglio'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "cleveland:132030",
+          "text_ref": "Shabbat 60a:2"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321489::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321489",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321489::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321489",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321489::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321489",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321489::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321489",
+          "text_ref": "Shabbat 60a:2"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321564::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321564",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321564::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321564",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321564::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321564",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321564::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321564",
+          "text_ref": "Shabbat 60a:2"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321574::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321574",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321574::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321574",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321574::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321574",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321574::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321574",
+          "text_ref": "Shabbat 60a:2"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321582::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321582",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321582::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321582",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321582::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321582",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:321582::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:321582",
+          "text_ref": "Shabbat 60a:2"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:322513::Avodah Zarah 29b:14::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:322513",
+          "text_ref": "Avodah Zarah 29b:14"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:322513::Avodah Zarah 31a:10::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:322513",
+          "text_ref": "Avodah Zarah 31a:10"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:322513::Shabbat 59b:16::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:322513",
+          "text_ref": "Shabbat 59b:16"
+        },
+        {
+          "id": "babylonian-talmud::seals-documents::met:322513::Shabbat 60a:2::חותם",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'seal'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'חותם' (seal)"
+          ],
+          "lexeme": {
+            "term": "חותם",
+            "gloss": "seal"
+          },
+          "object_key": "met:322513",
+          "text_ref": "Shabbat 60a:2"
+        }
+      ]
+    },
+    {
+      "slug": "lamps-light",
+      "display": "Lamps and domestic light",
+      "objects": [
+        {
+          "key": "met:322742",
+          "source": "met",
+          "source_id": "322742",
+          "title": "Lamp",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Ceramics-Vessels",
+          "medium": "Ceramic",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-14245-005.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322742",
+          "score": 10,
+          "matched_terms": [
+            "lamp"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322975",
+          "source": "met",
+          "source_id": "322975",
+          "title": "Lamp stand",
+          "date_display": "ca. 6th–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Metalwork-Implements",
+          "medium": "Bronze",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-35576-002.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322975",
+          "score": 10,
+          "matched_terms": [
+            "lamp"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "שרגא",
+          "gloss": "lamp",
+          "museum_terms": [
+            "lamp",
+            "lantern"
+          ],
+          "note": "A characteristically Babylonian Aramaic lamp term and a strong pilot lexeme.",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 66,
+          "hits": [
+            {
+              "ref": "Sanhedrin 77a:7",
+              "language": "he",
+              "snippet": "אדרבה תסתיים דרבי זירא הוא דאמר פטור דא\"ר זירא האי מאן דעייליה לחבריה בביתא דשישא ואדליק ליה שרגא ומת חייב טעמא דאדליק ליה שרגא הא לא אדליק ליה שרגא לא",
+              "matched_forms": [
+                "שרגא"
+              ],
+              "search_score": 15.561617,
+              "sefaria_url": "https://www.sefaria.org/Sanhedrin_77a:7"
+            },
+            {
+              "ref": "Yevamot 14a:12",
+              "language": "he",
+              "snippet": "ת\"ש דרבי אבהו כי איקלע לאתריה דרבי יהושע בן לוי הוה מטלטל שרגא וכי איקלע לאתריה דר' יוחנן לא הוה מטלטל שרגא",
+              "matched_forms": [
+                "שרגא"
+              ],
+              "search_score": 14.806561,
+              "sefaria_url": "https://www.sefaria.org/Yevamot_14a:12"
+            },
+            {
+              "ref": "Shabbat 46a:6",
+              "language": "he",
+              "snippet": "רַב מַלְכִּיָּא אִיקְּלַע לְבֵי רַבִּי שִׂמְלַאי וְטַילְטֵל שְׁרָגָא , וְאִיקְּפַד רַבִּי שִׂמְלַאי. … רַבִּי יוֹסֵי גָּלִילָאָה אִיקְּלַע לְאַתְרֵיהּ דְּרַבִּי יוֹסֵי בְּרַבִּי חֲנִינָא, טַילְטֵל שְׁרָגָא וְאִיקְּפַד רַבִּי יוֹסֵי בְּרַבִּי חֲנִינָא. … רַבִּי אֲבָהוּ כִּי אִיקְּלַע לְאַתְרֵיהּ דְּרַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי הֲוָה מְטַלְטֵל שְׁרָגָא . כִּי אִיקְּלַע לְאַתְרֵיהּ דְּרַבִּי יוֹחָנָן לָא הֲוָה מְטַלְטֵל שְׁרָגָא . מָה נַפְשָׁךְ?",
+              "matched_forms": [
+                "שְׁרָגָא"
+              ],
+              "search_score": 14.530096,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_46a:6"
+            },
+            {
+              "ref": "Shabbat 26a:2",
+              "language": "he",
+              "snippet": "ההיא חמתא דהות סניאה לה לכלתה אמרה לה זיל איקשיט במשחא דאפרסמא אזלא איקשיט כי אתת אמרה לה זיל איתלי שרגא אזלא אתלא שרגא אינפח בה נורא ואכלתה:",
+              "matched_forms": [
+                "שרגא"
+              ],
+              "search_score": 14.389386,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_26a:2"
+            },
+            {
+              "ref": "Shabbat 122b:2",
+              "language": "he",
+              "snippet": "אֲתָא הָהוּא גּוֹי אַדְלֵיק שְׁרָגָא . אַהְדְּרִינְהוּ שְׁמוּאֵל לְאַפֵּיהּ. כֵּיוָן דַּחֲזָא דְּאַיְיתִי שְׁטָר וְקָא קָרֵי, אָמַר: אַדַּעְתָּא דְנַפְשֵׁיהּ הוּא דְּאַדְלֵיק. … אַהְדְּרִינְהוּ אִיהוּ לְאַפֵּיהּ גַּבֵּי שְׁרָגָא .",
+              "matched_forms": [
+                "שְׁרָגָא"
+              ],
+              "search_score": 14.322132,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_122b:2"
+            }
+          ]
+        },
+        {
+          "term": "נר",
+          "gloss": "lamp or light",
+          "museum_terms": [
+            "lamp",
+            "candelabrum"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 251,
+          "hits": [
+            {
+              "ref": "Shabbat 23b:3",
+              "language": "he",
+              "snippet": "אמר רבא פשיטא לי נר ביתו ונר חנוכה נר ביתו עדיף משום שלום ביתו נר ביתו וקידוש היום נר ביתו עדיף משום שלום ביתו בעי רבא נר חנוכה וקידוש היום מהו קידוש היום עדיף דתדיר או דילמא נר חנוכה עדיף משום פרסומי … ניסא בתר דאבעיא הדר פשטה נר חנוכה עדיף משום פרסומי ניסא:",
+              "matched_forms": [
+                "נר"
+              ],
+              "search_score": 11.60758,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_23b:3"
+            },
+            {
+              "ref": "Berakhot 51b:15",
+              "language": "he",
+              "snippet": "בֵּית שַׁמַּאי אוֹמְרִים: נֵר וּמָזוֹן, בְּשָׂמִים וְהַבְדָּלָה. וּבֵית הִלֵּל אוֹמְרִים: נֵר וּבְשָׂמִים, מָזוֹן וְהַבְדָּלָה.",
+              "matched_forms": [
+                "נֵר"
+              ],
+              "search_score": 10.652237,
+              "sefaria_url": "https://www.sefaria.org/Berakhot_51b:15"
+            },
+            {
+              "ref": "Menachot 85b:3",
+              "language": "he",
+              "snippet": "תָּא שְׁמַע, דְּתַנְיָא: נָר חֶצְיָהּ וְזוֹרֵעַ חֶצְיָהּ, נָר חֶצְיָהּ וְזוֹרֵעַ חֶצְיָהּ.",
+              "matched_forms": [
+                "נָר"
+              ],
+              "search_score": 10.652237,
+              "sefaria_url": "https://www.sefaria.org/Menachot_85b:3"
+            },
+            {
+              "ref": "Pesachim 103a:6",
+              "language": "he",
+              "snippet": "דִּתְנַן, בֵּית שַׁמַּאי אוֹמְרִים: נֵר וּמָזוֹן, בְּשָׂמִים וְהַבְדָּלָה. וּבֵית הִילֵּל אוֹמְרִים: נֵר וּבְשָׂמִים, וּמָזוֹן וְהַבְדָּלָה.",
+              "matched_forms": [
+                "נֵר"
+              ],
+              "search_score": 10.4939995,
+              "sefaria_url": "https://www.sefaria.org/Pesachim_103a:6"
+            },
+            {
+              "ref": "Shabbat 30b:2",
+              "language": "he",
+              "snippet": "אבא מת ומוטל בחמה וכלבים של בית אבא רעבים מה אעשה שלחו ליה חתוך נבלה והנח לפני הכלבים ואביך הנח עליו ככר או תינוק וטלטלו ולא יפה אמר שלמה כי לכלב חי הוא טוב מן האריה המת ולענין שאילה דשאילנא קדמיכון נר … קרויה נר ונשמתו של אדם קרויה נר מוטב תכבה נר של בשר ודם מפני נרו של הקב\"ה:",
+              "matched_forms": [
+                "נר"
+              ],
+              "search_score": 10.4454975,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_30b:2"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Sanhedrin 77a:7::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Sanhedrin 77a:7"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 23b:3::נר",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Shabbat 23b:3"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 26a:2::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Shabbat 26a:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 30b:2::נר",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Shabbat 30b:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Yevamot 14a:12::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Yevamot 14a:12"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Sanhedrin 77a:7::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Sanhedrin 77a:7"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Shabbat 23b:3::נר",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Shabbat 23b:3"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Shabbat 26a:2::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Shabbat 26a:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Shabbat 30b:2::נר",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Shabbat 30b:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Yevamot 14a:12::שרגא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Yevamot 14a:12"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Berakhot 51b:15::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Berakhot 51b:15"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Menachot 85b:3::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Menachot 85b:3"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Pesachim 103a:6::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Pesachim 103a:6"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 122b:2::שרגא",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Shabbat 122b:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 46a:6::שרגא",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322742",
+          "text_ref": "Shabbat 46a:6"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Berakhot 51b:15::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Berakhot 51b:15"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Menachot 85b:3::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Menachot 85b:3"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Pesachim 103a:6::נר",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'נר' (lamp or light)"
+          ],
+          "lexeme": {
+            "term": "נר",
+            "gloss": "lamp or light"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Pesachim 103a:6"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Shabbat 122b:2::שרגא",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Shabbat 122b:2"
+        },
+        {
+          "id": "babylonian-talmud::lamps-light::met:322975::Shabbat 46a:6::שרגא",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'lamp'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli lemmatizer matched 'שרגא' (lamp)"
+          ],
+          "lexeme": {
+            "term": "שרגא",
+            "gloss": "lamp"
+          },
+          "object_key": "met:322975",
+          "text_ref": "Shabbat 46a:6"
+        }
+      ]
+    },
+    {
+      "slug": "dress-personal",
+      "display": "Dress and personal equipment",
+      "objects": [
+        {
+          "key": "met:322425",
+          "source": "met",
+          "source_id": "322425",
+          "title": "Belt buckle",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Metalwork-Ornaments",
+          "medium": "Bronze",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-35583-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322425",
+          "score": 15,
+          "matched_terms": [
+            "belt",
+            "buckle"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'belt'",
+            "title contains 'buckle'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:323245",
+          "source": "met",
+          "source_id": "323245",
+          "title": "Buckle",
+          "date_display": "ca. 2nd–4th century CE",
+          "culture": "Parthian or Sasanian",
+          "classification": "Shell-Ornaments",
+          "medium": "Shell, iron",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP122426.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/323245",
+          "score": 10,
+          "matched_terms": [
+            "buckle"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'buckle'",
+            "museum explicitly identifies Sasanian context"
+          ]
+        },
+        {
+          "key": "met:322577",
+          "source": "met",
+          "source_id": "322577",
+          "title": "Harness ring or buckle",
+          "date_display": "mid 1st millennium BCE–mid 1st millennium CE",
+          "culture": "Iran",
+          "classification": "Metalwork-Equestrian",
+          "medium": "Bronze",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/me30_97_14.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322577",
+          "score": 8,
+          "matched_terms": [
+            "buckle"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'buckle'",
+            "museum metadata matches the world perimeter"
+          ]
+        }
+      ],
+      "lexemes": [
+        {
+          "term": "גלימא",
+          "gloss": "cloak or garment",
+          "museum_terms": [
+            "garment",
+            "tunic",
+            "cloak"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 132,
+          "hits": [
+            {
+              "ref": "Bava Metzia 65a:4",
+              "language": "he",
+              "snippet": "וְאָמַר אַבָּיֵי: הַאי מַאן דְּמַסֵּיק אַרְבְּעָה זוּזֵי דְרִיבִּיתָא בְּחַבְרֵיהּ וְיָהֵיב לֵיהּ גְּלִימָא בְּגַוַּיְיהוּ, כִּי מַפְּקִינַן מִינֵּיהּ – אַרְבְּעָה מַפְּקִינַן מִינֵּיהּ, גְּלִימָא לָא … רָבָא אָמַר: גְּלִימָא מַפְּקִינַן מִינֵּיהּ. מַאי טַעְמָא, כִּי הֵיכִי דְּלָא לֵימְרוּ: גְּלִימָא דִּמְכַסֵּי וְקָאֵי – גְּלִימָא דְרִיבִּיתָא הוּא.",
+              "matched_forms": [
+                "גְּלִימָא"
+              ],
+              "search_score": 16.21637,
+              "sefaria_url": "https://www.sefaria.org/Bava_Metzia_65a:4"
+            },
+            {
+              "ref": "Bava Metzia 28b:9",
+              "language": "he",
+              "snippet": "תנן אמר את האבידה ולא אמר את סימניה ה\"ז לא יתן לו אי אמרת בשלמא אבידתא מכריז הא קמ\"ל אע\"ג דאמר גלימא כי לא אמר סימנין לא מהדרינן ליה אלא אי אמרת גלימא מכריז אמר איהו גלימא ואמר איהו גלימא צריכא למימר כי",
+              "matched_forms": [
+                "גלימא"
+              ],
+              "search_score": 15.358783,
+              "sefaria_url": "https://www.sefaria.org/Bava_Metzia_28b:9"
+            },
+            {
+              "ref": "Menachot 39b:1",
+              "language": "he",
+              "snippet": "אָמַר רַב: יָאֵי גְּלִימָא וְלָא יָאֵי תְּכֵלְתָּא, רַבָּה בַּר בַּר חָנָה אָמַר: יָאֵי גְּלִימָא וְיָאֵי תְּכֵלְתָּא.",
+              "matched_forms": [
+                "גְּלִימָא"
+              ],
+              "search_score": 14.900015,
+              "sefaria_url": "https://www.sefaria.org/Menachot_39b:1"
+            },
+            {
+              "ref": "Bava Metzia 28b:10",
+              "language": "he",
+              "snippet": "אמר רב ספרא לעולם גלימא מכריז אמר איהו גלימא ואמר איהו סימנין ומאי לא אמר את סימניה לא אמר סימנין מובהקין דידה:",
+              "matched_forms": [
+                "גלימא"
+              ],
+              "search_score": 14.612029,
+              "sefaria_url": "https://www.sefaria.org/Bava_Metzia_28b:10"
+            },
+            {
+              "ref": "Avodah Zarah 33a:5",
+              "language": "he",
+              "snippet": "אֶלָּא גּוֹי, אָמְרִינַן: גְּלִימָא זַבֵּין, חַמְרָא זַבֵּין; יִשְׂרָאֵל נָמֵי נֵימָא: אֵימוֹר גְּלִימָא זַבֵּין, חַמְרָא זַבֵּין! אִי אִיתָא דַּהֲוָה לֵיהּ הָכָא, הֲוָה מְזַבֵּין לֵיהּ.",
+              "matched_forms": [
+                "גְּלִימָא"
+              ],
+              "search_score": 14.541763,
+              "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_33a:5"
+            }
+          ]
+        },
+        {
+          "term": "מנעל",
+          "gloss": "shoe or sandal",
+          "museum_terms": [
+            "shoe",
+            "sandal"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 97,
+          "hits": [
+            {
+              "ref": "Shabbat 112a:4",
+              "language": "he",
+              "snippet": "וּרְצוּעוֹת מִנְעָל וְסַנְדָּל. אִיתְּמַר: הִתִּיר רְצוּעוֹת מִנְעָל וְסַנְדָּל, תָּנֵי חֲדָא: חַיָּיב חַטָּאת, וְתַנְיָא אִידַּךְ: פָּטוּר אֲבָל אָסוּר, וְתַנְיָא אִידַּךְ: מוּתָּר לְכַתְּחִילָּה. … קַשְׁיָא מִנְעָל אַמִּנְעָל, קַשְׁיָא סַנְדָּל אַסַּנְדָּל.",
+              "matched_forms": [
+                "מִנְעָל"
+              ],
+              "search_score": 14.427356,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_112a:4"
+            },
+            {
+              "ref": "Yevamot 102a:12",
+              "language": "he",
+              "snippet": "גְּזֵירָה מִשּׁוּם מִנְעָל מְרוּפָּט.",
+              "matched_forms": [
+                "מִנְעָל"
+              ],
+              "search_score": 12.954344,
+              "sefaria_url": "https://www.sefaria.org/Yevamot_102a:12"
+            },
+            {
+              "ref": "Yevamot 102a:13",
+              "language": "he",
+              "snippet": "אִי נָמֵי מִשּׁוּם חֲצִי מִנְעָל .",
+              "matched_forms": [
+                "מִנְעָל"
+              ],
+              "search_score": 12.836055,
+              "sefaria_url": "https://www.sefaria.org/Yevamot_102a:13"
+            },
+            {
+              "ref": "Yevamot 102a:5",
+              "language": "he",
+              "snippet": "אִיכָּא בֵּינַיְיהוּ מִנְעָל לְכַתְּחִלָּה.",
+              "matched_forms": [
+                "מִנְעָל"
+              ],
+              "search_score": 12.719907,
+              "sefaria_url": "https://www.sefaria.org/Yevamot_102a:5"
+            },
+            {
+              "ref": "Berakhot 32a:33",
+              "language": "he",
+              "snippet": "סִימָן: מַעֲשִׂים, צְדָקָה, קׇרְבָּן, כֹּהֵן, תַּעֲנִית, מִנְעָל , בַּרְזֶל.",
+              "matched_forms": [
+                "מִנְעָל"
+              ],
+              "search_score": 12.493805,
+              "sefaria_url": "https://www.sefaria.org/Berakhot_32a:33"
+            }
+          ]
+        },
+        {
+          "term": "המיינא",
+          "gloss": "belt or girdle",
+          "museum_terms": [
+            "belt",
+            "buckle"
+          ],
+          "note": "",
+          "search_field": "exact",
+          "pairable": true,
+          "raw_total": 3,
+          "hits": [
+            {
+              "ref": "Shabbat 59b:13",
+              "language": "he",
+              "snippet": "א\"ל רבינא לרב אשי קמרא עילוי המיינא מאי א\"ל תרי המייני קאמרת",
+              "matched_forms": [
+                "המיינא"
+              ],
+              "search_score": 18.061703,
+              "sefaria_url": "https://www.sefaria.org/Shabbat_59b:13"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "babylonian-talmud::dress-personal::met:322425::Shabbat 59b:13::המיינא",
+          "score": 19,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'belt'",
+            "title contains 'buckle'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'המיינא' (belt or girdle)"
+          ],
+          "lexeme": {
+            "term": "המיינא",
+            "gloss": "belt or girdle"
+          },
+          "object_key": "met:322425",
+          "text_ref": "Shabbat 59b:13"
+        },
+        {
+          "id": "babylonian-talmud::dress-personal::met:323245::Shabbat 59b:13::המיינא",
+          "score": 14,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'buckle'",
+            "museum explicitly identifies Sasanian context",
+            "Bavli exactly contains 'המיינא' (belt or girdle)"
+          ],
+          "lexeme": {
+            "term": "המיינא",
+            "gloss": "belt or girdle"
+          },
+          "object_key": "met:323245",
+          "text_ref": "Shabbat 59b:13"
+        },
+        {
+          "id": "babylonian-talmud::dress-personal::met:322577::Shabbat 59b:13::המיינא",
+          "score": 12,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'buckle'",
+            "museum metadata matches the world perimeter",
+            "Bavli exactly contains 'המיינא' (belt or girdle)"
+          ],
+          "lexeme": {
+            "term": "המיינא",
+            "gloss": "belt or girdle"
+          },
+          "object_key": "met:322577",
+          "text_ref": "Shabbat 59b:13"
+        }
+      ]
+    }
+  ]
+}

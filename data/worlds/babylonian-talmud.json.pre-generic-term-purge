@@ -1,0 +1,1000 @@
+{
+  "slug": "babylonian-talmud",
+  "title": "The Physical World of the Babylonian Talmud",
+  "corpus": "Babylonian Talmud",
+  "start_year": 224,
+  "end_year": 651,
+  "culture_terms": [
+    "Sasanian",
+    "Sassanian",
+    "Sasanid",
+    "Persia",
+    "Iran",
+    "Iraq",
+    "Mesopotamia",
+    "Babylonia"
+  ],
+  "target_place_terms": [
+    "Ctesiphon",
+    "Mesopotamia",
+    "Babylonia",
+    "Iraq"
+  ],
+  "corpus_filters": [
+    "Talmud/Bavli/Seder Zeraim",
+    "Talmud/Bavli/Seder Moed",
+    "Talmud/Bavli/Seder Nashim",
+    "Talmud/Bavli/Seder Nezikin",
+    "Talmud/Bavli/Seder Kodashim",
+    "Talmud/Bavli/Seder Tahorot"
+  ],
+  "families": [
+    {
+      "slug": "table-vessels",
+      "display": "Table and serving vessels",
+      "lexemes": [
+        {
+          "term": "קערה",
+          "gloss": "bowl or dish",
+          "museum_terms": [
+            "bowl",
+            "dish",
+            "plate"
+          ],
+          "note": "measured 2026-08-02: 42 hits, strong. Jastrow gives 'dish, charger', so the museum terms now include dish and plate - which is what unstrands the Sasanian dishes."
+        },
+        {
+          "term": "כוס",
+          "gloss": "cup",
+          "museum_terms": [
+            "cup",
+            "goblet"
+          ],
+          "note": "measured 2026-08-02: 297 hits, strong. Beware the Temple blood-vessel sense in Seder Kodashim (Temurah 22b)."
+        },
+        {
+          "term": "תמחוי",
+          "gloss": "serving dish",
+          "museum_terms": [
+            "dish",
+            "plate",
+            "platter",
+            "bowl"
+          ],
+          "note": "measured 2026-08-02: 18 hits, strong. Bava Batra 8b, the daily charity dish. REPLACES צלחת, which returned zero because it is Modern Hebrew."
+        }
+      ],
+      "exclude_terms": [
+        "incantation bowl"
+      ]
+    },
+    {
+      "slug": "storage-vessels",
+      "display": "Storage and transport vessels",
+      "lexemes": [
+        {
+          "term": "חבית",
+          "gloss": "cask or storage jar",
+          "museum_terms": [
+            "jar",
+            "storage jar"
+          ],
+          "note": "measured 2026-08-02: 384 hits, strong."
+        },
+        {
+          "term": "כוזא",
+          "gloss": "jug (Babylonian Aramaic)",
+          "museum_terms": [
+            "jug",
+            "pitcher"
+          ],
+          "note": "measured 2026-08-02: 36 hits, strong and the most Babylonian vessel word measured - Taanit 20b hangs one at the doorway for whoever needs it. REPLACES בקבוק (zero hits, Modern Hebrew)."
+        },
+        {
+          "term": "קיתון",
+          "gloss": "pitcher",
+          "museum_terms": [
+            "pitcher",
+            "jug"
+          ],
+          "note": "measured 2026-08-02: 42 hits, strong. Greek loanword."
+        },
+        {
+          "term": "גרבא",
+          "gloss": "jar (Aramaic)",
+          "museum_terms": [
+            "jar",
+            "storage jar"
+          ],
+          "note": "measured 2026-08-02: 12 hits, strong. Pesachim 36b: Shmuel glosses the biblical אשישה as גרבא דחמרא."
+        },
+        {
+          "term": "לגין",
+          "gloss": "flagon",
+          "museum_terms": [
+            "flagon",
+            "jug"
+          ],
+          "note": "measured 2026-08-02: 12 hits, strong. Avodah Zarah 69b, table service."
+        },
+        {
+          "term": "צלוחית",
+          "gloss": "flask or cruse",
+          "museum_terms": [
+            "flask",
+            "bottle",
+            "cruse"
+          ],
+          "note": "measured 2026-08-02: 27 hits, strong."
+        },
+        {
+          "term": "כד",
+          "gloss": "jar or pitcher",
+          "museum_terms": [
+            "jug",
+            "pitcher"
+          ],
+          "note": "Unpointed כד is overwhelmingly the Aramaic conjunction 'when'. Still review-only. Jastrow s.v. חבית records that חבית and כד are interchangeable at Bava Kamma 3:1 (27a); that is the seed for a passage-scoped allowlist, not a reason to pair it globally.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "markets-money",
+      "display": "Markets, money, and measurement",
+      "lexemes": [
+        {
+          "term": "זוז",
+          "gloss": "zuz coin",
+          "museum_terms": [
+            "drachm"
+          ],
+          "note": "measured 2026-08-02: 361 hits. Mostly a unit of account; the review shortlisted only Ketubot 65b:2, which is about the currency system."
+        },
+        {
+          "term": "זוזא",
+          "gloss": "zuz (Aramaic spelling)",
+          "museum_terms": [
+            "drachm"
+          ],
+          "note": "measured 2026-08-02: 173 hits. Spelling variant - measurable extra recall over זוז alone."
+        },
+        {
+          "term": "פשיטי",
+          "gloss": "small local coin",
+          "museum_terms": [
+            "coin",
+            "drachm"
+          ],
+          "note": "measured 2026-08-02: 44 hits, strong. Abaye's זוזי פשיטי, the one term naming a denomination rather than a sum."
+        },
+        {
+          "term": "פרוטה",
+          "gloss": "peruta, the smallest coin",
+          "museum_terms": [
+            "coin"
+          ],
+          "note": "measured 2026-08-02: 549 hits, strong. The unit of the porterage rate at Avodah Zarah 65a:9."
+        },
+        {
+          "term": "דינר",
+          "gloss": "dinar",
+          "museum_terms": [
+            "dinar"
+          ],
+          "note": "measured 2026-08-02: 330 hits. Note the gold dinar is a Roman-standard denomination the Sasanians did not strike."
+        },
+        {
+          "term": "מאזנים",
+          "gloss": "scales",
+          "museum_terms": [
+            "weighing scale",
+            "balance"
+          ],
+          "note": "measured 2026-08-02: 36 hits. The inventory now holds 2 weight records, which the pilot had no partner for."
+        },
+        {
+          "term": "משקל",
+          "gloss": "weight",
+          "museum_terms": [
+            "commercial weight",
+            "balance weight",
+            "weight standard",
+            "weight"
+          ],
+          "note": "measured 2026-08-02: 136 hits."
+        }
+      ]
+    },
+    {
+      "slug": "seals-documents",
+      "display": "Seals, writing, and legal documents",
+      "lexemes": [
+        {
+          "term": "חותם",
+          "gloss": "seal",
+          "museum_terms": [
+            "seal",
+            "sealstone",
+            "intaglio"
+          ],
+          "note": "measured 2026-08-02: 93 hits, strong. Carries the review's only archaeologically-sourced contextual lead."
+        },
+        {
+          "term": "גושפנקא",
+          "gloss": "signet (Middle Persian)",
+          "museum_terms": [
+            "seal",
+            "sealstone",
+            "signet ring",
+            "bulla"
+          ],
+          "note": "measured 2026-08-02: 3 hits, strong. The loanword the curatorial review found missing. Gittin 57b: a signet thrown down as an instrument of political submission. Low count, high value - the seals family's constraint is text, not objects."
+        },
+        {
+          "term": "שטר",
+          "gloss": "legal document",
+          "museum_terms": [
+            "document",
+            "tablet"
+          ],
+          "note": "measured 2026-08-02: 607 hits."
+        },
+        {
+          "term": "קולמוס",
+          "gloss": "pen",
+          "museum_terms": [
+            "pen",
+            "stylus"
+          ],
+          "note": "measured 2026-08-02: 33 hits, strong. Shabbat 80b measures the reed and the pen."
+        },
+        {
+          "term": "קלף",
+          "gloss": "parchment",
+          "museum_terms": [
+            "parchment"
+          ],
+          "note": "measured 2026-08-02: 25 hits, strong. Shabbat 79b gives a carrying measure and distinguishes klaf from dukhsustos."
+        },
+        {
+          "term": "פנקס",
+          "gloss": "writing tablet",
+          "museum_terms": [
+            "writing tablet",
+            "tablet"
+          ],
+          "note": "measured 2026-08-02: 6 hits. Greek loanword; Shabbat 104b writes across two leaves."
+        },
+        {
+          "term": "דיו",
+          "gloss": "ink",
+          "museum_terms": [
+            "ink",
+            "inkwell"
+          ],
+          "note": "measured 2026-08-02: 224 hits, usable. Homograph with 'it is enough' - check each ref. The inkwell appears as דיותא."
+        }
+      ]
+    },
+    {
+      "slug": "lamps-light",
+      "display": "Lamps and domestic light",
+      "lexemes": [
+        {
+          "term": "שרגא",
+          "gloss": "lamp (Babylonian Aramaic)",
+          "museum_terms": [
+            "lamp",
+            "lantern"
+          ],
+          "note": "measured 2026-08-02: 66 hits, strong. Jastrow specifies an EARTHEN lamp. Produced four of the review's seventeen shortlisted leads."
+        },
+        {
+          "term": "מנורה",
+          "gloss": "lamp stand or candelabrum",
+          "museum_terms": [
+            "lamp stand",
+            "lampstand",
+            "candelabrum"
+          ],
+          "note": "measured 2026-08-02: 93 hits, strong. NEW. Shabbat 46a:5 distinguishes a ruling about a מנורה from one about a נר. Without this term the bronze lamp stand could only ever attach to the wrong passages - the review rejected it ten times over."
+        },
+        {
+          "term": "נר",
+          "gloss": "lamp or light",
+          "museum_terms": [
+            "lamp"
+          ],
+          "note": "REVIEW-ONLY. Homograph: at Menachot 85b:3 the matched form נָר is the verb for ploughing fallow ground, and BDB lists נִיר as a separate entry. Two more of its five sampled hits were a metaphor and a duplicated mishnah. Restrict to vocalized נֵר or add per-hit sense checking before pairing.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "dress-personal",
+      "display": "Dress and personal equipment",
+      "lexemes": [
+        {
+          "term": "קמרא",
+          "gloss": "belt (Middle Persian kamar)",
+          "museum_terms": [
+            "belt",
+            "buckle",
+            "belt fitting"
+          ],
+          "note": "measured 2026-08-02: 9 hits, strong. NEW. Jastrow cites Shabbat 59b under this term and Horayot 13b for the belt as a mark of office. It also surfaces Shabbat 59b:11, which the pilot never retrieved."
+        },
+        {
+          "term": "המיינא",
+          "gloss": "belt or girdle",
+          "museum_terms": [
+            "belt",
+            "buckle"
+          ],
+          "note": "measured 2026-08-02: 3 hits. Carries a shortlisted contextual lead."
+        },
+        {
+          "term": "אבנט",
+          "gloss": "sash or girdle",
+          "museum_terms": [
+            "belt",
+            "sash",
+            "girdle"
+          ],
+          "note": "measured 2026-08-02: 51 hits, usable. The Hebrew counterpart of hemyana."
+        },
+        {
+          "term": "סודר",
+          "gloss": "scarf or cloth",
+          "museum_terms": [
+            "scarf",
+            "headcloth",
+            "textile"
+          ],
+          "note": "measured 2026-08-02: 30 hits, strong. Bava Metzia 46a is קניין סודר - a garment functioning as a legal instrument."
+        },
+        {
+          "term": "טלית",
+          "gloss": "cloak",
+          "museum_terms": [
+            "cloak",
+            "mantle",
+            "textile"
+          ],
+          "note": "measured 2026-08-02: 168 hits, strong."
+        },
+        {
+          "term": "גלימא",
+          "gloss": "cloak or garment",
+          "museum_terms": [
+            "garment",
+            "tunic",
+            "cloak"
+          ],
+          "note": "measured 2026-08-02: 132 hits."
+        },
+        {
+          "term": "מנעל",
+          "gloss": "shoe",
+          "museum_terms": [
+            "shoe",
+            "sandal"
+          ],
+          "note": "measured 2026-08-02: 97 hits, usable."
+        },
+        {
+          "term": "סנדל",
+          "gloss": "sandal",
+          "museum_terms": [
+            "sandal"
+          ],
+          "note": "REVIEW-ONLY. 138 hits but two specialised senses crowd the ordinary one: the halitzah sandal, and at Niddah 25b a flattened foetus.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "architecture-building",
+      "display": "Architecture and the built environment",
+      "lexemes": [
+        {
+          "term": "קורה",
+          "gloss": "beam",
+          "museum_terms": [
+            "beam",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 243 hits, strong. Eruvin 14a requires a beam strong enough to hold a brick. Already appears in two shortlisted passages."
+        },
+        {
+          "term": "דלת",
+          "gloss": "door",
+          "museum_terms": [
+            "door",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 162 hits, strong. Eruvin 11b: a frame strong enough to hold a door of straw."
+        },
+        {
+          "term": "כותל",
+          "gloss": "wall",
+          "museum_terms": [
+            "wall",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 161 hits, strong."
+        },
+        {
+          "term": "ציר",
+          "gloss": "door pivot or hinge",
+          "museum_terms": [
+            "hinge",
+            "door socket",
+            "pivot",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 82 hits, strong. Door sockets are a real excavated object class - a rare exact type match."
+        },
+        {
+          "term": "אכסדרה",
+          "gloss": "portico",
+          "museum_terms": [
+            "portico",
+            "column",
+            "colonette",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 123 hits, strong. Greek loanword; Menachot 33b describes the portico of Rav's academy."
+        },
+        {
+          "term": "תקרה",
+          "gloss": "ceiling",
+          "museum_terms": [
+            "ceiling",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 123 hits, strong."
+        },
+        {
+          "term": "טיט",
+          "gloss": "clay or mortar",
+          "museum_terms": [
+            "brick",
+            "mortar",
+            "clay"
+          ],
+          "note": "measured 2026-08-02: 60 hits, strong. Bava Metzia 118b regulates brick-making in the public domain."
+        },
+        {
+          "term": "חלון",
+          "gloss": "window",
+          "museum_terms": [
+            "window",
+            "window grille",
+            "grill",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 54 hits, strong."
+        },
+        {
+          "term": "ארובה",
+          "gloss": "roof opening",
+          "museum_terms": [
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 42 hits, usable."
+        },
+        {
+          "term": "מעקה",
+          "gloss": "parapet",
+          "museum_terms": [
+            "parapet",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 39 hits, usable."
+        },
+        {
+          "term": "גזוזטרא",
+          "gloss": "balcony",
+          "museum_terms": [
+            "balcony",
+            "architectural element"
+          ],
+          "note": "measured 2026-08-02: 18 hits, usable. Greek loanword."
+        },
+        {
+          "term": "צינור",
+          "gloss": "pipe or conduit",
+          "museum_terms": [
+            "pipe",
+            "conduit",
+            "spout",
+            "drain pipe"
+          ],
+          "note": "measured 2026-08-02: 15 hits, usable."
+        },
+        {
+          "term": "עמוד",
+          "gloss": "column",
+          "museum_terms": [
+            "column",
+            "colonette",
+            "capital",
+            "pillar"
+          ],
+          "note": "REVIEW-ONLY. 256 hits dominated by the verb 'stand'. The object sense is real (Shevuot 34b, a public pillar) but needs per-ref filtering.",
+          "pairable": false
+        },
+        {
+          "term": "לבינה",
+          "gloss": "brick",
+          "museum_terms": [
+            "brick"
+          ],
+          "note": "REVIEW-ONLY. Homograph: בֵּינוֹ לְבֵינָהּ, 'between him and her'. The plural לבנים returns 152 but is also the adjective 'white'. Bava Metzia 118b is the good ref for both.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "amulets-ritual",
+      "display": "Amulets, magic, and ritual objects",
+      "lexemes": [
+        {
+          "term": "קמיע",
+          "gloss": "amulet",
+          "museum_terms": [
+            "amulet",
+            "pendant",
+            "charm",
+            "incantation bowl"
+          ],
+          "note": "measured 2026-08-02: 43 hits, strong. Shabbat 61a-b distinguishes an amulet of writing from an amulet of roots and defines expertise as three cures. This is the bridge to the Babylonian Aramaic incantation bowls - the collection gap both inventories converge on."
+        },
+        {
+          "term": "כשפים",
+          "gloss": "sorcery",
+          "museum_terms": [
+            "amulet",
+            "incantation bowl"
+          ],
+          "note": "measured 2026-08-02: 63 hits, usable. Sanhedrin 67b turns on the VESSEL used in magic. museum_terms narrowed 2026-08-02: the bare term 'bowl' pulled a plain Sasanian bowl and a drinking vessel into this family and crowded out the actual amulet cases. This is the generic-label trap the project already documented with shofar/horn - a generic label is worse than none."
+        },
+        {
+          "term": "זוגות",
+          "gloss": "pairs, and their danger",
+          "museum_terms": [
+            "drinking vessel"
+          ],
+          "note": "measured 2026-08-02: 42 hits, usable. Links the demon material to the cup family. museum_terms narrowed 2026-08-02 for the same reason; 'cup' and 'bowl' were too generic and duplicated the table-vessels family."
+        }
+      ],
+      "exclude_terms": [
+        "Mandaic"
+      ]
+    },
+    {
+      "slug": "tools-crafts",
+      "display": "Tools, work, and craft equipment",
+      "lexemes": [
+        {
+          "term": "מחט",
+          "gloss": "needle",
+          "museum_terms": [
+            "needle",
+            "pin",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 135 hits, strong. Bava Kamma 119b measures the tailor's leftover thread."
+        },
+        {
+          "term": "חבל",
+          "gloss": "rope",
+          "museum_terms": [
+            "rope",
+            "cord"
+          ],
+          "note": "measured 2026-08-02: 160 hits, strong. Shabbat 113a names a weaver's rope as a distinct type."
+        },
+        {
+          "term": "קרדום",
+          "gloss": "axe",
+          "museum_terms": [
+            "axe",
+            "adze",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 30 hits, strong. Nedarim 35a is a real borrowing transaction."
+        },
+        {
+          "term": "מכתשת",
+          "gloss": "mortar",
+          "museum_terms": [
+            "mortar",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 12 hits, strong."
+        },
+        {
+          "term": "מסרק",
+          "gloss": "comb or carding tool",
+          "museum_terms": [
+            "comb",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 9 hits, strong. NEW. Yevamot 43a: a flax-comb whose teeth were removed - an exact match for a carding tool."
+        },
+        {
+          "term": "כיתנא",
+          "gloss": "flax (Aramaic)",
+          "museum_terms": [
+            "loom weight",
+            "spindle",
+            "whorl",
+            "textile"
+          ],
+          "note": "measured 2026-08-02: 62 hits, strong. NEW. Gittin 27a names the flax-house in Pumbedita."
+        },
+        {
+          "term": "פילכא",
+          "gloss": "spindle (Aramaic)",
+          "museum_terms": [
+            "spindle",
+            "whorl"
+          ],
+          "note": "measured 2026-08-02: 6 hits, usable. NEW. Megillah 14b's proverb about a woman, conversation and the spindle. This closes the textile-tool gap: נול and משחזת return zero, and כוש and פלך are both homographs (Cush, and 'district')."
+        },
+        {
+          "term": "עמרא",
+          "gloss": "wool (Aramaic)",
+          "museum_terms": [
+            "loom weight",
+            "spindle",
+            "textile"
+          ],
+          "note": "measured 2026-08-02: 24 hits, usable."
+        },
+        {
+          "term": "מסמר",
+          "gloss": "nail",
+          "museum_terms": [
+            "nail",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 6 hits, usable."
+        },
+        {
+          "term": "יתד",
+          "gloss": "peg or stake",
+          "museum_terms": [
+            "peg",
+            "nail",
+            "tool or implement"
+          ],
+          "note": "measured 2026-08-02: 24 hits, usable."
+        }
+      ]
+    },
+    {
+      "slug": "jewelry-adornment",
+      "display": "Jewelry and personal adornment",
+      "lexemes": [
+        {
+          "term": "כלילא",
+          "gloss": "tiara or wreath",
+          "museum_terms": [
+            "diadem",
+            "crown",
+            "wreath",
+            "headdress",
+            "jewelry"
+          ],
+          "note": "measured 2026-08-02: 48 hits, strong. The best new find in the inventory: Shabbat 59b names the ornament, places it in Nehardea and Mehoza, and counts how many existed - 'twenty-four kelilas came out of all Nehardea'."
+        },
+        {
+          "term": "אצעדה",
+          "gloss": "armlet",
+          "museum_terms": [
+            "armlet",
+            "bracelet",
+            "jewelry"
+          ],
+          "note": "measured 2026-08-02: 12 hits, usable."
+        },
+        {
+          "term": "פוך",
+          "gloss": "kohl",
+          "museum_terms": [
+            "kohl pot",
+            "cosmetic vessel",
+            "palette"
+          ],
+          "note": "measured 2026-08-02: 3 hits, usable. Shabbat 109a on what kohl does to the eyes."
+        },
+        {
+          "term": "סרק",
+          "gloss": "rouge",
+          "museum_terms": [
+            "cosmetic vessel",
+            "palette"
+          ],
+          "note": "measured 2026-08-02: 36 hits, usable. Beware אילן סרק, a barren tree."
+        },
+        {
+          "term": "טבעת",
+          "gloss": "ring",
+          "museum_terms": [
+            "ring",
+            "finger ring",
+            "signet ring",
+            "jewelry"
+          ],
+          "note": "REVIEW-ONLY. 84 hits but the top results are פי טבעת (the anus) and the Temple's slaughtering rings. Search the phrase טבעת שיש עליה חותם instead, or filter per ref.",
+          "pairable": false
+        },
+        {
+          "term": "קטלא",
+          "gloss": "necklace",
+          "museum_terms": [
+            "necklace",
+            "collar",
+            "pendant"
+          ],
+          "note": "REVIEW-ONLY, and a dangerous homograph: קְטָלָא in Babylonian Aramaic is KILLING (בר קטלא, 'liable to death'). 153 hits and not one top result is an ornament. The necklace sense is real at Shabbat 57a - that is the seed for a passage-scoped allowlist, not for global pairing.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "weapons-armor",
+      "display": "Weapons and armor",
+      "lexemes": [
+        {
+          "term": "שריון",
+          "gloss": "armour",
+          "museum_terms": [
+            "armor",
+            "mail",
+            "weapon"
+          ],
+          "note": "measured 2026-08-02: 10 hits, strong. Shabbat 62a:6 is a compact glossary in which Rav renders Hebrew arms into Babylonian Aramaic and Iranian equivalents: shiryon/zarda, kasda/sanvarta, magafayim/puzmekei. One verse carries this whole family."
+        },
+        {
+          "term": "קסדא",
+          "gloss": "helmet",
+          "museum_terms": [
+            "helmet",
+            "weapon"
+          ],
+          "note": "measured 2026-08-02: 3 hits, strong. Same passage."
+        },
+        {
+          "term": "זיין",
+          "gloss": "weapon",
+          "museum_terms": [
+            "weapon",
+            "sword",
+            "dagger"
+          ],
+          "note": "measured 2026-08-02: 36 hits, usable. כלי זיין as a category."
+        },
+        {
+          "term": "סייף",
+          "gloss": "sword",
+          "museum_terms": [
+            "sword",
+            "weapon"
+          ],
+          "note": "REVIEW-ONLY. 97 hits but the dominant sense is execution BY the sword as a mode of capital punishment, not a sword as an object.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "furniture-household",
+      "display": "Furniture and household equipment",
+      "lexemes": [
+        {
+          "term": "ספסל",
+          "gloss": "bench",
+          "museum_terms": [
+            "bench"
+          ],
+          "note": "measured 2026-08-02: 27 hits, strong. Bava Kamma 101a contrasts commissioning a chair and receiving a bench."
+        },
+        {
+          "term": "שולחן",
+          "gloss": "table",
+          "museum_terms": [
+            "table",
+            "tray stand",
+            "stand"
+          ],
+          "note": "measured 2026-08-02: 81 hits, strong. Bava Metzia 26b is the money-changer's table, linking this family to the money family."
+        },
+        {
+          "term": "קופה",
+          "gloss": "basket",
+          "museum_terms": [
+            "basket"
+          ],
+          "note": "measured 2026-08-02: 96 hits, strong. Bava Batra 8b pairs it with the tamhui as a charity institution."
+        },
+        {
+          "term": "דיקולא",
+          "gloss": "basket (Aramaic)",
+          "museum_terms": [
+            "basket"
+          ],
+          "note": "measured 2026-08-02: 18 hits, strong. One of the containers in Rava's sealing description at Avodah Zarah 31a:10."
+        },
+        {
+          "term": "מחצלת",
+          "gloss": "mat",
+          "museum_terms": [
+            "mat",
+            "matting"
+          ],
+          "note": "measured 2026-08-02: 54 hits, usable."
+        },
+        {
+          "term": "כילה",
+          "gloss": "canopy",
+          "museum_terms": [
+            "canopy"
+          ],
+          "note": "measured 2026-08-02: 28 hits, usable."
+        },
+        {
+          "term": "מיטה",
+          "gloss": "bed",
+          "museum_terms": [
+            "bed",
+            "couch"
+          ],
+          "note": "measured 2026-08-02: 9 hits under this full spelling, usable. The defective spelling מטה returns 415 but means a tribe or staff - a worked example of how much a single spelling choice costs in both directions."
+        },
+        {
+          "term": "שידה",
+          "gloss": "chest",
+          "museum_terms": [
+            "chest",
+            "box",
+            "casket"
+          ],
+          "note": "measured 2026-08-02: 45 hits, strong. NOT a demon in search results - שִׁידָּה is the chest of the triad שידה תיבה ומגדל (Bava Kamma 98b)."
+        }
+      ]
+    },
+    {
+      "slug": "images-sculpture",
+      "display": "Images, sculpture, and the law of likeness",
+      "lexemes": [
+        {
+          "term": "אנדרטא",
+          "gloss": "statue (loanword)",
+          "museum_terms": [
+            "sculpture or relief",
+            "statue",
+            "sculpture"
+          ],
+          "note": "measured 2026-08-02: 21 hits, strong. NEW, and it confirms the review's prediction that this family needs an IDOLATRY frame rather than a craft frame: Sanhedrin 62a and Keritot 3a both turn on someone who 'saw an andarta and bowed to it'."
+        },
+        {
+          "term": "צלם",
+          "gloss": "image or idol",
+          "museum_terms": [
+            "sculpture or relief",
+            "statue",
+            "sculpture"
+          ],
+          "note": "measured 2026-08-02: 15 hits, usable."
+        },
+        {
+          "term": "פרצוף",
+          "gloss": "face or figure",
+          "museum_terms": [
+            "sculpture or relief",
+            "head",
+            "portrait"
+          ],
+          "note": "REVIEW-ONLY. 81 hits but they are פרצוף פנים, facial features for identifying a corpse, not sculpture.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "medicine-grooming",
+      "display": "Medicine, grooming, and the body",
+      "lexemes": [
+        {
+          "term": "שפופרת",
+          "gloss": "tube",
+          "museum_terms": [
+            "tube",
+            "dropper",
+            "medicine dropper",
+            "medical instrument"
+          ],
+          "note": "measured 2026-08-02: 39 hits, strong. Niddah 66a specifies a tube of lead; Eruvin 43b uses one as a sighting tube. Likely partner for the inventory's droppers."
+        },
+        {
+          "term": "קילור",
+          "gloss": "eye salve",
+          "museum_terms": [
+            "cosmetic vessel",
+            "medical instrument",
+            "palette"
+          ],
+          "note": "measured 2026-08-02: 6 hits, usable."
+        },
+        {
+          "term": "רופא",
+          "gloss": "physician",
+          "museum_terms": [
+            "medical instrument",
+            "surgical instrument"
+          ],
+          "note": "measured 2026-08-02: 61 hits, usable."
+        },
+        {
+          "term": "מראה",
+          "gloss": "mirror",
+          "museum_terms": [
+            "mirror",
+            "mirror handle"
+          ],
+          "note": "REVIEW-ONLY. 156 hits and all of them are 'sight' or 'appearance' (טוב מראה עינים; מראה דמים). Three of the inventory's eight grooming objects are mirrors and still have no term. Try אספקלריא next - untested.",
+          "pairable": false
+        }
+      ]
+    },
+    {
+      "slug": "games-play",
+      "display": "Games and play",
+      "lexemes": [
+        {
+          "term": "בקוביא",
+          "gloss": "at dice",
+          "museum_terms": [
+            "game piece",
+            "die",
+            "dice",
+            "gaming piece"
+          ],
+          "note": "measured 2026-08-02: 34 hits, strong. CORRECTION: the first measurement searched קוביא, got 3 hits, and this family was reported as effectively empty. That was a spelling artifact, exactly as the 'needs variants' flag warned. Shevuot 31a and Yoma 74a disqualify the dice-player as a witness."
+        },
+        {
+          "term": "קוביוסטוס",
+          "gloss": "dice-player or cheat",
+          "museum_terms": [
+            "game piece",
+            "gaming piece"
+          ],
+          "note": "measured 2026-08-02: 15 hits, usable. Greek loanword; Ketubot 58a and Kiddushin 11a, a slave found to be a thief or a kubiyustus."
+        }
+      ]
+    },
+    {
+      "slug": "transport-equestrian",
+      "display": "Transport and equestrian equipment",
+      "lexemes": [
+        {
+          "term": "אוכף",
+          "gloss": "saddle",
+          "museum_terms": [
+            "saddle",
+            "harness",
+            "bit",
+            "bridle",
+            "cavesson",
+            "equestrian equipment"
+          ],
+          "note": "measured 2026-08-02: 24 hits, strong. NEW. Bava Metzia 27b identifies a donkey by the marks of its saddle and notes that people do not lend saddles. museum_terms widened 2026-08-02: the family returned zero objects because the inventory's three equestrian records are titled 'Harness ring or buckle', 'Horse bit and matching cavesson' and 'Bell', none of which contain the word saddle."
+        }
+      ]
+    }
+  ],
+  "lexeme_provenance": "Every lexeme was searched against Sefaria's Bavli corpus with the pipeline's own exact-search method and classified by reading the matched forms in context. See data/worlds/babylonian-talmud-lexical-inventory.json for per-term hit counts, sampled refs and verdicts. Terms carried as pairable:false are measured homographs kept visible for lexical research, following the precedent set by כד."
+}

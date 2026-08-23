@@ -1,0 +1,159 @@
+{
+  "slug": "babylonian-talmud",
+  "title": "The Physical World of the Babylonian Talmud",
+  "corpus": "Babylonian Talmud",
+  "start_year": 224,
+  "end_year": 651,
+  "culture_terms": [
+    "Sasanian",
+    "Sassanian",
+    "Sasanid",
+    "Persia",
+    "Iran",
+    "Iraq",
+    "Mesopotamia",
+    "Babylonia"
+  ],
+  "target_place_terms": [
+    "Ctesiphon",
+    "Mesopotamia",
+    "Babylonia",
+    "Iraq"
+  ],
+  "corpus_filters": [
+    "Talmud/Bavli/Seder Zeraim",
+    "Talmud/Bavli/Seder Moed",
+    "Talmud/Bavli/Seder Nashim",
+    "Talmud/Bavli/Seder Nezikin",
+    "Talmud/Bavli/Seder Kodashim",
+    "Talmud/Bavli/Seder Tahorot"
+  ],
+  "families": [
+    {
+      "slug": "table-vessels",
+      "display": "Table and serving vessels",
+      "lexemes": [
+        {
+          "term": "קערה",
+          "gloss": "bowl",
+          "museum_terms": ["bowl"],
+          "note": "Verify each occurrence's sense; the lemmatizer may return prefixed forms."
+        },
+        {
+          "term": "כוס",
+          "gloss": "cup",
+          "museum_terms": ["cup", "goblet"]
+        },
+        {
+          "term": "צלחת",
+          "gloss": "dish or plate",
+          "museum_terms": ["dish", "plate"]
+        }
+      ]
+    },
+    {
+      "slug": "storage-vessels",
+      "display": "Storage and transport vessels",
+      "lexemes": [
+        {
+          "term": "חבית",
+          "gloss": "cask or storage jar",
+          "museum_terms": ["jar", "storage jar"]
+        },
+        {
+          "term": "כד",
+          "gloss": "jar or pitcher",
+          "museum_terms": ["jug", "pitcher"],
+          "pairable": false,
+          "note": "Unpointed כד is usually the Aramaic conjunction 'when' in search results. Keep visible for lexical investigation but do not generate pairings without sense disambiguation."
+        },
+        {
+          "term": "בקבוק",
+          "gloss": "bottle or flask",
+          "museum_terms": ["bottle", "flask"]
+        }
+      ]
+    },
+    {
+      "slug": "markets-money",
+      "display": "Markets, money, and measurement",
+      "lexemes": [
+        {
+          "term": "זוז",
+          "gloss": "zuz coin",
+          "museum_terms": ["drachm"],
+          "note": "A drachm is a materially closer lead than a generic coin, but denomination and monetary system still require historical review."
+        },
+        {
+          "term": "דינר",
+          "gloss": "dinar",
+          "museum_terms": ["dinar"]
+        },
+        {
+          "term": "מאזנים",
+          "gloss": "scales",
+          "museum_terms": ["weighing scale", "balance"]
+        },
+        {
+          "term": "משקל",
+          "gloss": "weight",
+          "museum_terms": ["commercial weight", "balance weight", "weight standard"]
+        }
+      ]
+    },
+    {
+      "slug": "seals-documents",
+      "display": "Seals, writing, and legal documents",
+      "lexemes": [
+        {
+          "term": "חותם",
+          "gloss": "seal",
+          "museum_terms": ["seal", "sealstone", "intaglio"]
+        },
+        {
+          "term": "שטר",
+          "gloss": "legal document",
+          "museum_terms": ["document", "tablet"]
+        }
+      ]
+    },
+    {
+      "slug": "lamps-light",
+      "display": "Lamps and domestic light",
+      "lexemes": [
+        {
+          "term": "שרגא",
+          "gloss": "lamp",
+          "museum_terms": ["lamp", "lantern"],
+          "note": "A characteristically Babylonian Aramaic lamp term and a strong pilot lexeme."
+        },
+        {
+          "term": "נר",
+          "gloss": "lamp or light",
+          "museum_terms": ["lamp", "candelabrum"]
+        }
+      ]
+    },
+    {
+      "slug": "dress-personal",
+      "display": "Dress and personal equipment",
+      "lexemes": [
+        {
+          "term": "גלימא",
+          "gloss": "cloak or garment",
+          "museum_terms": ["garment", "tunic", "cloak"]
+        },
+        {
+          "term": "מנעל",
+          "gloss": "shoe or sandal",
+          "museum_terms": ["shoe", "sandal"]
+        },
+        {
+          "term": "המיינא",
+          "gloss": "belt or girdle",
+          "museum_terms": ["belt", "buckle"]
+        }
+      ]
+    }
+  ]
+}
