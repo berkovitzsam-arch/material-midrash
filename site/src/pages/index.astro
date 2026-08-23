@@ -1,49 +1,84 @@
 ---
-import '../styles/global.css';
-import PairingCard from '../components/PairingCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExhibitionCard from '../components/ExhibitionCard.astro';
+import WorldCard from '../components/WorldCard.astro';
 import data from '../data/pairings.json';
+import { worlds } from '../data/worlds.js';
 ---
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sefaria × Museums — an atlas of texts and objects</title>
-  <meta name="description" content="Jewish texts beside the objects they argue about, drawn from open-access museum collections." />
-</head>
-<body>
-  <main>
-    <h1>An atlas of texts and objects</h1>
-    <p class="lede">
-      Jewish texts beside the things they argue about — excavated lamps, ritual
-      silver, and the paintings that reinterpret them. Every object is openly
-      licensed; every passage is credited to its edition.
-    </p>
-    <p class="lede"><a href="/parashah/">This week's portion →</a></p>
-
-    {data.concepts.length === 0 ? (
-      <p class="lede">
-        Nothing has been curated yet. Run the pipeline and approve some pairings
-        through the review page.
-      </p>
-    ) : (
-      <div class="grid">
-        {data.concepts.map((concept) => <PairingCard concept={concept} />)}
+<BaseLayout description="Material Midrash reconstructs the physical worlds of Jewish texts through open-access museum collections and Sefaria.">
+  <section class="worlds-hero">
+    <div class="worlds-hero-copy">
+      <p class="eyebrow">Material Midrash</p>
+      <h1>The physical worlds of Jewish texts.</h1>
+      <p class="hero-deck">The Babylonian Talmud had bowls, coins, clothes, lamps, contracts, workshops, and streets. So did the Meiri. So did the Rambam. This museum begins there.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="/worlds/">Enter the worlds <span aria-hidden="true">→</span></a>
+        <a class="quiet-action" href="/about/">How the research works</a>
       </div>
-    )}
-
-    <div class="colophon">
-      <p>
-        Texts from <a href="https://www.sefaria.org">Sefaria</a>, under the licenses
-        named on each passage. Objects from the Metropolitan Museum of Art, the
-        Cleveland Museum of Art, the Art Institute of Chicago, and Europeana, each
-        under CC0 or the Public Domain Mark, linked back to its source.
-      </p>
-      <p>
-        Every pairing states how strong its connection is. Most are visual
-        parallels — nobody has claimed a scholarly link between the text and the
-        object. Where a scholar has, the card names them.
-      </p>
     </div>
-  </main>
-</body>
-</html>
+    <div class="worlds-hero-index" role="group" aria-label="Featured textual worlds">
+      {worlds.map((world) => (
+        <a href={`/worlds/${world.slug}/`}>
+          <span class="worlds-hero-number">{world.order}</span>
+          <div>
+            <p>{world.place}</p>
+            <strong>{world.shortTitle}</strong>
+            <span>{world.period}</span>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="manifesto world-manifesto">
+    <p class="eyebrow">A museum organized by textual worlds</p>
+    <h2>Begin with everything that surrounded the words.</h2>
+    <div class="manifesto-grid">
+      <div><span>01</span><h3>Define the world</h3><p>Choose a corpus, historical period, geography, and the limits of what the texts can actually tell us.</p></div>
+      <div><span>02</span><h3>Inventory what survives</h3><p>Search museum collections broadly for the vessels, tools, clothes, documents, and ordinary technologies of that world.</p></div>
+      <div><span>03</span><h3>Return to the texts</h3><p>Build a multilingual object vocabulary, search the corpus, and review every proposed connection in context.</p></div>
+    </div>
+  </section>
+
+  <section class="home-worlds">
+    <header class="section-heading">
+      <div><p class="eyebrow">Opening worlds</p><h2>Choose a corpus.</h2></div>
+      <a href="/worlds/">See the research collection <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="world-grid">
+      {worlds.map((world, index) => <WorldCard world={world} featured={index === 0} />)}
+    </div>
+  </section>
+
+  <section class="reverse-search">
+    <div class="reverse-search-heading">
+      <p class="eyebrow">The reversal</p>
+      <h2>Do not search for an illustration. Reconstruct an environment.</h2>
+    </div>
+    <div class="reverse-search-path" role="group" aria-label="World-first research process">
+      <div><span>01</span><strong>Sasanian Babylonia</strong><p>A time, a place, and their permeable edges.</p></div>
+      <div><span>02</span><strong>Surviving objects</strong><p>Every relevant bowl, seal, coin, lamp, textile tool, and weight.</p></div>
+      <div><span>03</span><strong>Material vocabulary</strong><p>Names, functions, actions, variants, Hebrew, and Aramaic.</p></div>
+      <div><span>04</span><strong>The Bavli</strong><p>Occurrences tested inside passages, not accepted as isolated keywords.</p></div>
+    </div>
+  </section>
+
+  <section class="home-exhibitions object-studies-home">
+    <header class="section-heading">
+      <div><p class="eyebrow">From the earlier collection</p><h2>Object studies</h2></div>
+      <a href="/exhibitions/">Browse all object studies <span aria-hidden="true">→</span></a>
+    </header>
+    <p class="section-note">These provisional pairings begin with a concept or passage. They remain useful close-looking exercises, but they are no longer the museum’s main organizing structure.</p>
+    <div class="exhibition-grid">
+      {data.concepts.slice(0, 4).map((concept) => <ExhibitionCard concept={concept} />)}
+    </div>
+  </section>
+
+  <section class="explore-callout">
+    <p class="eyebrow">The cross-world index</p>
+    <h2>Follow an object across texts and places.</h2>
+    <p>As the worlds grow, the index will reveal how a lamp, a bowl, a garment, or a coin changes across centuries of Jewish writing.</p>
+    <a class="primary-action light" href="/explore/">Explore the current collection <span aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>

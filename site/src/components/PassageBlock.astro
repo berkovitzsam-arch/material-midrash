@@ -1,0 +1,21 @@
+---
+import { sefariaUrl } from '../lib/exhibitions.js';
+import { textPath } from '../lib/collection.js';
+const { passage, index = 0 } = Astro.props;
+---
+<div class="passage-block">
+  <div class="passage-heading">
+    <span class="room-number">Text {String(index + 1).padStart(2, '0')}</span>
+    <span class="passage-links">
+      <a href={textPath(passage.ref)}>{passage.ref}</a>
+      <a href={sefariaUrl(passage.ref)} target="_blank" rel="noopener" aria-label={`${passage.ref} at Sefaria`}>Sefaria ↗</a>
+    </span>
+  </div>
+  <blockquote class="passage-he" lang="he" dir="rtl">{passage.hebrew}</blockquote>
+  <blockquote class="passage-en">{passage.english}</blockquote>
+  <p class="passage-credit">
+    <span>{passage.he_ref}</span>
+    Hebrew: {passage.hebrew_version} ({passage.hebrew_license}).
+    English: {passage.english_version} ({passage.english_license}).
+  </p>
+</div>

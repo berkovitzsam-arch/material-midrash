@@ -1,0 +1,21 @@
+---
+const { world, featured = false } = Astro.props;
+---
+<article class:list={['world-card', { featured }]}>
+  <a class="world-card-link" href={`/worlds/${world.slug}/`} aria-label={`Enter ${world.title}`}>
+    <div class="world-card-topline">
+      <span>World {world.order}</span>
+      <span>{world.period}</span>
+    </div>
+    <div class="world-card-body">
+      <p class="eyebrow">{world.place}</p>
+      <h2>{world.title}</h2>
+      <p class="world-card-he" lang="he" dir="rtl">{world.titleHe}</p>
+      <p>{world.deck}</p>
+    </div>
+    <div class="world-card-footer">
+      <span>{world.phase}</span>
+      <span aria-hidden="true">→</span>
+    </div>
+  </a>
+</article>

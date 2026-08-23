@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ObjectCard from '../../components/ObjectCard.astro';
+import data from '../../data/pairings.json';
+import { buildObjectRecords, buildTextRecords, objectKey } from '../../lib/collection.js';
+import { sefariaUrl } from '../../lib/exhibitions.js';
+
+const objectRecords = buildObjectRecords(data);
+
+export function getStaticPaths() {
+  return buildTextRecords(data).map((text) => ({ params: { slug: text.slug }, props: { text } }));
+}
+
+const { text } = Astro.props;
+const connectedObjects = text.objects.map((object) => objectRecords.find((item) => item.key === objectKey(object))).filter(Boolean);
+---
+<BaseLayout title={text.ref} description={`${text.ref} in Hebrew and English, with its connected museum objects and Material Midrash exhibitions.`} canonicalPath={`/texts/${text.slug}/`} pageClass="text-page">
+  <article class="text-record">
+    <header class="text-record-heading">
+      <p class="eyebrow">Text record · via Sefaria</p>
+      <h1>{text.ref}</h1>
+      <p lang="he" dir="rtl">{text.he_ref}</p>
+      <a href={sefariaUrl(text.ref)} target="_blank" rel="noopener">Open the full source at Sefaria <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="text-reading-room">
+      <blockquote class="text-record-he" lang="he" dir="rtl">{text.hebrew}</blockquote>
+      <blockquote class="text-record-en">{text.english}</blockquote>
+      <p class="passage-credit">
+        Hebrew: {text.hebrew_version} ({text.hebrew_license}).
+        English: {text.english_version} ({text.english_license}).
+      </p>
+    </section>
+    <section class="record-connections text-exhibitions">
+      <header><p class="eyebrow">In Material Midrash</p><h2>Exhibitions that begin here</h2><p>Each exhibition asks a different material question of the same text.</p></header>
+      <div class="record-exhibition-links">
+        {text.exhibitions.map((exhibition) => (
+          <a href={`/exhibitions/${exhibition.slug}/`}>
+            <span>Exhibition {exhibition.copy.number}</span>
+            <strong>{exhibition.copy.shortTitle}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="connected-records">
+      <header><p class="eyebrow">Connected objects</p><h2>See the physical world beside it</h2></header>
+      <div class="object-collection-grid compact-grid">{connectedObjects.map((object) => <ObjectCard object={object} record={object} />)}</div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExhibitionCard from '../../components/ExhibitionCard.astro';
+import data from '../../data/pairings.json';
+---
+<BaseLayout title="Object Studies" description="Close studies pairing Jewish texts with surviving museum objects, preserved as a secondary collection within Material Midrash.">
+  <header class="page-intro">
+    <p class="eyebrow">A secondary collection</p>
+    <h1>Object studies</h1>
+    <p>These focused rooms begin with a concept or passage and place it beside surviving objects. They are useful close readings, but the museum’s primary structure now begins with entire historical worlds.</p>
+  </header>
+  <div class="exhibition-grid exhibition-index">
+    {data.concepts.map((concept, index) => <ExhibitionCard concept={concept} featured={index === 0} />)}
+  </div>
+</BaseLayout>

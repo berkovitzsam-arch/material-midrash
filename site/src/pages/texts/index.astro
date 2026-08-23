@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TextCard from '../../components/TextCard.astro';
+import data from '../../data/pairings.json';
+import { buildTextRecords } from '../../lib/collection.js';
+
+const texts = buildTextRecords(data);
+---
+<BaseLayout title="Texts" description="The Sefaria passages that anchor Material Midrash exhibitions and their connections to museum objects.">
+  <header class="page-intro collection-intro">
+    <p class="eyebrow">The textual collection</p>
+    <h1>Begin with the words.</h1>
+    <p>Each passage opens toward the reviewed objects and exhibitions that give its materials, images, and practices a visible presence.</p>
+    <p class="collection-total">{texts.length} passages currently on view</p>
+  </header>
+  <div class="text-collection-list text-index">
+    {texts.map((text) => <TextCard text={text} />)}
+  </div>
+</BaseLayout>

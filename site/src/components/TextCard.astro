@@ -1,0 +1,19 @@
+---
+import { textPath } from '../lib/collection.js';
+
+const { text } = Astro.props;
+const search = [text.ref, text.he_ref, text.hebrew, text.english, ...(text.exhibitions ?? []).map((item) => item.display_en)].filter(Boolean).join(' ').toLowerCase();
+const excerpt = (value, limit) => value.length > limit ? `${value.slice(0, limit).trim()}…` : value;
+const hebrewExcerpt = excerpt(text.hebrew, 220);
+const englishExcerpt = excerpt(text.english, 320);
+---
+<article class="collection-text-card" data-collection-item data-kind="texts" data-search={search}>
+  <div class="collection-text-ref">
+    <p class="eyebrow">Jewish text</p>
+    <h2><a href={textPath(text.ref)}>{text.ref}</a></h2>
+    <p lang="he" dir="rtl">{text.he_ref}</p>
+  </div>
+  <blockquote lang="he" dir="rtl">{hebrewExcerpt}</blockquote>
+  <p>{englishExcerpt}</p>
+  <a class="inline-action" href={textPath(text.ref)}>Follow this text <span aria-hidden="true">→</span></a>
+</article>

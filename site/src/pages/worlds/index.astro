@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldCard from '../../components/WorldCard.astro';
+import { worlds } from '../../data/worlds.js';
+---
+<BaseLayout title="Textual Worlds" description="Reconstructing the physical worlds of the Babylonian Talmud, Meiri, Rambam, and other Jewish corpora through museum collections.">
+  <header class="page-intro worlds-intro">
+    <p class="eyebrow">The primary collection</p>
+    <h1>Every text came from somewhere.</h1>
+    <p>A world joins a corpus to a time and place, inventories the surviving material culture, and then asks which objects truly illuminate the words.</p>
+  </header>
+  <section class="world-index" aria-label="Textual worlds">
+    {worlds.map((world, index) => <WorldCard world={world} featured={index === 0} />)}
+  </section>
+  <section class="world-index-note">
+    <p class="eyebrow">A growing research museum</p>
+    <h2>The list should expand by evidence, not fame.</h2>
+    <p>Future worlds might form around the Mishnah, the Cairo Geniza, medieval Ashkenaz, or a particular responsa network. Each one needs a coherent corpus, historical boundaries, museum coverage, and an honest account of what cannot be known.</p>
+  </section>
+</BaseLayout>

@@ -1,40 +1,30 @@
 ---
-import '../styles/global.css';
-import PairingCard from '../components/PairingCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExhibitionCard from '../components/ExhibitionCard.astro';
 import data from '../data/pairings.json';
+import { featuredSlug } from '../lib/exhibitions.js';
 
 const portion = data.current_portion;
 const slugs = data.portions[portion] ?? [];
-const concepts = data.concepts.filter((c) => slugs.includes(c.slug));
+const concepts = data.concepts.filter((concept) => slugs.includes(concept.slug));
+const fallback = data.concepts.find((concept) => concept.slug === featuredSlug) ?? data.concepts[0];
 ---
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{portion ? `Parashat ${portion}` : 'This week'} — Sefaria × Museums</title>
-</head>
-<body>
-  <main>
-    <p class="lede"><a href="/">← Atlas</a></p>
-    {portion ? <h1>Parashat {portion}</h1> : <h1>This week</h1>}
-
+<BaseLayout title={`Parashat ${portion}`} description={`Museum objects and curated material readings for Parashat ${portion}.`}>
+  <header class="page-intro parashah-intro">
+    <p class="eyebrow">This week in the museum</p>
+    <h1>Parashat {portion}</h1>
     {concepts.length > 0 ? (
-      <>
-        <p class="lede">
-          The objects this week's portion argues about, as they survive in
-          museum collections.
-        </p>
-        <div class="grid">
-          {concepts.map((concept) => <PairingCard concept={concept} />)}
-        </div>
-      </>
+      <p>The portion opens into {concepts.length} curated {concepts.length === 1 ? 'exhibition' : 'exhibitions'} of texts and objects.</p>
     ) : (
-      <p class="lede">
-        No concepts in the atlas cover {portion || 'this portion'} yet — the atlas
-        currently spans three portions out of fifty-four.
-        <a href="/">Browse the whole atlas →</a>
-      </p>
+      <p>No reviewed exhibition covers this portion yet. That absence is part of the method: the museum would rather show no connection than invent one.</p>
     )}
-  </main>
-</body>
-</html>
+  </header>
+  {concepts.length > 0 ? (
+    <div class="exhibition-grid exhibition-index">{concepts.map((concept) => <ExhibitionCard concept={concept} />)}</div>
+  ) : (
+    <section class="fallback-gallery">
+      <div class="fallback-note"><p class="eyebrow">From the collection</p><h2>A strong exhibition while this room is being researched</h2><p>The weekly gallery grows only when an object and text survive human review.</p></div>
+      <ExhibitionCard concept={fallback} featured />
+    </section>
+  )}
+</BaseLayout>

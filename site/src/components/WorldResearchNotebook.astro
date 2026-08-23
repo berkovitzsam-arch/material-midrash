@@ -1,0 +1,231 @@
+---
+import { rightsName, rightsUrl } from '../lib/exhibitions.js';
+import ApprovedPairings from './ApprovedPairings.astro';
+
+const { research } = Astro.props;
+const { coverage, questions, holds, revisionNote } = research.review;
+const { currentQueue } = research;
+
+const familyLabels = {
+  'table-vessels': 'Table vessels',
+  'storage-vessels': 'Storage vessels',
+  'markets-money': 'Money and markets',
+  'seals-documents': 'Seals and documents',
+  'lamps-light': 'Lamps and light',
+  'dress-personal': 'Dress and personal equipment',
+};
+
+const scopeLabels = {
+  bavli_region: 'Recorded in the Bavli region',
+  iranian_plateau: 'Recorded on the Iranian plateau',
+  ambiguous: 'Broadly “Iran or Mesopotamia”',
+  unknown: 'No recorded place',
+  elsewhere: 'Recorded elsewhere',
+  other_recorded_place: 'Another recorded place',
+};
+---
+
+<section class="inventory-results" aria-labelledby="inventory-heading">
+  <header>
+    <p class="eyebrow">The inventory, now real</p>
+    <h2 id="inventory-heading">The field is larger than the pilot.</h2>
+    <p>The first run started with six anticipated families. The reversed census started with every date-and-culture-qualified museum record, then let the collection’s own metadata reveal what survived.</p>
+  </header>
+  <dl>
+    <div><dt>{research.inventory.stats.catalog_groups}</dt><dd>Catalog groups after structural deduplication</dd></div>
+    <div><dt>{research.inventory.stats.image_ready}</dt><dd>Groups with an image publishable in this noncommercial build</dd></div>
+    <div><dt>{research.inventory.families.length}</dt><dd>Material families found object-side</dd></div>
+    <div><dt>{research.inventory.stats.fragments}</dt><dd>Explicit fragments and sherds retained</dd></div>
+  </dl>
+</section>
+
+<section class="geography-ledger" aria-labelledby="geography-heading">
+  <header>
+    <p class="eyebrow">Geography ledger</p>
+    <h2 id="geography-heading">Sasanian is not a place.</h2>
+    <p>Culture defines the outer search perimeter. Findspot and place metadata determine whether an object comes from the Bavli’s own region, another Sasanian province, or nowhere specific enough to say.</p>
+  </header>
+  <div class="geography-grid">
+    {Object.entries(research.inventory.stats.place_scopes).map(([scope, count]) => (
+      <article class:list={[scope === 'bavli_region' && 'primary']}>
+        <strong>{count}</strong>
+        <h3>{scopeLabels[scope] ?? scope.replaceAll('_', ' ')}</h3>
+        <p>{scope === 'bavli_region'
+          ? 'The strongest starting field: recorded in Mesopotamia, including Ctesiphon.'
+          : scope === 'ambiguous'
+            ? 'Useful comparanda, but the museum record does not resolve which side of the distinction applies.'
+            : scope === 'iranian_plateau'
+              ? 'Objects from the same empire, not automatically from Babylonian daily life.'
+              : 'Kept visible so uncertainty is measured rather than erased.'}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="object-field inventory-families" aria-labelledby="families-heading">
+  <header>
+    <p class="eyebrow">Collection-derived taxonomy</p>
+    <h2 id="families-heading">Fourteen rooms, not six guesses.</h2>
+    <p>“Missed” means the family was present in the bounded museum inventory but the original corpus pilot never searched for it. It does not mean a Bavli connection has been found.</p>
+  </header>
+  <div class="object-family-grid">
+    {research.inventory.families.map((family, index) => (
+      <article>
+        <div class="family-index-row">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <em class:list={['coverage-chip', family.pilot_coverage]}>{family.pilot_coverage}</em>
+        </div>
+        <h3>{family.display}</h3>
+        <strong class="family-count">{family.count} <small>groups</small></strong>
+        <p>{family.object_types.slice(0, 4).map((item) => `${item.type} (${item.count})`).join(' · ')}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="corpus-join" aria-labelledby="corpus-join-heading">
+  <header>
+    <p class="eyebrow">Object inventory × corpus inventory</p>
+    <h2 id="corpus-join-heading">Each room has a different bottleneck.</h2>
+    <p>The corpus-side pass tested 122 candidate terms independently of the museum census. It found {research.lexical.tally.strong} strong and {research.lexical.tally.usable} usable terms—but also {research.lexical.tally['reject-homograph']} homograph traps and {research.lexical.tally.zero} terms returning zero.</p>
+  </header>
+  <blockquote>{research.lexical.headline}</blockquote>
+  <div class="corpus-join-grid">
+    {research.lexical.priorities.map((family) => (
+      <article>
+        <div>
+          <span>{family.object_count} objects</span>
+          <em>{family.balance}</em>
+        </div>
+        <h3>{family.display}</h3>
+        {(family.strong_terms_available.length > 0 || family.usable_terms_available.length > 0) && (
+          <p class="lexeme-line" lang="he" dir="rtl">
+            {[...family.strong_terms_available, ...family.usable_terms_available].slice(0, 7).join(' · ')}
+          </p>
+        )}
+        <p>{family.assessment}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="review-ledger" aria-labelledby="review-heading">
+  <div class="review-ledger-heading">
+    <p class="eyebrow">The completed review</p>
+    <h2 id="review-heading">Rejection is knowledge.</h2>
+    <p>All {coverage.reviewed_candidates} candidates of the current discovery queue were adjudicated—every one read in Hebrew or Aramaic, against a museum record re-checked live. A shortlist is a question worth continuing—not an approval, identification, or claim that the object belonged to a Talmudic speaker.</p>
+  </div>
+  <dl>
+    <div><dt>{coverage.shortlisted}</dt><dd>Questions worth continuing</dd></div>
+    <div><dt>{coverage.held}</dt><dd>Waiting for a better object or decisive fact</dd></div>
+    <div><dt>{coverage.rejected}</dt><dd>False senses, poor fit, duplicates, or wrong geography</dd></div>
+  </dl>
+  <p class="ledger-caveat">
+    The queue held {currentQueue.candidates} candidates across
+    {currentQueue.families} families, drawn from {currentQueue.objects} objects—of
+    which {currentQueue.placeScopes.bavli_region ?? 0} have a recorded findspot in
+    the Bavli’s own region rather than merely a Sasanian attribution.
+    <strong>A shortlist rate of about one in twenty-three is the honest result.</strong>
+    Most of what was rejected failed on the <em>object</em>: the Bavli’s best
+    material on saddles, head ornaments, matting, needles and pens has nothing in
+    this collection to sit beside it. But the review’s own headline had to be
+    corrected — the object it called most urgently missing, the inscribed
+    incantation bowl behind Abaye’s ruling on magical vessels, was in the
+    database all along, hidden by a museum date recorded as year 5 instead of the
+    fifth century.
+  </p>
+  {revisionNote && (
+    <p class="ledger-caveat">
+      <strong>Revision history.</strong> {revisionNote}
+    </p>
+  )}
+</section>
+
+<ApprovedPairings pairings={research.approvedPairings} decision={research.approvedDecision} />
+
+<section class="research-notebook" aria-labelledby="questions-heading">
+  <header>
+    <p class="eyebrow">Open research notebook</p>
+    <h2 id="questions-heading">Publish the question. Preserve the doubt.</h2>
+    <p>These are the reviewer’s shortlisted comparisons. Each card states what is being tested and what remains unresolved. Most are labelled <em>parallel</em>: a careful comparison that no scholar has asserted. Two are <em>contextual</em>, meaning published scholarship—read in full, quoted, and linked below the card—connects the passage to this kind of object or practice. “Parallel” is a valid result; silence about uncertainty is not. None of these cards has been approved; the approved pairings sit above.</p>
+  </header>
+  <div class="research-question-list">
+    {questions.map((lead, index) => (
+      <article class="research-question-card">
+        <div class="research-question-image">
+          {lead.object.imageUrl
+            ? <img src={lead.object.imageUrl} alt={lead.object.title} loading="lazy" />
+            : <div class="image-missing">Live image unavailable</div>}
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {lead.object.creditLine && (
+            <small class="research-image-credit">
+              {lead.object.creditLine} · {rightsUrl(lead.object.rights)
+                ? <a href={rightsUrl(lead.object.rights)} target="_blank" rel="license noopener">{rightsName(lead.object.rights)}</a>
+                : rightsName(lead.object.rights)}
+            </small>
+          )}
+        </div>
+        <div class="research-question-copy">
+          <div class="research-question-kicker">
+            <span>{familyLabels[lead.family] ?? lead.family}</span>
+            <span>{lead.linkType ? `review suggests ${lead.linkType}` : 'open classification'}</span>
+          </div>
+          <h3>{lead.object.title} <i>beside</i> {lead.textRef}</h3>
+          <p class="question-lexeme" lang="he" dir="rtl">{lead.lexeme}</p>
+          <p>{lead.reason}</p>
+          <div class="question-facts">
+            <span>{lead.object.date}</span>
+            <span>{lead.object.medium}</span>
+            <span class:list={['place-fact', lead.object.placeScope]}>{lead.object.place}</span>
+          </div>
+          {lead.unresolved.length > 0 && (
+            <div class="unresolved-list">
+              <strong>Still unresolved</strong>
+              <ul>{lead.unresolved.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          )}
+          <div class="question-actions">
+            {lead.object.pageUrl && <a href={lead.object.pageUrl} target="_blank" rel="noreferrer">Museum record ↗</a>}
+            <a href={lead.textUrl} target="_blank" rel="noreferrer">Read on Sefaria ↗</a>
+          </div>
+          {lead.sources.length > 0 && (
+            <details class="question-sources">
+              <summary>Sources read and quoted by the reviewer ({lead.sources.length})</summary>
+              <ol>
+                {lead.sources.map((source) => (
+                  <li>
+                    <a href={source.url} target="_blank" rel="noreferrer">{source.citation}</a>
+                    <p><strong>Recorded support:</strong> {source.supports}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+{holds.length > 0 && (
+  <section class="research-holds" aria-labelledby="holds-heading">
+    <header>
+      <p class="eyebrow">Collection gaps</p>
+      <h2 id="holds-heading">The passage may be good. The object is not.</h2>
+    </header>
+    <div>
+      {holds.map((lead) => (
+        <article>
+          <h3>{lead.textRef} · <span lang="he" dir="rtl">{lead.lexeme}</span></h3>
+          <p>{lead.reason}</p>
+          {lead.unresolved.map((item) => <small>{item}</small>)}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<aside class="research-disclosure">
+  <p class="eyebrow">What this page is—and is not</p>
+  <p>The inventory is live museum metadata. The research-question cards remain explicitly unapproved: they are questions, not pairings, and none is included in the curated object or text collections elsewhere on this site. Citations are reproduced as the reviewer recorded them; a citation’s presence does not mean every source has been read in full. Only the “Approved pairings” section above carries an editorial decision, and it was compiled from those decisions alone.</p>
+</aside>

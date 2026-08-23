@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'Material Midrash',
+  description = 'Reconstructing the physical worlds of Jewish texts through museum collections and Sefaria.',
+  canonicalPath = Astro.url.pathname,
+  pageClass = '',
+} = Astro.props;
+
+const siteTitle = title === 'Material Midrash' ? title : `${title} · Material Midrash`;
+const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : null;
+const socialImage = Astro.site ? new URL('/og.png', Astro.site) : '/og.png';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17130f" />
+    <title>{siteTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1731" />
+    <meta property="og:image:height" content="909" />
+    <meta property="og:image:alt" content="Material Midrash — an ancient glass oil lamp beside the title and the words: A museum of Jewish texts and their physical worlds." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <slot name="head" />
+  </head>
+  <body class={pageClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Material Midrash home">
+        <span>Material</span>
+        <span class="wordmark-he" lang="he" dir="rtl">מדרש בחומר</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/worlds/">Worlds</a>
+        <a href="/exhibitions/">Object studies</a>
+        <a href="/objects/">Objects</a>
+        <a href="/texts/">Texts</a>
+        <a href="/explore/">Explore</a>
+        <a href="/about/">Method</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div>
+        <p class="footer-mark">Material Midrash</p>
+        <p>Reconstructing the physical worlds of Jewish texts.</p>
+      </div>
+      <div>
+        <p>Texts via <a href="https://www.sefaria.org">Sefaria</a>.</p>
+        <p>Only openly reusable museum images are shown.</p>
+      </div>
+    </footer>
+  </body>
+</html>

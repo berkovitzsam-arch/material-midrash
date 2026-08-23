@@ -1,0 +1,20 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+import { objectPath } from '../lib/collection.js';
+import { sourceName } from '../lib/exhibitions.js';
+
+const { object, record = null } = Astro.props;
+const path = objectPath(object);
+const search = [object.title, object.date_display, object.culture, object.medium, object.source, ...(record?.passages ?? []).map((passage) => passage.ref)].filter(Boolean).join(' ').toLowerCase();
+---
+<article class="collection-object-card" data-collection-item data-kind="objects" data-search={search}>
+  <a class="collection-object-image" href={path} aria-label={`View ${object.title}`}>
+    <img src={object.image_url} alt="" loading="lazy" decoding="async" />
+  </a>
+  <div>
+    <p class="eyebrow">{sourceName(object.source)}</p>
+    <h2><a href={path}>{object.title}</a></h2>
+    <p class="collection-object-facts">{[object.date_display, object.culture, object.medium].filter(Boolean).join(' · ')}</p>
+    <EvidenceBadge type={object.link_type} compact />
+  </div>
+</article>

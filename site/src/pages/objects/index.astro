@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ObjectCard from '../../components/ObjectCard.astro';
+import data from '../../data/pairings.json';
+import { buildObjectRecords } from '../../lib/collection.js';
+
+const objects = buildObjectRecords(data);
+---
+<BaseLayout title="Objects" description="The curated museum objects in Material Midrash, with their texts, exhibitions, and evidence labels.">
+  <header class="page-intro collection-intro">
+    <p class="eyebrow">The material collection</p>
+    <h1>Begin with the object.</h1>
+    <p>A museum object can lead to several passages and exhibitions. These records keep the artifact, its provenance, and the strength of every connection visible.</p>
+    <p class="collection-total">{objects.length} reviewed objects currently on view</p>
+  </header>
+  <div class="object-collection-grid">
+    {objects.map((object) => <ObjectCard object={object} record={object} />)}
+  </div>
+</BaseLayout>

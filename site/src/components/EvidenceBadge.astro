@@ -1,0 +1,18 @@
+---
+const { type = 'parallel', compact = false } = Astro.props;
+const labels = {
+  direct: 'Direct scholarly link',
+  contextual: 'Scholarly context',
+  parallel: 'Visual parallel',
+};
+const descriptions = {
+  direct: 'A named scholar discusses this passage and this object.',
+  contextual: 'A named scholar connects this passage to this kind of object.',
+  parallel: 'Placed together for comparison; no scholarly link is claimed.',
+};
+---
+<span class:list={['evidence-badge', `evidence-${type}`, { compact }]} title={descriptions[type]}>
+  <span class="evidence-dot" aria-hidden="true"></span>
+  {labels[type]}
+  <span class="sr-only"> — {descriptions[type]}</span>
+</span>

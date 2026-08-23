@@ -1,0 +1,39 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+import { objectPath } from '../lib/collection.js';
+import { rightsName, rightsUrl, sourceName } from '../lib/exhibitions.js';
+
+const { object, index = 0, hero = false } = Astro.props;
+const facts = [object.date_display, object.culture, object.medium].filter(Boolean);
+---
+<figure class:list={['object-plate', { 'object-hero': hero }]}>
+  <div class="object-image-wrap">
+    <img
+      src={object.image_url}
+      alt={object.title}
+      loading={hero ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="object-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  </div>
+  <figcaption>
+    <div class="object-caption-top">
+      <span class="room-number">Museum object</span>
+      <EvidenceBadge type={object.link_type} compact />
+    </div>
+    <h2><a href={objectPath(object)}>{object.title}</a></h2>
+    {object.assertion && <p class="object-assertion">{object.assertion}</p>}
+    {facts.length > 0 && <p class="object-facts">{facts.join(' · ')}</p>}
+    {object.citation_display && <p class="object-citation">{object.citation_display}</p>}
+    <p class="object-source">
+      <a href={objectPath(object)}>Open the object record <span aria-hidden="true">→</span></a>
+      <a href={object.page_url} target="_blank" rel="noopener">
+        View at {sourceName(object.source)} <span aria-hidden="true">↗</span>
+      </a>
+      {rightsUrl(object.rights)
+        ? <a href={rightsUrl(object.rights)} target="_blank" rel="license noopener">{rightsName(object.rights)}</a>
+        : <span>{rightsName(object.rights)}</span>}
+      {object.credit_line && <span>{object.credit_line}</span>}
+    </p>
+  </figcaption>
+</figure>

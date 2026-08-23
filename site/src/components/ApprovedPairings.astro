@@ -1,0 +1,84 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+import { rightsName, rightsUrl, sefariaUrl } from '../lib/exhibitions.js';
+
+const { pairings = [], decision = null } = Astro.props;
+---
+
+{pairings.length > 0 && (
+<section class="approved-pairings" aria-labelledby="approved-heading">
+  <header>
+    <p class="eyebrow">Approved pairings</p>
+    <h2 id="approved-heading">Reviewed, decided, published.</h2>
+    <p>
+      These are the only object–passage connections on this page that carry an
+      editorial decision. Each was approved
+      {decision?.decidedAt && <> on {decision.decidedAt}</>}
+      against written criteria: a <em>contextual</em> pairing rests on scholarship read and cited at page level; a
+      <em>parallel</em> pairing asserts careful comparison only. Every object below is rights-cleared for this
+      noncommercial build, checked again at compile time.
+      {decision?.summary && <> {decision.summary}</>}
+    </p>
+  </header>
+  <div class="approved-list">
+    {pairings.map((pairing, index) => (
+      <article class="approved-card">
+        <div class="approved-image">
+          {pairing.object.imageUrl
+            ? <img src={pairing.object.imageUrl} alt={pairing.object.title} loading="lazy" />
+            : <div class="image-missing">Live image unavailable</div>}
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <small class="research-image-credit">
+            {pairing.object.accessionNumber && <>{pairing.object.accessionNumber} · </>}
+            {rightsUrl(pairing.object.rightsUrl)
+              ? <a href={rightsUrl(pairing.object.rightsUrl)} target="_blank" rel="license noopener">{pairing.object.rightsLabel}</a>
+              : pairing.object.rightsLabel}
+            {pairing.object.creditLine && <> · {pairing.object.creditLine}</>}
+          </small>
+        </div>
+        <div class="approved-copy">
+          <div class="research-question-kicker">
+            <span>{pairing.family.replaceAll('-', ' ')}</span>
+            <EvidenceBadge type={pairing.linkType} compact />
+          </div>
+          <h3>{pairing.object.title} <i>beside</i> {pairing.passage.ref}</h3>
+          <p class="question-lexeme" lang="he" dir="rtl">{pairing.lexeme}</p>
+          <p class="approved-assertion">{pairing.assertion}</p>
+          <div class="question-facts">
+            <span>{pairing.object.dateDisplay}</span>
+            <span>{pairing.object.medium}</span>
+            <span class:list={['place-fact', pairing.object.placeScope]}>{pairing.object.place}</span>
+          </div>
+          <figure class="approved-passage">
+            <blockquote class="passage-he approved-passage-he" lang="he" dir="rtl">{pairing.passage.hebrew}</blockquote>
+            {pairing.passage.english && <blockquote class="approved-passage-en">{pairing.passage.english}</blockquote>}
+            <figcaption>
+              {pairing.passage.heRef} — Hebrew: {pairing.passage.hebrewVersion}
+              ({pairing.passage.hebrewLicense}); English: {pairing.passage.englishVersion}
+              ({pairing.passage.englishLicense}).
+            </figcaption>
+          </figure>
+          {pairing.citations.length > 0 && (
+            <div class="approved-citations">
+              <strong>Sources</strong>
+              <ol>
+                {pairing.citations.map((citation) => (
+                  <li>
+                    {citation.url
+                      ? <a href={citation.url} target="_blank" rel="noreferrer">{citation.citation}</a>
+                      : citation.citation}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <div class="question-actions">
+            {pairing.object.pageUrl && <a href={pairing.object.pageUrl} target="_blank" rel="noreferrer">Museum record ↗</a>}
+            <a href={sefariaUrl(pairing.passage.ref)} target="_blank" rel="noreferrer">Read on Sefaria ↗</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+)}

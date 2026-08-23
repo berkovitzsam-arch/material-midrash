@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EvidenceBadge from './EvidenceBadge.astro';
+import ObjectPlate from './ObjectPlate.astro';
+import PassageBlock from './PassageBlock.astro';
+import { copyFor, layerName } from '../lib/exhibitions.js';
+import { objectPath, textPath } from '../lib/collection.js';
+import data from '../data/pairings.json';
+
+const { concept } = Astro.props;
+const copy = copyFor(concept);
+const lead = concept.objects[0];
+const currentIndex = data.concepts.findIndex((item) => item.slug === concept.slug);
+const next = data.concepts[(currentIndex + 1) % data.concepts.length];
+const nextCopy = copyFor(next);
+---
+<BaseLayout title={copy.title} description={copy.deck} canonicalPath={`/exhibitions/${concept.slug}/`} pageClass="exhibition-page">
+  <article class="exhibition">
+    <header class="exhibition-cover">
+      <div class="exhibition-cover-copy">
+        <p class="eyebrow">Object study {copy.number} · {copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p class="title-he" lang="he" dir="rtl">{concept.display_he}</p>
+        <p class="exhibition-deck">{copy.deck}</p>
+        <div class="cover-meta">
+          <EvidenceBadge type={lead.link_type} />
+          <span>{concept.passages.length} {concept.passages.length === 1 ? 'text' : 'texts'}</span>
+          <span>{concept.objects.length} {concept.objects.length === 1 ? 'object' : 'objects'}</span>
+        </div>
+      </div>
+      <div class="cover-image">
+        <img src={lead.image_url} alt={lead.title} loading="eager" decoding="async" />
+        <p>{lead.title}</p>
+      </div>
+    </header>
+
+    <nav class="exhibition-guide" aria-label="Exhibition guide">
+      <span>Begin with the text</span>
+      <span aria-hidden="true">—</span>
+      <span>Meet the object</span>
+      <span aria-hidden="true">—</span>
+      <span>Examine the connection</span>
+    </nav>
+
+    <section class="room text-room">
+      <div class="room-intro">
+        <p class="eyebrow">Room one</p>
+        <h2>Begin with the text</h2>
+        <p>The passage comes first. The objects do not explain it; they give its physical language—metal, glass, flame, sound, image—a body.</p>
+      </div>
+      <div class="passage-stack">
+        {concept.passages.map((passage, index) => <PassageBlock passage={passage} index={index} />)}
+      </div>
+    </section>
+
+    <section class="interlude" aria-label="Curatorial transition">
+      <p class="eyebrow">A material reading</p>
+      <blockquote>{copy.transition}</blockquote>
+    </section>
+
+    <section class="object-room">
+      <header class="room-heading">
+        <p class="eyebrow">Room two</p>
+        <h2>Meet the surviving objects</h2>
+        <p>Each object is shown under its museum’s open-access terms and linked back to its collection record.</p>
+      </header>
+      <div class="object-sequence">
+        {concept.objects.map((object, index) => <ObjectPlate object={object} index={index} />)}
+      </div>
+    </section>
+
+    <section class="evidence-room">
+      <div>
+        <p class="eyebrow">Room three</p>
+        <h2>What connects them?</h2>
+        <p>The exhibition never asks resemblance to do the work of evidence. Every pairing carries a label describing precisely how much is being claimed.</p>
+      </div>
+      <ol class="evidence-chain">
+        <li>
+          <span>01</span>
+          <div><strong>Text</strong><p>{concept.passages.map((passage, index) => <>{index > 0 && ' · '}<a href={textPath(passage.ref)}>{passage.ref}</a></>)}</p></div>
+        </li>
+        <li>
+          <span>02</span>
+          <div><strong>Material question</strong><p>{copy.eyebrow}</p></div>
+        </li>
+        <li>
+          <span>03</span>
+          <div><strong>Museum object</strong><p><a href={objectPath(lead)}>{lead.title}</a></p></div>
+        </li>
+        <li class={`chain-result evidence-${lead.link_type}`}>
+          <span>→</span>
+          <div><strong><EvidenceBadge type={lead.link_type} /></strong><p>{lead.link_type === 'parallel' ? 'No scholar has claimed a historical link between this passage and this object.' : lead.citation_display}</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="exhibition-end">
+      <p class="eyebrow">Continue through the object studies</p>
+      <a href={`/exhibitions/${next.slug}/`}>
+        <span>Object study {nextCopy.number}</span>
+        <strong>{nextCopy.shortTitle}</strong>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="end-layers">
+        {concept.layers.map((layer) => <span>{layerName(layer)}</span>)}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

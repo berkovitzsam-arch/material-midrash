@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExhibitionCard from '../components/ExhibitionCard.astro';
+import ObjectCard from '../components/ObjectCard.astro';
+import TextCard from '../components/TextCard.astro';
+import data from '../data/pairings.json';
+import { buildObjectRecords, buildTextRecords } from '../lib/collection.js';
+
+const objects = buildObjectRecords(data);
+const texts = buildTextRecords(data);
+const total = data.concepts.length + objects.length + texts.length;
+---
+<BaseLayout title="Explore" description="Search Material Midrash by passage, object, concept, material, or historical layer.">
+  <header class="page-intro explore-intro">
+    <p class="eyebrow">The collection</p>
+    <h1>Begin anywhere.</h1>
+    <p>Search a passage, object, concept, material, or historical layer. Results remain limited to connections that have passed the museum’s review gate.</p>
+    <label class="collection-search">
+      <span class="sr-only">Search the curated collection</span>
+      <input id="collection-search" type="search" placeholder="Try “Exodus 25:31”, “glass”, or “shofar”" autocomplete="off" />
+      <span aria-hidden="true">⌕</span>
+    </label>
+    <div class="collection-toolbar">
+      <div class="collection-tabs" role="group" aria-label="Collection type">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="exhibitions" aria-pressed="false">Exhibitions <span>{data.concepts.length}</span></button>
+        <button type="button" data-filter="objects" aria-pressed="false">Objects <span>{objects.length}</span></button>
+        <button type="button" data-filter="texts" aria-pressed="false">Texts <span>{texts.length}</span></button>
+      </div>
+      <p class="search-count" id="search-count" aria-live="polite">Showing all {total} records</p>
+    </div>
+  </header>
+
+  <div class="collection-browser" id="collection-browser">
+    <section class="collection-group" data-group="exhibitions">
+      <header><p class="eyebrow">Curated journeys</p><h2>Exhibitions</h2></header>
+      <div class="exhibition-grid">{data.concepts.map((concept) => <ExhibitionCard concept={concept} />)}</div>
+    </section>
+    <section class="collection-group" data-group="objects">
+      <header><p class="eyebrow">Material witnesses</p><h2>Objects</h2></header>
+      <div class="object-collection-grid">{objects.map((object) => <ObjectCard object={object} record={object} />)}</div>
+    </section>
+    <section class="collection-group" data-group="texts">
+      <header><p class="eyebrow">Textual foundations</p><h2>Texts</h2></header>
+      <div class="text-collection-list">{texts.map((text) => <TextCard text={text} />)}</div>
+    </section>
+  </div>
+
+  <div class="no-results" id="no-results" hidden>
+    <p class="eyebrow">No curated connection yet</p>
+    <h2>The wider pipeline may have candidates, but the public museum only shows reviewed pairings.</h2>
+    <p>Try a broader term or switch to another collection.</p>
+  </div>
+  <script is:inline>
+    const input = document.querySelector('#collection-search');
+    const browser = document.querySelector('#collection-browser');
+    const items = [...browser.querySelectorAll('[data-collection-item]')];
+    const groups = [...browser.querySelectorAll('[data-group]')];
+    const tabs = [...document.querySelectorAll('[data-filter]')];
+    const count = document.querySelector('#search-count');
+    const empty = document.querySelector('#no-results');
+    let activeKind = 'all';
+
+    function updateCollection() {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      items.forEach((item) => {
+        const kindMatches = activeKind === 'all' || item.dataset.kind === activeKind;
+        const queryMatches = !query || item.dataset.search.includes(query);
+        item.hidden = !(kindMatches && queryMatches);
+        if (!item.hidden) visible += 1;
+      });
+      groups.forEach((group) => {
+        group.hidden = ![...group.querySelectorAll('[data-collection-item]')].some((item) => !item.hidden);
+      });
+      const label = activeKind === 'all' ? 'records' : activeKind;
+      count.textContent = `${visible} ${label} ${query ? 'found' : 'on view'}`;
+      empty.hidden = visible !== 0;
+    }
+
+    input?.addEventListener('input', updateCollection);
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      activeKind = tab.dataset.filter;
+      tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
+      updateCollection();
+    }));
+  </script>
+</BaseLayout>

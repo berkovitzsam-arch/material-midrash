@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldResearchNotebook from '../../components/WorldResearchNotebook.astro';
+import { worlds } from '../../data/worlds.js';
+import pilotSummaries from '../../data/world-pilots.json';
+import { bavliResearch } from '../../data/bavli-research.js';
+
+export function getStaticPaths() {
+  return worlds.map((world) => ({ params: { slug: world.slug }, props: { world } }));
+}
+
+const { world } = Astro.props;
+const currentIndex = worlds.findIndex((item) => item.slug === world.slug);
+const next = worlds[(currentIndex + 1) % worlds.length];
+const pilot = pilotSummaries[world.slug];
+const research = world.slug === 'babylonian-talmud' ? bavliResearch : null;
+---
+<BaseLayout title={world.title} description={world.deck} canonicalPath={`/worlds/${world.slug}/`} pageClass="world-page">
+  <article>
+    <header class="world-cover">
+      <div class="world-cover-number" aria-hidden="true">{world.order}</div>
+      <div class="world-cover-copy">
+        <p class="eyebrow">{world.phase}</p>
+        <h1>{world.title}</h1>
+        <p class="world-title-he" lang="he" dir="rtl">{world.titleHe}</p>
+        <p class="world-deck">{world.deck}</p>
+      </div>
+      <div class="world-coordinates">
+        <div><span>Place</span><strong>{world.place}</strong></div>
+        <div><span>Period</span><strong>{world.period}</strong></div>
+        <div><span>Method</span><strong>Objects first, then texts</strong></div>
+      </div>
+    </header>
+
+    <section class="world-premise">
+      <p class="eyebrow">The premise</p>
+      <blockquote>{world.premise}</blockquote>
+    </section>
+
+    {!research && pilot && (
+      <section class="pilot-results">
+        <div>
+          <p class="eyebrow">First discovery run</p>
+          <h2>The pipeline found a field worth reviewing.</h2>
+          <p>The counts below are research leads, not published connections. Candidate objects and passages remain outside the public collection until their language, historical setting, and material fit are reviewed.</p>
+        </div>
+        <dl>
+          <div><dt>{pilot.stats.catalog_objects}</dt><dd>Museum objects cataloged</dd></div>
+          <div><dt>{pilot.stats.unique_text_refs}</dt><dd>Distinct Bavli references sampled</dd></div>
+          <div><dt>{pilot.stats.pairing_candidates}</dt><dd>Unreviewed object-type leads</dd></div>
+          <div><dt>{pilot.stats.families}</dt><dd>Material families tested</dd></div>
+        </dl>
+      </section>
+    )}
+
+    {research && <WorldResearchNotebook research={research} />}
+
+    <section class="world-scope">
+      <div class="world-scope-heading">
+        <p class="eyebrow">Research frame</p>
+        <h2>What counts as part of this world?</h2>
+      </div>
+      <ol>
+        {world.corpus.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>)}
+      </ol>
+    </section>
+
+    {!research && <section class="object-field">
+      <header>
+        <p class="eyebrow">The material catalog</p>
+        <h2>Start with families of things.</h2>
+        <p>These categories guide the museum harvest before any famous passage is chosen.</p>
+      </header>
+      <div class="object-family-grid">
+        {world.objectFamilies.map(([title, description], index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>}
+
+    <section class="world-workflow">
+      <div>
+        <p class="eyebrow">How a connection earns its place</p>
+        <h2>The search runs backward.</h2>
+      </div>
+      <ol>
+        <li><span>Museum field</span><strong>Harvest by time, place, culture, material, and object type.</strong></li>
+        <li><span>Object vocabulary</span><strong>Normalize names, uses, actions, and Hebrew or Aramaic terms.</strong></li>
+        <li><span>Corpus search</span><strong>Look for senses and contexts inside the selected works.</strong></li>
+        <li><span>Review</span><strong>Publish only after linguistic, historical, and curatorial judgment.</strong></li>
+      </ol>
+    </section>
+
+    <section class="world-questions">
+      <div>
+        <p class="eyebrow">Questions this world can ask</p>
+        <h2>Objects become research prompts.</h2>
+      </div>
+      <ul>
+        {world.questions.map((question) => <li>{question}</li>)}
+      </ul>
+    </section>
+
+    <aside class="world-caution">
+      <p class="eyebrow">Boundary of the claim</p>
+      <p>{world.caution}</p>
+    </aside>
+
+    <section class="world-next">
+      <p class="eyebrow">Continue to another world</p>
+      <a href={`/worlds/${next.slug}/`}>
+        <span>World {next.order}</span>
+        <strong>{next.title}</strong>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  </article>
+</BaseLayout>

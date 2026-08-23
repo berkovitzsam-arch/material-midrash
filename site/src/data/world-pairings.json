@@ -1,0 +1,600 @@
+{
+  "babylonian-talmud": {
+    "world": "babylonian-talmud",
+    "publication_mode": "noncommercial",
+    "decided_at": "2026-08-23",
+    "decided_by": "Claude, acting as project owner under Sam's explicit delegation of this session",
+    "summary": "13 approved (5 contextual, 8 parallel), 7 retained as research questions, 2 holds unchanged.",
+    "pairings": [
+      {
+        "id": "babylonian-talmud::amulets-ritual::met:322405::Sanhedrin 67b:11::כשפים",
+        "family": "amulets-ritual",
+        "link_type": "contextual",
+        "assertion": "Abaye distinguishes two kinds of practitioner by their equipment: one who insists on a particular vessel is working with a demon, one who does not is merely performing sorcery. This inscribed ceramic bowl, excavated at Ctesiphon, is such a vessel - a spell written in Aramaic on one specific bowl for one specific client. Nothing ties it to any rabbi, and the Bavli never says what a magical vessel looked like.",
+        "lexeme": "כשפים",
+        "citations": [
+          {
+            "citation": "Naveh, Joseph & Shaul Shaked. Amulets and Magic Bowls: Aramaic Incantations of Late Antiquity. 2nd ed., with additions and corrections. Jerusalem: Magnes Press / Leiden: Brill. ISBN 978-965-223-531-2. Pp. 13-14 (material forms and containers), 48 (the qmyʼ tb formula), 90 (the Maʼon/Nirim synagogue hoard).",
+            "url": ""
+          },
+          {
+            "citation": "Shaked, Shaul, James Nathan Ford & Siam Bhayro. 2013. Aramaic Bowl Spells: Jewish Babylonian Aramaic Bowls, Volume One (Magical and Religious Literature of Late Antiquity 1). Leiden: Brill. Introduction, pp. 7-8.",
+            "url": "https://archive.org/stream/AramaicBowlSpellsJewishBabylonianAramaicBowls/aramaic_bowl_spells_jewish_babylonian_aramaic_bowls_djvu.txt"
+          },
+          {
+            "citation": "Bohak, Gideon. Ancient Jewish Magic: A History. Cambridge: Cambridge University Press, 2008 (paperback ed. 2011). ISBN 978-0-521-18098-6. Pp. 370-373 (the chapter 'Magic and magicians in rabbinic literature', section 'Amulets'); also pp. 315-317 on the Maʼon/Nirim cache.",
+            "url": ""
+          },
+          {
+            "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+            "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873"
+          }
+        ],
+        "object": {
+          "key": "met:322405",
+          "source": "met",
+          "source_id": "322405",
+          "accession_number": "32.150.90",
+          "title": "Incantation bowl with Aramaic inscription",
+          "date_display": "ca. 5th–6th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-26323-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322405",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Sanhedrin 67b:11",
+          "he_ref": "סנהדרין ס״ז ב:י״א",
+          "hebrew": "אָמַר אַבָּיֵי: דְּקָפֵיד אַמָּנָא – שֵׁד, דְּלָא קָפֵיד אַמָּנָא – כְּשָׁפִים.",
+          "english": "Abaye says: A sorcerer who is particular about using a certain utensil for his sorcery is employing a demon; one who is not particular about using a certain utensil is performing an act of sorcery.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::amulets-ritual::met:322405::Sanhedrin 67b:11::כשפים",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::amulets-ritual::met:322405::Shabbat 61a:16::קמיע",
+        "family": "amulets-ritual",
+        "link_type": "contextual",
+        "assertion": "The Bavli asks what makes an amulet proven - the writing, or the writer. The inscribed bowls of Sasanian Babylonia answer in their own voice: they call themselves qmyʼ, amulet, and the written amulets open by declaring themselves 'a proper amulet'. This one was excavated at Ctesiphon and inscribed in Aramaic. Its text has not been published, and nothing connects it to the rabbis of this sugya.",
+        "lexeme": "קמיע",
+        "citations": [
+          {
+            "citation": "Shaked, Shaul, James Nathan Ford & Siam Bhayro. 2013. Aramaic Bowl Spells: Jewish Babylonian Aramaic Bowls, Volume One (Magical and Religious Literature of Late Antiquity 1). Leiden: Brill. Introduction, pp. 7-8.",
+            "url": "https://archive.org/stream/AramaicBowlSpellsJewishBabylonianAramaicBowls/aramaic_bowl_spells_jewish_babylonian_aramaic_bowls_djvu.txt"
+          },
+          {
+            "citation": "Naveh, Joseph & Shaul Shaked. Amulets and Magic Bowls: Aramaic Incantations of Late Antiquity. 2nd ed., with additions and corrections. Jerusalem: Magnes Press / Leiden: Brill. ISBN 978-965-223-531-2. Pp. 13-14 (material forms and containers), 48 (the qmyʼ tb formula), 90 (the Maʼon/Nirim synagogue hoard).",
+            "url": ""
+          },
+          {
+            "citation": "Bohak, Gideon. Ancient Jewish Magic: A History. Cambridge: Cambridge University Press, 2008 (paperback ed. 2011). ISBN 978-0-521-18098-6. Pp. 370-373 (the chapter 'Magic and magicians in rabbinic literature', section 'Amulets'); also pp. 315-317 on the Maʼon/Nirim cache.",
+            "url": ""
+          },
+          {
+            "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+            "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873"
+          }
+        ],
+        "object": {
+          "key": "met:322405",
+          "source": "met",
+          "source_id": "322405",
+          "accession_number": "32.150.90",
+          "title": "Incantation bowl with Aramaic inscription",
+          "date_display": "ca. 5th–6th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-26323-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322405",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 61a:16",
+          "he_ref": "שבת ס״א א:ט״ז",
+          "hebrew": "תָּנוּ רַבָּנַן: אֵיזֶהוּ קָמֵיעַ מוּמְחֶה — כֹּל שֶׁרִיפֵּא, וְשָׁנָה, וְשִׁלֵּשׁ. אֶחָד קָמֵיעַ שֶׁל כְּתָב וְאֶחָד קָמֵיעַ שֶׁל עִיקָּרִין, אֶחָד חוֹלֶה שֶׁיֵּשׁ בּוֹ סַכָּנָה וְאֶחָד חוֹלֶה שֶׁאֵין בּוֹ סַכָּנָה.",
+          "english": "The Sages taught in the Tosefta : What is an effective amulet? It is any amulet that healed one person once, and healed him again, and healed him a third time. That is the criterion for an effective amulet, and it applies to both a written amulet and an amulet of herbal roots; both if it has proven effective in healing a sick person who is dangerously ill, and if it has proven effective in healing a sick person who is not dangerously ill. It is permitted to go out with these types of amulets on Shabbat.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::amulets-ritual::met:322405::Shabbat 61a:16::קמיע",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::amulets-ritual::met:322408::Shabbat 61a:16::קמיע",
+        "family": "amulets-ritual",
+        "link_type": "contextual",
+        "assertion": "The Mishnah permits carrying an amulet on the Sabbath only if it is min ha-mumḥe - which can mean approved in itself or made by an approved person, and the Bavli argues over both. The test is an outcome test: an amulet that healed three times. It could only be an outcome test, because the writing was rolled into a small tube and never inspected. This bronze case from Ctesiphon is that tube. Its contents are lost, nothing identifies its owner as Jewish, and in Mesopotamia the commoner written form was the inscribed clay bowl - of which this collection holds none.",
+        "lexeme": "קמיע",
+        "citations": [
+          {
+            "citation": "Bohak, Gideon. Ancient Jewish Magic: A History. Cambridge: Cambridge University Press, 2008 (paperback ed. 2011). ISBN 978-0-521-18098-6. Pp. 370-373 (the chapter 'Magic and magicians in rabbinic literature', section 'Amulets'); also pp. 315-317 on the Maʼon/Nirim cache.",
+            "url": ""
+          },
+          {
+            "citation": "Naveh, Joseph & Shaul Shaked. Amulets and Magic Bowls: Aramaic Incantations of Late Antiquity. 2nd ed., with additions and corrections. Jerusalem: Magnes Press / Leiden: Brill. ISBN 978-965-223-531-2. Pp. 13-14 (material forms and containers), 48 (the qmyʼ tb formula), 90 (the Maʼon/Nirim synagogue hoard).",
+            "url": ""
+          },
+          {
+            "citation": "Shaked, Shaul, James Nathan Ford & Siam Bhayro. 2013. Aramaic Bowl Spells: Jewish Babylonian Aramaic Bowls, Volume One (Magical and Religious Literature of Late Antiquity 1). Leiden: Brill. Introduction, pp. 7-8.",
+            "url": "https://archive.org/stream/AramaicBowlSpellsJewishBabylonianAramaicBowls/aramaic_bowl_spells_jewish_babylonian_aramaic_bowls_djvu.txt"
+          },
+          {
+            "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+            "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873"
+          }
+        ],
+        "object": {
+          "key": "met:322408",
+          "source": "met",
+          "source_id": "322408",
+          "accession_number": "32.150.95",
+          "title": "Amulet case",
+          "date_display": "ca. mid-1st millennium CE",
+          "medium": "Bronze, copper, bitumen",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-26811-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322408",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 61a:16",
+          "he_ref": "שבת ס״א א:ט״ז",
+          "hebrew": "תָּנוּ רַבָּנַן: אֵיזֶהוּ קָמֵיעַ מוּמְחֶה — כֹּל שֶׁרִיפֵּא, וְשָׁנָה, וְשִׁלֵּשׁ. אֶחָד קָמֵיעַ שֶׁל כְּתָב וְאֶחָד קָמֵיעַ שֶׁל עִיקָּרִין, אֶחָד חוֹלֶה שֶׁיֵּשׁ בּוֹ סַכָּנָה וְאֶחָד חוֹלֶה שֶׁאֵין בּוֹ סַכָּנָה.",
+          "english": "The Sages taught in the Tosefta : What is an effective amulet? It is any amulet that healed one person once, and healed him again, and healed him a third time. That is the criterion for an effective amulet, and it applies to both a written amulet and an amulet of herbal roots; both if it has proven effective in healing a sick person who is dangerously ill, and if it has proven effective in healing a sick person who is not dangerously ill. It is permitted to go out with these types of amulets on Shabbat.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::amulets-ritual::met:322408::Shabbat 61a:16::קמיע",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::architecture-building::met:322628::Eruvin 76b:7::חלון",
+        "family": "architecture-building",
+        "link_type": "parallel",
+        "assertion": "Every domestic window is one and the same to Rava: four by four handbreadths, within ten handbreadths of the ground. This stucco roundel from Ctesiphon is 62 cm across - comfortably over that threshold - and shows what the rule leaves out, that a Mesopotamian window was closed with a pierced circular screen rather than a square one. No Jewish house is implied.",
+        "lexeme": "חלון",
+        "citations": [],
+        "object": {
+          "key": "met:322628",
+          "source": "met",
+          "source_id": "322628",
+          "accession_number": "32.150.1",
+          "title": "Window roundel",
+          "date_display": "ca. 6th century CE",
+          "medium": "Stucco",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP222635.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322628",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Eruvin 76b:7",
+          "he_ref": "עירובין ע״ו ב:ז׳",
+          "hebrew": "אֵיתִיבֵיהּ רָבָא לְרַב נַחְמָן: אֶחָד לִי חַלּוֹן שֶׁבֵּין שְׁתֵּי חֲצֵירוֹת, וְאֶחָד לִי חַלּוֹן שֶׁבֵּין שְׁנֵי בָתִּים, וְאֶחָד לִי חַלּוֹן שֶׁבֵּין שְׁתֵּי עֲלִיּוֹת, וְאֶחָד לִי חַלּוֹן שֶׁבֵּין שְׁנֵי גַגִּין, וְאֶחָד לִי חַלּוֹן שֶׁבֵּין שְׁנֵי חֲדָרִים — כּוּלָּן אַרְבָּעָה עַל אַרְבָּעָה בְּתוֹךְ עֲשָׂרָה!",
+          "english": "Rava raised an objection to the opinion of Rav Naḥman from that which was taught in a baraita : A window between two courtyards, and a window between two houses, and a window between two attics, and a window between two roofs, and a window between two rooms are all one and the same to me; they all must be four by four handbreadths and within ten handbreadths from the ground. This directly contradicts Rav Naḥman’s opinion.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::architecture-building::met:322628::Eruvin 76b:7::חלון",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::jewelry-adornment::met:322780::Shabbat 63b:6::אצעדה",
+        "family": "jewelry-adornment",
+        "link_type": "parallel",
+        "assertion": "Rav Yosef's objection turns on a bracelet being an ornament and therefore a utensil that can contract impurity, unlike a garter that merely holds up a stocking. This plain bronze bracelet was excavated at Ctesiphon, in the Bavli's own region - an ordinary example of the class the argument is about. It is not connected to any Jewish wearer and the passage never describes a bracelet's appearance.",
+        "lexeme": "אצעדה",
+        "citations": [],
+        "object": {
+          "key": "met:322780",
+          "source": "met",
+          "source_id": "322780",
+          "accession_number": "32.150.204",
+          "title": "Bracelet",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Bronze",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-14245-010.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322780",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 63b:6",
+          "he_ref": "שבת ס״ג ב:ו׳",
+          "hebrew": "מֵתִיב רַב יוֹסֵף: בִּירִית טְהוֹרָה וְיוֹצֵא בָּהּ בְּשַׁבָּת, וְאִילּוּ אֶצְעָדָה טְמֵאָה הִיא!",
+          "english": "Rav Yosef raised an objection: It is stated here that a garter is pure and a woman may go out with it on Shabbat, while a bracelet is ritually impure. It is mentioned explicitly in the verse enumerating the spoils of the war with the Midianites: “And we have brought the Lord’s offering, what every man has gotten, of jewels of gold, armlets, and bracelets, signet rings, earrings, and girdles, to make atonement for our souls before the Lord” (Numbers 31:50). Earlier in that chapter it is written with regard to the spoils: “Purify yourselves on the third day and on the seventh day both you and your captives” (Numbers 31:19). Apparently, a bracelet can become ritually impure.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::jewelry-adornment::met:322780::Shabbat 63b:6::אצעדה",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::lamps-light::met:322742::Shabbat 46a:7::שרגא",
+        "family": "lamps-light",
+        "link_type": "parallel",
+        "assertion": "Rav Yehuda distinguishes an oil lamp from a naphtha lamp: the naphtha one may not be carried on Shabbat because it stinks and therefore serves no purpose but light. Naphtha is a Mesopotamian fuel, from the bitumen seeps of southern Iraq, so this is a distinction about lamps in Babylonia rather than in the Sasanian world at large. This ceramic lamp was excavated at Ctesiphon. Which fuel it burned is not recorded, and nothing links it to a Jewish household.",
+        "lexeme": "שרגא",
+        "citations": [],
+        "object": {
+          "key": "met:322742",
+          "source": "met",
+          "source_id": "322742",
+          "accession_number": "32.150.163",
+          "title": "Lamp",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-14245-005.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322742",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 46a:7",
+          "he_ref": "שבת מ״ו א:ז׳",
+          "hebrew": "אָמַר רַב יְהוּדָה: שְׁרָגָא דְּמִשְׁחָא שְׁרֵי לְטַלְטוֹלַהּ, דְּנַפְטָא — אֲסִיר לְטַלְטוֹלַהּ. רַבָּה וְרַב יוֹסֵף דְּאָמְרִי תַּרְוַיְיהוּ: דְּנַפְטָא נָמֵי שְׁרֵי לְטַלְטוֹלַהּ, דְּהוֹאִיל וַחֲזֵי לְכַסּוֹת בֵּיהּ מָנָא.",
+          "english": "With regard to the halakhot of moving lamps on Shabbat, Rav Yehuda said: With regard to an extinguished oil lamp, it is permitted to move it, whereas a naphtha lamp, it is prohibited to move it. Since the smell of naphtha is unpleasant, the lamp is used exclusively for lighting. Therefore, moving it is prohibited. Rabba and Rav Yosef both said: With regard to a naphtha lamp, too, it is permitted to move it.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::lamps-light::met:322742::Shabbat 46a:7::שרגא",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::seals-documents::met:322538::Shabbat 60a:3::חותם",
+        "family": "seals-documents",
+        "link_type": "contextual",
+        "assertion": "One feature decides everything here: a ring with a seal is a man's working equipment and therefore a burden on Shabbat, while a ring without one is a woman's ornament. Sasanian seals were, in Brunner's words, omnipresent in legal and commercial life, and a seal asserted its owner's identity - which is why the Bavli treats the sealed ring as a tool. But the same scholarship speaks of a man OR a woman's seal, and Sasanian sigillography treats women's seals as a category of their own, so the material record does not clearly support the gendered division the Bavli draws. This seal is attributed broadly to 'Iran or Mesopotamia' and no Jewish owner is implied.",
+        "lexeme": "חותם",
+        "citations": [
+          {
+            "citation": "Azarpay, Guitty (ed.). 2001. Sasanian Seals from the Collection of the late Edward Gans at the University of California, Berkeley, with contributions from Catherine Demos, Edward Gans, Lydia Gans, Wolfgang Heimpel, Anne Draffkorn Kilmer, Sanjyot Mehendale, Jeanette Zerneke. Electronic Cultural Atlas Initiative Publication, UC Berkeley. Pp. 20, 26.",
+            "url": "https://escholarship.org/uc/item/8ns6650c"
+          },
+          {
+            "citation": "Brunner, Christopher J. 1978. Sasanian Stamp Seals in The Metropolitan Museum of Art. New York: The Metropolitan Museum of Art. ISBN 0-87099-176-0. Pp. 7, 9, 41-42.",
+            "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Sasanian_Stamp_Seals_in_The_Metropolitan_Museum_of_Art.pdf"
+          },
+          {
+            "citation": "Ehsani-Chombeli, Azadeh. 2025. 'Middle Iranian words in the Talmud Bavli: mesachat Berachot.' Language Studies (IHCS) 15(2): 215-233. DOI 10.30465/ls.2025.50786.2201. Open access; the גּוּשְׁפַּנְקָא entry read in full (pp. 221-222).",
+            "url": "https://languagestudy.ihcs.ac.ir/article_9949.html?lang=en"
+          },
+          {
+            "citation": "Bivar, A. D. H. 'A Sassanian Iconography of the Dēn.' CAIS archive (cais-soas.com), open access reprint. Read in full.",
+            "url": "https://www.cais-soas.com/CAIS/Art/iconography_den.htm"
+          }
+        ],
+        "object": {
+          "key": "met:322538",
+          "source": "met",
+          "source_id": "322538",
+          "accession_number": "25.80",
+          "title": "Ring seal",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Marble, alabaster",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/me25_80A.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322538",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "ambiguous",
+          "place": "Broad alternative attribution: Iran or Mesopotamia"
+        },
+        "passage": {
+          "ref": "Shabbat 60a:3",
+          "he_ref": "שבת ס׳ א:ג׳",
+          "hebrew": "רַב נַחְמָן בַּר יִצְחָק אָמַר: טוּמְאָה אַשַּׁבָּת קָרָמֵית?! טוּמְאָה, ״כְּלִי מַעֲשֶׂה״ אֲמַר רַחֲמָנָא — וּכְלִי הוּא. שַׁבָּת, מִשּׁוּם מַשּׂוֹי אֲמַר רַחֲמָנָא, אֵין עָלֶיהָ חוֹתָם — תַּכְשִׁיט, יֵשׁ עָלֶיהָ חוֹתָם — מַשּׂוֹי.",
+          "english": "Rav Naḥman bar Yitzḥak said an additional resolution to the contradiction between the mishnayot : Are you raising a contradiction from the halakhot of ritual impurity to the halakhot of Shabbat? The underlying principles of these areas of halakha are totally different. With regard to ritual impurity, the Torah stated: “All vessels with which labor is done” (Numbers 31:51), and a ring with a seal is a vessel and can therefore become ritually impure. However, with regard to Shabbat, the Torah stated that the prohibition is due to the fact that the object is a burden. Therefore, in a case where there is not a seal on it, it is an ornament and may be worn in the public domain. In a case where there is a seal on it, it is a burden and may not be worn.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::seals-documents::met:322538::Shabbat 60a:3::חותם",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::seals-documents::met:322771::Avodah Zarah 31a:10::חותם",
+        "family": "seals-documents",
+        "link_type": "contextual",
+        "assertion": "Rava explains what a 'seal within a seal' actually is: a basin set over the jar's mouth, smeared with clay and stamped. This glass stamp seal is the tool that operation needs, and it is one of only three seals the Met excavated at Ctesiphon - catalogued in the Museum's own published corpus of its Sasanian seals. What was cut on it, and what it sealed, are unknown.",
+        "lexeme": "חותם",
+        "citations": [
+          {
+            "citation": "Azarpay, Guitty (ed.). 2001. Sasanian Seals from the Collection of the late Edward Gans at the University of California, Berkeley, with contributions from Catherine Demos, Edward Gans, Lydia Gans, Wolfgang Heimpel, Anne Draffkorn Kilmer, Sanjyot Mehendale, Jeanette Zerneke. Electronic Cultural Atlas Initiative Publication, UC Berkeley. Pp. 20, 26.",
+            "url": "https://escholarship.org/uc/item/8ns6650c"
+          },
+          {
+            "citation": "Brunner, Christopher J. 1978. Sasanian Stamp Seals in The Metropolitan Museum of Art. New York: The Metropolitan Museum of Art. ISBN 0-87099-176-0. Pp. 7, 9, 41-42.",
+            "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Sasanian_Stamp_Seals_in_The_Metropolitan_Museum_of_Art.pdf"
+          }
+        ],
+        "object": {
+          "key": "met:322771",
+          "source": "met",
+          "source_id": "322771",
+          "accession_number": "32.150.194",
+          "title": "Stamp seal",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Glass, black",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ME32_150_194.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322771",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Avodah Zarah 31a:10",
+          "he_ref": "עבודה זרה ל״א א:י׳",
+          "hebrew": "הֵיכִי דָּמֵי חוֹתָם בְּתוֹךְ חוֹתָם? אָמַר רָבָא: אַגָּנָא דְּפוּמָּא דְּחָבִיתָא שְׁרִיקָא וַחֲתִימָא — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם, וְאִי לָא — לָא. דִּיקּוּלָא וּמִיהַדַּק — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם, לָא מִיהַדַּק — לָא הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם. נוֹד בְּדִיסַקַּיָּא, חֲתִימַת פִּיו לְמַטָּה — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם, פִּיו לְמַעְלָה — לָא הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם, וְכִי כַּיִיף פּוּמֵּיהּ לְגָיו וְצַיִיר וַחֲתִים — הָוֵי חוֹתָם בְּתוֹךְ חוֹתָם.",
+          "english": "The Gemara asks: What is a seal within a seal like? Rava says: A basin placed over the mouth of a barrel that is smeared with clay and stamped with a seal is considered a seal within a seal. And if not, it is not considered a seal within a seal. If a basket is placed over a barrel and is fastened to it, this is a seal within a seal; if it is not fastened to the barrel, it is not a seal within a seal. With regard to a wineskin that is placed in a sack [ disakaya ], if the wineskin’s stopper is facing downward, this is a seal within a seal; if its stopper is facing upward, this is not a seal within a seal. And if he bends the wineskin’s bottleneck inward and ties the sack and seals it, this is also considered a seal within a seal.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::seals-documents::met:322771::Avodah Zarah 31a:10::חותם",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::storage-vessels::met:322402::Chullin 107a:9::כוזא",
+        "family": "storage-vessels",
+        "link_type": "parallel",
+        "assertion": "Two rabbis in two Babylonian towns had vessels made to hold a quarter-log for washing the hands - one of glass at Nehar Pekod, one of earthenware at Huzal. This ceramic jug from Ctesiphon is the everyday form of the second. Its capacity is not recorded, so we cannot say whether it would have served; the same site yielded glass vessels too.",
+        "lexeme": "כוזא",
+        "citations": [],
+        "object": {
+          "key": "met:322402",
+          "source": "met",
+          "source_id": "322402",
+          "accession_number": "32.150.87",
+          "title": "Jug",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-14245-013.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322402",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Chullin 107a:9",
+          "he_ref": "חולין ק״ז א:ט׳",
+          "hebrew": "אַתְקֵין רַב יַעֲקֹב מִנְּהַר פְּקוֹד נַטְלָא בַּת רְבִיעֵתָא, אַתְקֵין רַב אָשֵׁי בְּהוּצָל כּוּזָא בַּת רְבִיעֵתָא.",
+          "english": "The Gemara relates: Rav Ya’akov from Nehar Pekod prepared a glass vessel that could contain a quarter - log of water for washing his hands. Rav Ashi in Huzal likewise prepared an earthenware vessel that could contain a quarter - log .",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "unknown",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::storage-vessels::met:322402::Chullin 107a:9::כוזא",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::storage-vessels::met:322676::Avodah Zarah 65a:9::חבית",
+        "family": "storage-vessels",
+        "link_type": "parallel",
+        "assertion": "A hundred jars for a hundred perutot, or each jar for a peruta - the difference decides whether one tainted jar spoils the whole wage. This storage jar from Ctesiphon stands 86 cm. That is the unit being priced, and a peruta is the smallest coin there was. No transaction connects this jar to the ruling.",
+        "lexeme": "חבית",
+        "citations": [],
+        "object": {
+          "key": "met:322676",
+          "source": "met",
+          "source_id": "322676",
+          "accession_number": "32.150.49",
+          "title": "Storage jar",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-31260-001.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322676",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Avodah Zarah 65a:9",
+          "he_ref": "עבודה זרה ס״ה א:ט׳",
+          "hebrew": "וְהָתַנְיָא: הַשּׂוֹכֵר אֶת הַפּוֹעֵל, וְאָמַר לוֹ: ״הַעֲבֵר לִי מֵאָה חָבִיּוֹת בְּמֵאָה פְּרוּטוֹת״, וְנִמְצֵאת חָבִית שֶׁל יֵין נֶסֶךְ בֵּינֵיהֶן — שְׂכָרוֹ אָסוּר. חָבִית חָבִית בִּפְרוּטָה, וְנִמְצֵאת חָבִית שֶׁל יֵין נֶסֶךְ בֵּינֵיהֶן — שְׂכָרוֹ מוּתָּר.",
+          "english": "And so it is taught in a baraita : In the case of one who hires a laborer and said to him: Transport one hundred barrels for me for one hundred perutot , and a barrel of wine used for a libation was found among them, his wage is forbidden. But if the employer said to him: Transport each barrel for one peruta , and there was a barrel of wine used for a libation among them, his wage is permitted.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::storage-vessels::met:322676::Avodah Zarah 65a:9::חבית",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::storage-vessels::met:322716::Shabbat 78b:1::צלוחית",
+        "family": "storage-vessels",
+        "link_type": "parallel",
+        "assertion": "The Mishnah measures a scrap of reused paper by what it takes to wrap a small flask of perfume - a quantity everyone was expected to be able to picture. This glass bottle from Ctesiphon is 5.7 cm high, the standard scale of a Sasanian perfume container. The measure is tannaitic and the bottle is Mesopotamian; nothing connects them beyond the object type.",
+        "lexeme": "צלוחית",
+        "citations": [],
+        "object": {
+          "key": "met:322716",
+          "source": "met",
+          "source_id": "322716",
+          "accession_number": "32.150.111",
+          "title": "Bottle",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Glass",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ME32_150_111.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322716",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 78b:1",
+          "he_ref": "שבת ע״ח ב:א׳",
+          "hebrew": "נְיָיר מָחוּק — כְּדֵי לִכְרוֹךְ עַל צְלוֹחִית קְטַנָּה שֶׁל פִּלְיָיטוֹן. עוֹר — כְּדֵי לַעֲשׂוֹת קָמֵיעַ. דּוּכְסוּסְטוֹס — כְּדֵי לִכְתּוֹב מְזוּזָה. קְלָף — כְּדֵי לִכְתּוֹב עָלָיו פָּרָשָׁה קְטַנָּה שֶׁבַּתְּפִילִּין, שֶׁהִיא ״שְׁמַע יִשְׂרָאֵל״. דְּיוֹ — כְּדֵי לִכְתּוֹב שְׁתֵּי אוֹתִיּוֹת.",
+          "english": "The measure that determines liability for carrying out paper from which the writing has been erased and which can no longer be used for writing, is equivalent to that which is used to wrap around a small jar of perfume. The measure that determines liability for carrying out animal hide is equivalent to that which is used to make an amulet. The measure that determines liability for carrying out dokhsostos , a layer of the animal hide, is equivalent to that which is used to write a mezuza . The measure that determines liability for carrying out parchment is equivalent to that which is used to write the shortest portion in the phylacteries, which is the portion of Shema Yisrael . The measure that determines liability for carrying out ink is equivalent to that which is used to write two letters.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::storage-vessels::met:322716::Shabbat 78b:1::צלוחית",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::table-vessels::met:322406::Shabbat 43a:1::קערה",
+        "family": "table-vessels",
+        "link_type": "parallel",
+        "assertion": "One may invert a bowl over the lamp so the flame does not catch the beam - a ruling, Rabba explains, for low-ceilinged houses where fires are common. This ceramic bowl from Ctesiphon has a 14.6 cm rim; the Ctesiphon lamp in the same collection is 10.6 cm long. The bowl would cover the lamp. That is a check on plausibility, not evidence that anyone did it.",
+        "lexeme": "קערה",
+        "citations": [],
+        "object": {
+          "key": "met:322406",
+          "source": "met",
+          "source_id": "322406",
+          "accession_number": "32.150.91",
+          "title": "Bowl",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Ceramic",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/me32_150_91.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322406",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Shabbat 43a:1",
+          "he_ref": "שבת מ״ג א:א׳",
+          "hebrew": "אֵיתִיבֵיהּ: כּוֹפִין קְעָרָה עַל הַנֵּר שֶׁלֹּא יֵאָחֵז בַּקּוֹרָה? — בְּבָתֵּי גְּחִינִי דִּשְׁכִיחַ בְּהוּ דְּלֵיקָה.",
+          "english": "Abaye raised another objection to Rabba’s opinion from a baraita : One may overturn a bowl on the oil lamp so that the flame will not set fire to the beam. Apparently, the Sages permitted moving a vessel, even though this is not a common case of preservation. Rabba answered him: This is a case of low -ceilinged houses in which fires are common.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::table-vessels::met:322406::Shabbat 43a:1::קערה",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      },
+      {
+        "id": "babylonian-talmud::tools-crafts::met:322783::Megillah 14b:4::פילכא",
+        "family": "tools-crafts",
+        "link_type": "parallel",
+        "assertion": "Rav Nahman quotes a proverb - a woman spins even while she talks - which only makes sense if the spindle was almost never out of her hands. A spindle was a wooden shaft weighted by a stone whorl; the wood is gone and the whorl survives. This one was excavated at Ctesiphon. It says nothing about who used it, and no Jewish household is implied.",
+        "lexeme": "פילכא",
+        "citations": [
+          {
+            "citation": "Kossowska-Janik, D. 2016. 'Cotton and Wool: Textile Economy in the Serakhs Oasis during the Late Sasanian Period, the Case of Spindle Whorls from Gurukly Depe (Turkmenistan).' Ethnobiology Letters 7. Open access. Read in full.",
+            "url": "https://ojs.ethnobiology.org/index.php/ebl/article/view/682"
+          }
+        ],
+        "object": {
+          "key": "met:322783",
+          "source": "met",
+          "source_id": "322783",
+          "accession_number": "32.150.207",
+          "title": "Whorl",
+          "date_display": "ca. 3rd–7th century CE",
+          "medium": "Diorite (?)",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ME32_150_207.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322783",
+          "credit_line": "",
+          "rights_label": "CC0 1.0",
+          "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "place_scope": "bavli_region",
+          "place": "Mesopotamia Ctesiphon"
+        },
+        "passage": {
+          "ref": "Megillah 14b:4",
+          "he_ref": "מגילה י״ד ב:ד׳",
+          "hebrew": "אָמַר רַב נַחְמָן, הַיְינוּ דְּאָמְרִי אִינָשֵׁי: אִיתְּתָא בַּהֲדֵי שׁוּתָא פִּילְכָּא. אִיכָּא דְּאָמְרִי: שָׁפֵיל וְאָזֵיל בַּר אֲווֹזָא וְעֵינוֹהִי מִיטַּיְיפִי.",
+          "english": "Rav Naḥman said that this explains the folk saying that people say: While a woman is engaged in conversation she also holds the spindle, i.e., while a woman is engaged in one activity she is already taking steps with regard to another. Abigail came to David in order to save her husband Nabal, but at the same time she indicates that if her husband dies, David should remember her and marry her. And indeed, after Nabal’s death David took Abigail for his wife. Some say that Rav Naḥman referred to a different saying: The goose stoops its head as it goes along, but its eyes look on from afar to find what it is looking for. So too, Abigail acted in similar fashion.",
+          "hebrew_version": "William Davidson Edition - Vocalized Aramaic",
+          "english_version": "William Davidson Edition - English",
+          "hebrew_license": "CC-BY-NC",
+          "english_license": "CC-BY-NC"
+        },
+        "review_decision": {
+          "candidate_id": "babylonian-talmud::tools-crafts::met:322783::Megillah 14b:4::פילכא",
+          "decision": "shortlist",
+          "reviewed_at": "2026-08-02T00:00:00+00:00"
+        }
+      }
+    ]
+  }
+}

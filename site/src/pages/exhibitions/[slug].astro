@@ -1,0 +1,11 @@
+---
+import ExhibitionView from '../../components/ExhibitionView.astro';
+import data from '../../data/pairings.json';
+
+export function getStaticPaths() {
+  return data.concepts.map((concept) => ({ params: { slug: concept.slug }, props: { concept } }));
+}
+
+const { concept } = Astro.props;
+---
+<ExhibitionView concept={concept} />

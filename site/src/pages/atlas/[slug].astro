@@ -1,30 +1,11 @@
 ---
-import '../../styles/global.css';
-import PairingCard from '../../components/PairingCard.astro';
+import ExhibitionView from '../../components/ExhibitionView.astro';
 import data from '../../data/pairings.json';
 
 export function getStaticPaths() {
-  return data.concepts.map((concept) => ({
-    params: { slug: concept.slug },
-    props: { concept },
-  }));
+  return data.concepts.map((concept) => ({ params: { slug: concept.slug }, props: { concept } }));
 }
 
 const { concept } = Astro.props;
 ---
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{concept.display_en} — Sefaria × Museums</title>
-</head>
-<body>
-  <main>
-    <p class="lede"><a href="/">← Atlas</a></p>
-    <h1>{concept.display_en} <span class="he">{concept.display_he}</span></h1>
-    <div class="single">
-      <PairingCard concept={concept} />
-    </div>
-  </main>
-</body>
-</html>
+<ExhibitionView concept={concept} />

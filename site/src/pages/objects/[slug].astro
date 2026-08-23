@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceBadge from '../../components/EvidenceBadge.astro';
+import TextCard from '../../components/TextCard.astro';
+import data from '../../data/pairings.json';
+import { buildObjectRecords, buildTextRecords } from '../../lib/collection.js';
+import { rightsName, rightsUrl, sourceName } from '../../lib/exhibitions.js';
+
+const objectRecords = buildObjectRecords(data);
+const textRecords = buildTextRecords(data);
+
+export function getStaticPaths() {
+  return buildObjectRecords(data).map((object) => ({ params: { slug: object.slug }, props: { object } }));
+}
+
+const { object } = Astro.props;
+const connectedTexts = object.passages.map((passage) => textRecords.find((item) => item.ref === passage.ref)).filter(Boolean);
+const facts = [
+  ['Date', object.date_display],
+  ['Culture', object.culture],
+  ['Classification', object.classification],
+  ['Medium', object.medium],
+].filter(([, value]) => value);
+---
+<BaseLayout title={object.title} description={`A museum object connected to ${object.passages.map((item) => item.ref).join(', ')} in Material Midrash.`} canonicalPath={`/objects/${object.slug}/`} pageClass="object-page">
+  <article class="object-record">
+    <header class="object-record-hero">
+      <div class="object-record-image"><img src={object.image_url} alt={object.title} loading="eager" decoding="async" /></div>
+      <div class="object-record-heading">
+        <p class="eyebrow">Object record · {sourceName(object.source)}</p>
+        <h1>{object.title}</h1>
+        <EvidenceBadge type={object.link_type} />
+        {object.assertion && <p class="object-record-assertion">{object.assertion}</p>}
+        <a class="primary-action" href={object.page_url} target="_blank" rel="noopener">View museum record <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <section class="record-facts">
+      <div><p class="eyebrow">Catalog</p><h2>What the museum records</h2></div>
+      <dl>
+        {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        <div><dt>Image rights</dt><dd>{rightsUrl(object.rights) ? <a href={rightsUrl(object.rights)} target="_blank" rel="license noopener">{rightsName(object.rights)}</a> : rightsName(object.rights)}</dd></div>
+        {object.credit_line && <div><dt>Image credit</dt><dd>{object.credit_line}</dd></div>}
+        <div><dt>Source</dt><dd>{sourceName(object.source)}</dd></div>
+      </dl>
+    </section>
+
+    <section class="record-connections">
+      <header><p class="eyebrow">In Material Midrash</p><h2>Where this object leads</h2><p>The object appears only where a pairing has passed the project’s review gate.</p></header>
+      <div class="record-exhibition-links">
+        {object.exhibitions.map((exhibition) => (
+          <a href={`/exhibitions/${exhibition.slug}/`}>
+            <span>Exhibition {exhibition.copy.number}</span>
+            <strong>{exhibition.copy.shortTitle}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="connected-records">
+      <header><p class="eyebrow">Connected passages</p><h2>Read the texts beside it</h2></header>
+      <div class="text-collection-list">{connectedTexts.map((text) => <TextCard text={text} />)}</div>
+    </section>
+  </article>
+</BaseLayout>
