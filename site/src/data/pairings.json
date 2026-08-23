@@ -217,6 +217,7 @@
           "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
           "image_url": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Flh3.googleusercontent.com%2FUpVGVEWLOtGQMEEXNH3-zj9e8C-7M4byhs8EwNiZrXvYNEsmCmxB3UcQ83gPfCpDRxcyWvHsZ7fQTDZPEqdhIzsxjzU%3Ds0&type=IMAGE",
           "page_url": "http://hdl.handle.net/10934/RM0001.COLLECT.351443",
+          "credit_line": "Rijksmuseum, Amsterdam",
           "link_type": "parallel",
           "assertion": "A shofar with its Hebrew inscription still legible.",
           "citation_display": "",
@@ -233,6 +234,7 @@
           "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
           "image_url": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Flh5.ggpht.com%2FVtBmOFKSzGUlhdmlWKjSeHajBNyD1tI0QS2KFFoWjwLmR0yPUvedxm3k6DVV6jFj5R7794lboUSYNoUCLkaPeSgcFZo%3Ds0&type=IMAGE",
           "page_url": "http://hdl.handle.net/10934/RM0001.COLLECT.537951",
+          "credit_line": "Rijksmuseum, Amsterdam",
           "link_type": "parallel",
           "assertion": "From the synagogue at Jodensavanne, in Suriname.",
           "citation_display": "",
@@ -361,5 +363,6 @@
       "creation"
     ]
   },
-  "current_portion": "Eikev"
+  "current_portion": "Eikev",
+  "publication_mode": "noncommercial"
 }

@@ -15,7 +15,7 @@ from pipeline import candidates as candidates_mod
 from pipeline import concepts as concepts_mod
 from pipeline import db
 from pipeline.candidates import Candidate
-from pipeline.sources import aic, british_museum, cleveland, europeana, met
+from pipeline.sources import aic, british_museum, cleveland, europeana, manual, met
 from pipeline import world_build
 from pipeline import world_discovery
 from pipeline import world_inventory
@@ -70,6 +70,19 @@ def cmd_ingest(args) -> int:
         input_path = Path(args.input)
         with input_path.open(encoding="utf-8-sig", newline="") as handle:
             count = db.upsert_objects(conn, british_museum.parse_csv(handle))
+    elif args.source == "manual":
+        if not args.input:
+            print(
+                "manual ingest requires --input PATH to a reviewed JSONL manifest",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            records = manual.parse_jsonl(Path(args.input))
+        except manual.ManualManifestError as exc:
+            print(f"manual manifest rejected; {exc}", file=sys.stderr)
+            return 1
+        count = db.upsert_objects(conn, records)
     else:
         print(f"unknown source: {args.source}", file=sys.stderr)
         return 1
@@ -417,11 +430,11 @@ def main(argv=None) -> int:
     ingest = sub.add_parser("ingest", help="load a museum source into SQLite")
     ingest.add_argument(
         "--source", required=True,
-        choices=["met", "cleveland", "aic", "british-museum"],
+        choices=["met", "cleveland", "aic", "british-museum", "manual"],
     )
     ingest.add_argument(
         "--input",
-        help="source export file; currently required for british-museum",
+        help="source export file; required for british-museum and manual",
     )
     ingest.set_defaults(func=cmd_ingest)
 

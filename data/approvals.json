@@ -2,43 +2,73 @@
   "approved": [
     {
       "id": "menorah::met:465921",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "menorah::cleveland:130344",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "oil-lamp::met:239871",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "incense-altar::met:479334",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "incense-altar::met:244445",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "incense-altar::met:242365",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "shofar::europeana:/90402/BK_NM_9739",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "shofar::europeana:/90402/NG_2013_22_2",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "tree-of-life::cleveland:144148",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     },
     {
       "id": "creation::cleveland:166365",
-      "link_type": "parallel"
+      "link_type": "parallel",
+      "editorial_status": "reviewed-keep",
+      "editorial_reviewed": "2026-08-23",
+      "reviewed_by": "Claude (delegated editorial authority)"
     }
   ],
   "rejected": [

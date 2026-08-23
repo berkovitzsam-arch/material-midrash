@@ -9,8 +9,8 @@ _COLUMNS = (
     "classification", "medium", "rights", "credit_line", "image_url", "page_url",
     "aat_urls", "wikidata_urls", "start_year", "end_year",
     "accession_number", "object_name", "dimensions", "geography_type",
-    "city", "country", "region", "subregion", "locale", "locus",
-    "excavation",
+    "city", "country", "region", "subregion",     "locale", "locus",
+    "excavation", "notes",
 )
 
 _ADDITIVE_COLUMNS = {
@@ -26,6 +26,7 @@ _ADDITIVE_COLUMNS = {
     "locus": "TEXT NOT NULL DEFAULT ''",
     "excavation": "TEXT NOT NULL DEFAULT ''",
     "credit_line": "TEXT NOT NULL DEFAULT ''",
+    "notes": "TEXT NOT NULL DEFAULT ''",
 }
 
 SCHEMA = """
@@ -56,6 +57,7 @@ CREATE TABLE IF NOT EXISTS objects (
     locale        TEXT NOT NULL DEFAULT '',
     locus         TEXT NOT NULL DEFAULT '',
     excavation    TEXT NOT NULL DEFAULT '',
+    notes         TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (source, source_id)
 );
 
@@ -117,6 +119,7 @@ def _row_to_object(row: sqlite3.Row) -> MuseumObject:
         locale=row["locale"],
         locus=row["locus"],
         excavation=row["excavation"],
+        notes=row["notes"],
     )
 
 
@@ -138,6 +141,7 @@ def upsert_objects(conn: sqlite3.Connection, objects: Iterable[MuseumObject]) ->
                 obj.accession_number, obj.object_name, obj.dimensions,
                 obj.geography_type, obj.city, obj.country, obj.region,
                 obj.subregion, obj.locale, obj.locus, obj.excavation,
+                obj.notes,
             ),
         )
         cur = conn.execute(

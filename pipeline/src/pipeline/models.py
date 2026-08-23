@@ -31,6 +31,7 @@ class MuseumObject:
     locale: str = ""
     locus: str = ""
     excavation: str = ""
+    notes: str = ""
 
     @property
     def key(self) -> str:

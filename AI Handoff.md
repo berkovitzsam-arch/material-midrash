@@ -1703,3 +1703,54 @@ collections integration, or the canonical fix.
 **Next:** Sam pushes → site deploys itself. Then: ingest new objects (Humboldt brick via manual record?
 Náprstek drachms?), fix the two matcher false positives as part of the next discovery cycle, extend the
 world-build/collection pattern when Meiri/Rambam worlds mature.
+
+### 2026-08-23 — Rambam world scoped; manual ingest built; the ten provisional pairings adjudicated (ox-alpha)
+
+CEO session continuation. Three workstreams.
+
+**1. Rambam world scoping dossier** (`docs/research/rambam-world-scoping.md`, research agent). The
+decisive finding: **Princeton Geniza Project publishes open CSVs on GitHub — 36,191 documents with
+IIIF manifest links, no key — and 900 documents mention Maimonides**, including his autograph
+responsum (PGPID 458). Rights split: Cambridge T-S (the famous autographs) is research-only, but
+**JTS via Princeton Figgy is CC0** (7,731 fragments, verified on live manifests); Bodleian BY-NC.
+Museum side measured against our own DB: Met glass coin weights 84 in-window, tiraz Cleveland 91 +
+Met 34, inkwells/pen boxes 57. Corpus side: two Sefaria defects measured (bare MT filter pulls
+commentary apparatus; Guide Hebrew search returned 0). **Recommendation: build now, behind
+deployment; first move is a PGP document-ingest adapter + one prototype family (scribal culture:
+JTS CC0 fragments × Hilkhot Tefillin × Met inkwells). Needs one editorial decision from Sam: a
+`documentary` evidence tier — a Geniza letter is not "scholarship" and cannot be `direct` under
+current definitions, but it is stronger than any `contextual` citation we have.**
+
+**2. Manual-records ingest path + the Humboldt brick** (pipeline agent, TDD). New
+`ingest --source manual --input <jsonl>` (`pipeline/src/pipeline/sources/manual.py`,
+`ManualManifestError` lists ALL problems with line numbers, rights-tier/license consistency checks,
+idempotent upsert, `notes` column added additively). The Humboldt stamped mudbrick was verified LIVE
+against Europeana + IIIF: identity ✓ (Lehmziegel m. Siegel, Inv. 076.82), place ✓ (country-level
+Iraq only), image ✓ (200), license ✓ CC BY-SA 4.0 with verbatim attribution string — **but it
+carries NO date and NO culture anywhere in its records. It was therefore NOT given Sasanian dates**
+(no-fabrication rule) and so does not yet enter the Bavli census: 1042 → 1042 until an honest date
+exists. The record sits ingested and correctly place-scoped (`bavli_region`, medium confidence,
+verified against `assess_place`) waiting only for a date. Getting one is a new Sam action: ask
+Humboldt's Mediathek or find a published parallel-dated comparison. Tests 271 → **288**.
+
+**3. Editorial review of the ten provisional concept pairings** (this agent;
+`docs/decisions/2026-08-23-concept-pairing-review.md`). Live verification: all three Cleveland
+objects confirmed via API (titles/dates/CC0 match), both shofars confirmed at Europeana (PDM 1.0),
+all five Met images return 200 despite the Met API being fully down today (whole endpoints 404 —
+second distinct failure mode this week; do not confuse with data withdrawal). All ten assertions are
+honest modest parallels. **KEEP all ten**, now marked `editorial_status: reviewed-keep` per entry.
+Added `Rijksmuseum, Amsterdam` credit lines to the two shofar candidate records and rebuilt site
+data. ⚠️ Recorded limitation: a future `candidates` regen will drop those credits unless
+`europeana.py` defaults them from `dataProvider` — flagged before anyone re-runs candidates.
+
+**Verification:** 288 tests pass; plain build 66 pages, anchor-level link check 0 broken.
+Subpath mode unaffected by today's changes except BaseLayout (already verified both modes).
+Nothing deployed; nothing pushed.
+
+**Do not redo:** the Geniza landscape survey, the brick's license verification, or the ten-pairing
+review.
+
+**Next:** Sam decides on the proposed `documentary` evidence tier (unlocks the Rambam build) and
+asks Humboldt for a brick date (unlocks its entry to the Bavli census). Pipeline next cycle:
+europeana.py credit defaults, matcher false-positive fixes (כותל, weight), then the discovery re-run
+with sub-families wired in once new objects land.
