@@ -15,10 +15,12 @@ from pipeline.models import MuseumObject
 from pipeline.rights import CC0
 
 API_URL = "https://api.artic.edu/api/v1/artworks"
+OBJECT_API_URL = API_URL + "/{}"
 IIIF_BASE = "https://www.artic.edu/iiif/2"
 FIELDS = (
     "id,title,date_display,artist_display,classification_title,"
-    "medium_display,is_public_domain,image_id,date_start,date_end"
+    "medium_display,is_public_domain,image_id,date_start,date_end,"
+    "main_reference_number,place_of_origin,dimensions"
 )
 
 _OBJECT_PAGE = "https://www.artic.edu/artworks/{}"
@@ -69,6 +71,12 @@ def parse_page(payload: dict) -> list[MuseumObject]:
             page_url=_OBJECT_PAGE.format(object_id),
             start_year=start_year,
             end_year=end_year,
+            accession_number=(
+                record.get("main_reference_number") or ""
+            ).strip(),
+            object_name=(record.get("classification_title") or "").strip(),
+            dimensions=(record.get("dimensions") or "").strip(),
+            country=(record.get("place_of_origin") or "").strip(),
         ))
     return objects
 
@@ -89,3 +97,17 @@ def fetch_all(
         if not payload.get("data"):
             return
         yield from parse_page(payload)
+
+
+def hydrate_object(
+    obj: MuseumObject,
+    cache_dir: Path,
+    fetch=http_cache.get_json,
+) -> MuseumObject | None:
+    """Refresh one AIC record, including its recorded place of origin."""
+    payload = fetch(
+        OBJECT_API_URL.format(obj.source_id), {"fields": FIELDS}, cache_dir
+    )
+    record = payload.get("data") or {}
+    parsed = parse_page({"data": [record]}) if record else []
+    return parsed[0] if parsed else None

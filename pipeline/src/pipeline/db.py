@@ -6,9 +6,27 @@ from pipeline.models import MuseumObject
 
 _COLUMNS = (
     "source", "source_id", "title", "date_display", "culture",
-    "classification", "medium", "rights", "image_url", "page_url",
+    "classification", "medium", "rights", "credit_line", "image_url", "page_url",
     "aat_urls", "wikidata_urls", "start_year", "end_year",
+    "accession_number", "object_name", "dimensions", "geography_type",
+    "city", "country", "region", "subregion", "locale", "locus",
+    "excavation",
 )
+
+_ADDITIVE_COLUMNS = {
+    "accession_number": "TEXT NOT NULL DEFAULT ''",
+    "object_name": "TEXT NOT NULL DEFAULT ''",
+    "dimensions": "TEXT NOT NULL DEFAULT ''",
+    "geography_type": "TEXT NOT NULL DEFAULT ''",
+    "city": "TEXT NOT NULL DEFAULT ''",
+    "country": "TEXT NOT NULL DEFAULT ''",
+    "region": "TEXT NOT NULL DEFAULT ''",
+    "subregion": "TEXT NOT NULL DEFAULT ''",
+    "locale": "TEXT NOT NULL DEFAULT ''",
+    "locus": "TEXT NOT NULL DEFAULT ''",
+    "excavation": "TEXT NOT NULL DEFAULT ''",
+    "credit_line": "TEXT NOT NULL DEFAULT ''",
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS objects (
@@ -20,12 +38,24 @@ CREATE TABLE IF NOT EXISTS objects (
     classification TEXT NOT NULL DEFAULT '',
     medium        TEXT NOT NULL DEFAULT '',
     rights        TEXT NOT NULL DEFAULT '',
+    credit_line   TEXT NOT NULL DEFAULT '',
     image_url     TEXT NOT NULL DEFAULT '',
     page_url      TEXT NOT NULL DEFAULT '',
     aat_urls      TEXT NOT NULL DEFAULT '',
     wikidata_urls TEXT NOT NULL DEFAULT '',
     start_year    INTEGER,
     end_year      INTEGER,
+    accession_number TEXT NOT NULL DEFAULT '',
+    object_name   TEXT NOT NULL DEFAULT '',
+    dimensions   TEXT NOT NULL DEFAULT '',
+    geography_type TEXT NOT NULL DEFAULT '',
+    city          TEXT NOT NULL DEFAULT '',
+    country       TEXT NOT NULL DEFAULT '',
+    region        TEXT NOT NULL DEFAULT '',
+    subregion     TEXT NOT NULL DEFAULT '',
+    locale        TEXT NOT NULL DEFAULT '',
+    locus         TEXT NOT NULL DEFAULT '',
+    excavation    TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (source, source_id)
 );
 
@@ -50,6 +80,12 @@ def connect(path: Path | str) -> sqlite3.Connection:
 
 def create_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    existing = {
+        row["name"] for row in conn.execute("PRAGMA table_info(objects)").fetchall()
+    }
+    for name, declaration in _ADDITIVE_COLUMNS.items():
+        if name not in existing:
+            conn.execute(f"ALTER TABLE objects ADD COLUMN {name} {declaration}")
     conn.commit()
 
 
@@ -63,12 +99,24 @@ def _row_to_object(row: sqlite3.Row) -> MuseumObject:
         classification=row["classification"],
         medium=row["medium"],
         rights=row["rights"],
+        credit_line=row["credit_line"],
         image_url=row["image_url"],
         page_url=row["page_url"],
         aat_urls=tuple(u for u in row["aat_urls"].split("|") if u),
         wikidata_urls=tuple(u for u in row["wikidata_urls"].split("|") if u),
         start_year=row["start_year"],
         end_year=row["end_year"],
+        accession_number=row["accession_number"],
+        object_name=row["object_name"],
+        dimensions=row["dimensions"],
+        geography_type=row["geography_type"],
+        city=row["city"],
+        country=row["country"],
+        region=row["region"],
+        subregion=row["subregion"],
+        locale=row["locale"],
+        locus=row["locus"],
+        excavation=row["excavation"],
     )
 
 
@@ -83,9 +131,13 @@ def upsert_objects(conn: sqlite3.Connection, objects: Iterable[MuseumObject]) ->
             (
                 obj.source, obj.source_id, obj.title, obj.date_display,
                 obj.culture, obj.classification, obj.medium, obj.rights,
+                obj.credit_line,
                 obj.image_url, obj.page_url,
                 "|".join(obj.aat_urls), "|".join(obj.wikidata_urls),
                 obj.start_year, obj.end_year,
+                obj.accession_number, obj.object_name, obj.dimensions,
+                obj.geography_type, obj.city, obj.country, obj.region,
+                obj.subregion, obj.locale, obj.locus, obj.excavation,
             ),
         )
         cur = conn.execute(
@@ -176,3 +228,81 @@ def search_facets(conn: sqlite3.Connection, facets, limit: int = 50):
         (*params, limit),
     ).fetchall()
     return [_row_to_object(r) for r in rows]
+
+
+def search_historical_world(
+    conn: sqlite3.Connection,
+    *,
+    culture_terms: Sequence[str],
+    object_terms: Sequence[str],
+    start_year: int,
+    end_year: int,
+    limit: int = 500,
+) -> list[MuseumObject]:
+    """Find objects inside a bounded historical field.
+
+    Museum metadata uses modern countries, dynasties, empires, and variant
+    spellings interchangeably. Culture terms therefore match the culture field
+    and the title, while object terms match titles and classifications. Dates
+    use overlap because catalog ranges are approximate.
+    """
+    cultures = [term.strip().lower() for term in culture_terms if term.strip()]
+    objects = [term.strip().lower() for term in object_terms if term.strip()]
+    if not cultures or not objects or start_year > end_year:
+        return []
+
+    culture_clause = " OR ".join(
+        "(LOWER(culture) LIKE ? OR LOWER(title) LIKE ?)" for _ in cultures
+    )
+    object_clause = " OR ".join(
+        "(LOWER(title) LIKE ? OR LOWER(classification) LIKE ?)" for _ in objects
+    )
+    params: list[object] = []
+    for term in cultures:
+        params.extend([f"%{term}%", f"%{term}%"])
+    for term in objects:
+        params.extend([f"%{term}%", f"%{term}%"])
+    params.extend([end_year, start_year, limit])
+
+    rows = conn.execute(
+        "SELECT * FROM objects WHERE (" + culture_clause + ") AND ("
+        + object_clause + ") AND start_year IS NOT NULL AND end_year IS NOT NULL "
+        "AND start_year <= ? AND end_year >= ? "
+        "ORDER BY source, source_id LIMIT ?",
+        params,
+    ).fetchall()
+    return [_row_to_object(row) for row in rows]
+
+
+def search_historical_inventory(
+    conn: sqlite3.Connection,
+    *,
+    culture_terms: Sequence[str],
+    start_year: int,
+    end_year: int,
+    limit: int = 10_000,
+) -> list[MuseumObject]:
+    """Harvest a whole date-and-culture perimeter without object keywords.
+
+    This is the inventory-first counterpart to ``search_historical_world``.
+    It intentionally does not infer geography from the culture field; callers
+    assess the normalized place fields separately.
+    """
+    cultures = [term.strip().lower() for term in culture_terms if term.strip()]
+    if not cultures or start_year > end_year or limit < 1:
+        return []
+    culture_clause = " OR ".join(
+        "(LOWER(culture) LIKE ? OR LOWER(title) LIKE ?)" for _ in cultures
+    )
+    params: list[object] = []
+    for term in cultures:
+        params.extend([f"%{term}%", f"%{term}%"])
+    params.extend([end_year, start_year, limit])
+    rows = conn.execute(
+        "SELECT * FROM objects WHERE (" + culture_clause + ") "
+        "AND start_year IS NOT NULL AND end_year IS NOT NULL "
+        "AND start_year <= ? AND end_year >= ? "
+        "ORDER BY source, source_id LIMIT ?",
+        params,
+    ).fetchall()
+    return [_row_to_object(row) for row in rows]

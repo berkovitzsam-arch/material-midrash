@@ -72,7 +72,7 @@ def test_met_object_without_image_still_scores():
 
 def test_closed_rights_rejected_outright():
     score, reasons = candidates.score_object(
-        concept(), obj(rights="https://creativecommons.org/licenses/by/4.0/")
+        concept(), obj(rights="Copyrighted")
     )
     assert score == 0
     assert any("rights" in r for r in reasons)

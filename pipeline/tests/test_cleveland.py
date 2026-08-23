@@ -42,6 +42,18 @@ def test_uses_numeric_creation_bounds_when_present():
     assert lamp.end_year == 200
 
 
+def test_maps_accession_dimensions_and_find_spot():
+    payload = load()
+    record = payload["data"][0]
+    record["accession_number"] = "1935.242"
+    record["dimensions"] = {"overall": "H. 12 cm"}
+    record["find_spot"] = "Ctesiphon"
+    obj = cleveland.parse_page(payload)[0]
+    assert obj.accession_number == "1935.242"
+    assert obj.dimensions == "overall: H. 12 cm"
+    assert obj.subregion == "Ctesiphon"
+
+
 def test_falls_back_to_parsing_the_date_string():
     payload = load()
     record = payload["data"][0]

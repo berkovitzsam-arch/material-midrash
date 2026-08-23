@@ -21,6 +21,10 @@ class FakeSession:
         self.calls += 1
         return FakeResponse(self.payload)
 
+    def post(self, url, json=None, timeout=None):
+        self.calls += 1
+        return FakeResponse(self.payload)
+
 
 def test_fetches_and_caches(tmp_path):
     session = FakeSession({"total": 7})
@@ -48,3 +52,16 @@ def test_different_params_are_cached_separately(tmp_path):
     http_cache.get_json("https://example.test/api", {"q": "coin"}, tmp_path, session=session)
     assert session.calls == 2
     assert len(list(tmp_path.glob("*.json"))) == 2
+
+
+def test_post_json_caches_by_body(tmp_path):
+    session = FakeSession({"hits": {"total": 3}})
+    body = {"query": "שרגא", "filters": ["Talmud/Bavli"]}
+    first = http_cache.post_json(
+        "https://example.test/search", body, tmp_path, session=session
+    )
+    second = http_cache.post_json(
+        "https://example.test/search", body, tmp_path, session=session
+    )
+    assert first == second == {"hits": {"total": 3}}
+    assert session.calls == 1

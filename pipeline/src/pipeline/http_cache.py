@@ -44,3 +44,21 @@ def get_json(url: str, params: dict, cache_dir: Path, session=None) -> dict:
     if session is None:
         time.sleep(_POLITE_DELAY_SECONDS)
     return payload
+
+
+def post_json(url: str, body: dict, cache_dir: Path, session=None) -> dict:
+    """POST a JSON request and cache its JSON response by complete body."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = _cache_path(url, {"__post_json__": body}, cache_dir)
+
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    response = (session or _session()).post(url, json=body, timeout=30)
+    response.raise_for_status()
+    payload = response.json()
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    if session is None:
+        time.sleep(_POLITE_DELAY_SECONDS)
+    return payload

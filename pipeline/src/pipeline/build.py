@@ -5,6 +5,7 @@ claiming scholarly support reaches it without a citation.
 """
 
 from pipeline.concepts import Concept
+from pipeline import rights
 from pipeline.sefaria import Passage
 
 #: Link types that assert a scholar said something, and therefore need a citation.
@@ -13,6 +14,10 @@ SCHOLARLY_LINK_TYPES = frozenset({"direct", "contextual"})
 
 class UnsupportedClaimError(Exception):
     """A pairing claims scholarly support but carries no citation."""
+
+
+class PublicationRightsError(Exception):
+    """An approved object cannot be published in the declared site mode."""
 
 
 def _passage_dict(passage: Passage) -> dict:
@@ -35,6 +40,7 @@ def build_payload(
     passages: dict[str, Passage],
     claims: dict[str, dict] | None = None,
     current_portion: str = "",
+    publication_mode: str = "noncommercial",
 ) -> dict:
     claims = claims or {}
     link_types = {
@@ -59,6 +65,17 @@ def build_payload(
             )
 
         obj = dict(entry["object"])
+        rights_problems = rights.publication_errors(
+            obj.get("rights"),
+            publication_mode=publication_mode,
+            credit_line=obj.get("credit_line", ""),
+            page_url=obj.get("page_url", ""),
+        )
+        if rights_problems:
+            raise PublicationRightsError(
+                f"{pairing_id} cannot enter the {publication_mode} build: "
+                + "; ".join(rights_problems)
+            )
         obj["link_type"] = link_type
         obj["assertion"] = claim.get("assertion", "")
         obj["citation_display"] = citation
@@ -92,4 +109,5 @@ def build_payload(
         "concepts": concepts_payload,
         "portions": portions,
         "current_portion": current_portion,
+        "publication_mode": publication_mode,
     }

@@ -10,7 +10,9 @@ The Met's search API is not used: q=menorah and q=Judaica both return exactly
 """
 
 import csv
+import re
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from typing import TextIO
 
@@ -25,6 +27,7 @@ OBJECT_API_URL = "https://collectionapi.metmuseum.org/public/collection/v1/objec
 
 WANTED_DEPARTMENTS = frozenset({
     "Ancient Near Eastern Art",
+    "Ancient West Asian Art",
     "Egyptian Art",
     "Greek and Roman Art",
     "Medieval Art",
@@ -51,6 +54,55 @@ def _year(value: str) -> int | None:
         return int((value or "").strip())
     except ValueError:
         return None
+
+
+_ORDINAL_CENTURY = re.compile(r"(\d+)\s*(?:st|nd|rd|th)\s*(?:[–—-]|\bor\b|\bto\b)?\s*"
+                              r"(?:(\d+)\s*(?:st|nd|rd|th)\s*)?century", re.IGNORECASE)
+
+# The Met's numeric date fields sometimes contain the ORDINAL rather than the
+# year: "ca. 5th-6th century CE" is published with objectBeginDate 5 and
+# objectEndDate 5. Verified live 2026-08-03. The same museum encodes
+# "ca. 3rd-7th century CE" correctly as 200-699, so the fault is per-record and
+# the repair has to be conservative - a real object dated to year 5 would not
+# have "century" in its display string, so that combination is the signal.
+_IMPLAUSIBLE_CENTURY_YEAR = 30
+
+
+def century_span(display: str) -> tuple[int, int] | None:
+    """The CE span an ordinal-century display string describes, if any.
+
+    BCE is deliberately not handled: those records already carry sensible
+    negative ranges, and guessing a sign would introduce a worse error than the
+    one being corrected.
+    """
+    text = display or ""
+    if not text or "bce" in text.casefold() or "b.c" in text.casefold():
+        return None
+    ordinals = [
+        int(value)
+        for match in _ORDINAL_CENTURY.finditer(text)
+        for value in match.groups()
+        if value
+    ]
+    if not ordinals:
+        return None
+    return (min(ordinals) - 1) * 100, (max(ordinals) - 1) * 100 + 99
+
+
+def resolve_years(
+    display: str,
+    start_year: int | None,
+    end_year: int | None,
+) -> tuple[int | None, int | None]:
+    """Prefer the museum's numbers, except where they are plainly the ordinal."""
+    if start_year is None or end_year is None:
+        return start_year, end_year
+    if abs(start_year) > _IMPLAUSIBLE_CENTURY_YEAR:
+        return start_year, end_year
+    span = century_span(display)
+    if span is None:
+        return start_year, end_year
+    return span
 
 
 def parse_csv(handle: TextIO) -> Iterator[MuseumObject]:
@@ -86,9 +138,75 @@ def parse_csv(handle: TextIO) -> Iterator[MuseumObject]:
                 row.get("Object Wikidata URL", ""),
                 row.get("Tags Wikidata URL", ""),
             ),
-            start_year=_year(row.get("Object Begin Date", "")),
-            end_year=_year(row.get("Object End Date", "")),
+            **dict(zip(("start_year", "end_year"), resolve_years(
+                row.get("Object Date", "").strip(),
+                _year(row.get("Object Begin Date", "")),
+                _year(row.get("Object End Date", "")),
+            ))),
+            accession_number=row.get("Object Number", "").strip(),
+            object_name=row.get("Object Name", "").strip(),
+            dimensions=row.get("Dimensions", "").strip(),
+            geography_type=row.get("Geography Type", "").strip(),
+            city=row.get("City", "").strip(),
+            country=row.get("Country", "").strip(),
+            region=row.get("Region", "").strip(),
+            subregion=row.get("Subregion", "").strip(),
+            locale=row.get("Locale", "").strip(),
+            locus=row.get("Locus", "").strip(),
+            excavation=row.get("Excavation", "").strip(),
         )
+
+
+def hydrate_object(
+    obj: MuseumObject,
+    cache_dir: Path,
+    fetch=http_cache.get_json,
+) -> MuseumObject | None:
+    """Refresh one Met object and carry its object and findspot metadata.
+
+    Returning ``None`` is the default-deny rights gate: an object removed from
+    the public domain must not survive merely because the bulk dump is stale.
+    """
+    payload = fetch(OBJECT_API_URL.format(obj.source_id), {}, cache_dir)
+    if not payload.get("isPublicDomain"):
+        return None
+    return replace(
+        obj,
+        title=(payload.get("title") or obj.title).strip(),
+        date_display=(payload.get("objectDate") or obj.date_display).strip(),
+        culture=(payload.get("culture") or obj.culture).strip(),
+        classification=(payload.get("classification") or obj.classification).strip(),
+        medium=(payload.get("medium") or obj.medium).strip(),
+        image_url=(
+            (payload.get("primaryImageSmall") or "").strip()
+            or (payload.get("primaryImage") or "").strip()
+        ),
+        page_url=(payload.get("objectURL") or obj.page_url).strip(),
+        **dict(zip(("start_year", "end_year"), resolve_years(
+            (payload.get("objectDate") or obj.date_display).strip(),
+            payload.get("objectBeginDate") if isinstance(
+                payload.get("objectBeginDate"), int
+            ) else obj.start_year,
+            payload.get("objectEndDate") if isinstance(
+                payload.get("objectEndDate"), int
+            ) else obj.end_year,
+        ))),
+        accession_number=(
+            payload.get("accessionNumber") or obj.accession_number
+        ).strip(),
+        object_name=(payload.get("objectName") or obj.object_name).strip(),
+        dimensions=(payload.get("dimensions") or obj.dimensions).strip(),
+        geography_type=(
+            payload.get("geographyType") or obj.geography_type
+        ).strip(),
+        city=(payload.get("city") or obj.city).strip(),
+        country=(payload.get("country") or obj.country).strip(),
+        region=(payload.get("region") or obj.region).strip(),
+        subregion=(payload.get("subregion") or obj.subregion).strip(),
+        locale=(payload.get("locale") or obj.locale).strip(),
+        locus=(payload.get("locus") or obj.locus).strip(),
+        excavation=(payload.get("excavation") or obj.excavation).strip(),
+    )
 
 
 def fetch_image(

@@ -180,3 +180,36 @@ def test_current_portion_defaults_to_empty():
         candidate_entries(), approve(), spine(), passages(),
     )
     assert payload["current_portion"] == ""
+
+
+def test_noncommercial_image_with_credit_is_allowed_in_project_build():
+    entries = candidate_entries()
+    entries[0]["object"].update({
+        "source": "british-museum",
+        "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "credit_line": "© The Trustees of the British Museum",
+    })
+    payload = build.build_payload(entries, approve(), spine(), passages())
+    assert payload["publication_mode"] == "noncommercial"
+    assert payload["concepts"][0]["objects"][0]["credit_line"].startswith("©")
+
+
+def test_noncommercial_image_is_refused_in_commercial_build():
+    entries = candidate_entries()
+    entries[0]["object"].update({
+        "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "credit_line": "© The Trustees of the British Museum",
+    })
+    with pytest.raises(build.PublicationRightsError):
+        build.build_payload(
+            entries, approve(), spine(), passages(), publication_mode="commercial"
+        )
+
+
+def test_attribution_license_without_credit_is_refused():
+    entries = candidate_entries()
+    entries[0]["object"]["rights"] = \
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    with pytest.raises(build.PublicationRightsError) as excinfo:
+        build.build_payload(entries, approve(), spine(), passages())
+    assert "credit_line" in str(excinfo.value)

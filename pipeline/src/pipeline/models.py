@@ -13,12 +13,24 @@ class MuseumObject:
     classification: str = ""
     medium: str = ""
     rights: str = ""
+    credit_line: str = ""
     image_url: str = ""
     page_url: str = ""
     aat_urls: tuple[str, ...] = field(default_factory=tuple)
     wikidata_urls: tuple[str, ...] = field(default_factory=tuple)
     start_year: int | None = None
     end_year: int | None = None
+    accession_number: str = ""
+    object_name: str = ""
+    dimensions: str = ""
+    geography_type: str = ""
+    city: str = ""
+    country: str = ""
+    region: str = ""
+    subregion: str = ""
+    locale: str = ""
+    locus: str = ""
+    excavation: str = ""
 
     @property
     def key(self) -> str:
@@ -28,5 +40,15 @@ class MuseumObject:
     def search_blob(self) -> str:
         """Everything worth matching a concept label against."""
         return " ".join(p for p in (
-            self.title, self.classification, self.culture, self.medium
+            self.title, self.object_name, self.classification, self.culture,
+            self.medium, self.city, self.country, self.region, self.subregion,
+            self.locale, self.locus, self.excavation,
+        ) if p)
+
+    @property
+    def place_blob(self) -> str:
+        """Geographic evidence, deliberately excluding cultural attribution."""
+        return " ".join(p for p in (
+            self.city, self.country, self.region, self.subregion,
+            self.locale, self.locus, self.excavation,
         ) if p)

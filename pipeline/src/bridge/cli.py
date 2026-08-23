@@ -2,6 +2,8 @@
 
     python -m bridge.cli seed --claim <claim_id>
     python -m bridge.cli contract
+    python -m bridge.cli prospect --ref <passage>
+    python -m bridge.cli report
 """
 
 import argparse
@@ -10,7 +12,9 @@ import sys
 from pathlib import Path
 
 from bridge import claims as claims_mod
+from bridge import coverage as coverage_mod
 from bridge import normalize
+from bridge import prospect as prospect_mod
 from bridge.claims import Claim
 from bridge.vocab import getty, periods
 from pipeline import db
@@ -24,6 +28,8 @@ PERIODS_PATH = DATA_DIR / "periods.json"
 CLAIM_STORE_PATH = DATA_DIR / "claim_store.json"
 PAIRINGS_PATH = DATA_DIR / "claim_pairings.json"
 ATLAS_CONTRACT_PATH = DATA_DIR / "claims.json"
+PROPOSALS_PATH = DATA_DIR / "proposals.json"
+COVERAGE_PATH = DATA_DIR / "coverage.jsonl"
 
 
 def pairing_id(claim: Claim, obj: MuseumObject) -> str:
@@ -103,6 +109,79 @@ def cmd_contract(args) -> int:
     return 0
 
 
+def prospect_ref(
+    ref: str,
+    passage_text: str,
+    topics: list[str],
+    cache_dir: Path,
+    period_table: list,
+    gazetteer=prospect_mod.GAZETTEER,
+    search=prospect_mod.openalex.search,
+    proposals_path: Path = PROPOSALS_PATH,
+    coverage_path: Path = COVERAGE_PATH,
+) -> list[dict]:
+    """Path B for one passage: candidate works, plus a coverage line.
+
+    A passage with no recognizable entities still records a zeroed run -
+    its emptiness is coverage data, not an omission.
+    """
+    proposals = prospect_mod.propose(
+        ref, passage_text, topics, cache_dir, period_table,
+        gazetteer=gazetteer, search=search,
+    )
+
+    existing = []
+    if Path(proposals_path).exists():
+        existing = json.loads(
+            Path(proposals_path).read_text(encoding="utf-8")
+        )
+    existing.extend(proposals)
+    Path(proposals_path).write_text(
+        json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    entities = proposals[0]["entities"] if proposals else []
+    coverage_mod.record(coverage_path, {
+        "ref": ref,
+        "entities": len(entities),
+        "candidates": len(proposals),
+        "sources": {"openalex": len(proposals)},
+        "promoted": 0,
+    })
+    return proposals
+
+
+def report_text(coverage_path: Path = COVERAGE_PATH) -> str:
+    summary = coverage_mod.summarize(Path(coverage_path))
+    lines = [
+        f"runs: {summary['runs']}  candidates: {summary['candidates']}  "
+        f"promoted: {summary['promoted']}  "
+        f"promotion rate: {summary['promotion_rate']:.1%}",
+        coverage_mod.verdict(summary),
+    ]
+    return "\n".join(lines)
+
+
+def cmd_prospect(args) -> int:
+    from pipeline import sefaria
+
+    period_table = periods.load(PERIODS_PATH)
+
+    passage = sefaria.fetch_passage(args.ref, CACHE_DIR)
+    related = sefaria.fetch_related_topics(args.ref, CACHE_DIR)
+
+    proposals = prospect_ref(
+        args.ref, passage.english, related, CACHE_DIR, period_table
+    )
+    print(f"{args.ref}: {len(proposals)} proposals -> {PROPOSALS_PATH}")
+    return 0
+
+
+def cmd_report(args) -> int:
+    print(report_text(COVERAGE_PATH))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="bridge")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -113,6 +192,17 @@ def main(argv=None) -> int:
 
     contract_cmd = sub.add_parser("contract", help="write the Atlas claims.json")
     contract_cmd.set_defaults(func=cmd_contract)
+
+    prospect_cmd = sub.add_parser(
+        "prospect", help="look for scholarship on a passage"
+    )
+    prospect_cmd.add_argument("--ref", required=True)
+    prospect_cmd.set_defaults(func=cmd_prospect)
+
+    report_cmd = sub.add_parser(
+        "report", help="is Path B earning its keep?"
+    )
+    report_cmd.set_defaults(func=cmd_report)
 
     args = parser.parse_args(argv)
     return args.func(args)

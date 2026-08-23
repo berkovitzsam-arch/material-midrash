@@ -1,0 +1,15 @@
+{
+  "meta": {"count": 1},
+  "results": [
+    {
+      "id": "https://openalex.org/W123456789",
+      "title": "Imperial Matter: Ancient Persia and the Archaeology of Empires",
+      "publication_year": 2016,
+      "doi": "https://doi.org/10.1525/luminos.13",
+      "authorships": [
+        {"author": {"display_name": "Matthew P. Canepa"}}
+      ],
+      "open_access": {"is_oa": true, "oa_url": "https://example.test/luminos13.pdf"}
+    }
+  ]
+}

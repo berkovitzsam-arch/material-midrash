@@ -68,3 +68,32 @@ def test_tuple_fields_round_trip():
     obj = db.search(conn, ["Torah"])[0]
     assert obj.aat_urls == ("http://vocab.getty.edu/page/aat/300037588",)
     assert obj.wikidata_urls == ("https://www.wikidata.org/wiki/Q123",)
+
+
+def test_object_and_place_fields_round_trip():
+    conn = db.connect(":memory:")
+    db.create_schema(conn)
+    db.upsert_objects(conn, [make_object(
+        accession_number="32.150.163",
+        object_name="Lamp",
+        dimensions="H. 5.9 cm",
+        region="Mesopotamia",
+        subregion="Ctesiphon",
+        excavation="Met expedition 1931-32",
+    )])
+    obj = db.search(conn, ["Ctesiphon"])[0]
+    assert obj.accession_number == "32.150.163"
+    assert obj.object_name == "Lamp"
+    assert obj.region == "Mesopotamia"
+    assert obj.subregion == "Ctesiphon"
+    assert obj.place_blob == "Mesopotamia Ctesiphon Met expedition 1931-32"
+
+
+def test_credit_line_round_trips():
+    conn = db.connect(":memory:")
+    db.create_schema(conn)
+    db.upsert_objects(conn, [make_object(
+        credit_line="© The Trustees of the British Museum",
+    )])
+    assert db.search(conn, ["Torah"])[0].credit_line == \
+        "© The Trustees of the British Museum"

@@ -36,6 +36,7 @@ def test_candidates_payload_is_review_page_shaped():
     assert entry["concept"]["display_en"] == "Oil lamp"
     assert entry["object"]["title"] == "Terracotta oil lamp"
     assert entry["object"]["image_url"] == "https://example.test/a.jpg"
+    assert entry["object"]["credit_line"] == ""
     assert entry["score"] == 5
     assert entry["reasons"] == ["title contains 'oil lamp'"]
 

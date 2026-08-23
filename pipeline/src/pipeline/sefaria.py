@@ -15,6 +15,7 @@ TEXTS_URL = "https://www.sefaria.org/api/v3/texts/{ref}"
 TOPIC_URL = "https://www.sefaria.org/api/v2/topics/{slug}"
 CALENDAR_URL = "https://www.sefaria.org/api/calendars"
 RELATED_URL = "https://www.sefaria.org/api/related/{ref}"
+SEARCH_URL = "https://www.sefaria.org/api/search-wrapper"
 
 
 def _url_ref(ref: str) -> str:
@@ -49,6 +50,15 @@ class Passage:
     english_version: str
     hebrew_license: str
     english_license: str
+
+
+@dataclass(frozen=True)
+class SearchHit:
+    ref: str
+    language: str
+    snippet: str
+    matched_forms: tuple[str, ...]
+    score: float
 
 
 def strip_html(value: str) -> str:
@@ -146,3 +156,84 @@ def current_parashah(
         if item.get("title", {}).get("en") == "Parashat Hashavua":
             return item.get("displayValue", {}).get("en", ""), item.get("ref", "")
     return "", ""
+
+
+_MATCHED_FORM = re.compile(r"<b>(.*?)</b>", re.DOTALL)
+_HIT_LANGUAGE = re.compile(r"\[([a-z]{2})\]\)\s*$")
+
+
+def _hit_ref(hit: dict) -> str:
+    source = hit.get("_source") or {}
+    if source.get("ref"):
+        return str(source["ref"])
+    return str(hit.get("_id", "")).rsplit(" (", 1)[0].strip()
+
+
+def search_corpus(
+    term: str,
+    corpus_filters: tuple[str, ...] | list[str],
+    cache_dir: Path,
+    *,
+    limit: int = 6,
+    field: str = "exact",
+    fetch=http_cache.post_json,
+) -> tuple[list[SearchHit], int]:
+    """Search original-language text segments inside one Sefaria corpus.
+
+    Sefaria indexes multiple versions of the same segment. Results are
+    deduplicated by ref and restricted to Hebrew/Aramaic records so English
+    translations cannot manufacture a lexical connection.
+    """
+    cleaned = term.strip()
+    filters = tuple(item.strip() for item in corpus_filters if item.strip())
+    if not cleaned or not filters or limit <= 0:
+        return [], 0
+    if field not in {"exact", "naive_lemmatizer"}:
+        raise ValueError(f"unsupported Sefaria search field: {field}")
+
+    body = {
+        "query": cleaned,
+        "type": "text",
+        "field": field,
+        "filters": list(filters),
+        "filter_fields": ["path"] * len(filters),
+        "size": max(limit * 6, 20),
+        "start": 0,
+        "aggs": ["path"],
+    }
+    payload = fetch(SEARCH_URL, body, cache_dir)
+    hits_block = payload.get("hits") or {}
+    total_value = hits_block.get("total", 0)
+    if isinstance(total_value, dict):
+        total = int(total_value.get("value", 0))
+    else:
+        total = int(total_value or 0)
+
+    deduped: dict[str, SearchHit] = {}
+    for hit in hits_block.get("hits", []):
+        hit_id = str(hit.get("_id", ""))
+        language_match = _HIT_LANGUAGE.search(hit_id)
+        language = language_match.group(1) if language_match else str(
+            (hit.get("_source") or {}).get("lang", "")
+        )
+        if language != "he":
+            continue
+        ref = _hit_ref(hit)
+        if not ref or ref in deduped:
+            continue
+        snippets = (hit.get("highlight") or {}).get(field, [])
+        raw_snippet = " … ".join(str(part) for part in snippets)
+        matched = tuple(dict.fromkeys(
+            strip_html(form) for form in _MATCHED_FORM.findall(raw_snippet)
+            if strip_html(form)
+        ))
+        deduped[ref] = SearchHit(
+            ref=ref,
+            language=language,
+            snippet=strip_html(raw_snippet),
+            matched_forms=matched,
+            score=float(hit.get("_score") or 0),
+        )
+        if len(deduped) >= limit:
+            break
+    return list(deduped.values()), total

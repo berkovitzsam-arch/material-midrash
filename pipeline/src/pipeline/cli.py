@@ -15,7 +15,11 @@ from pipeline import candidates as candidates_mod
 from pipeline import concepts as concepts_mod
 from pipeline import db
 from pipeline.candidates import Candidate
-from pipeline.sources import aic, cleveland, europeana, met
+from pipeline.sources import aic, british_museum, cleveland, europeana, met
+from pipeline import world_build
+from pipeline import world_discovery
+from pipeline import world_inventory
+from pipeline import worlds as worlds_mod
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data"
@@ -26,6 +30,9 @@ CANDIDATES_PATH = DATA_DIR / "candidates.json"
 APPROVALS_PATH = DATA_DIR / "approvals.json"
 CLAIMS_PATH = DATA_DIR / "claims.json"
 SITE_DATA_PATH = REPO_ROOT / "site" / "src" / "data" / "pairings.json"
+SITE_WORLD_PILOTS_PATH = REPO_ROOT / "site" / "src" / "data" / "world-pilots.json"
+SITE_WORLD_PAIRINGS_PATH = REPO_ROOT / "site" / "src" / "data" / "world-pairings.json"
+WORLDS_DIR = DATA_DIR / "worlds"
 
 
 def _ingest_met(conn) -> int:
@@ -53,6 +60,16 @@ def cmd_ingest(args) -> int:
         count = db.upsert_objects(conn, cleveland.fetch_all(CACHE_DIR))
     elif args.source == "aic":
         count = db.upsert_objects(conn, aic.fetch_all(CACHE_DIR))
+    elif args.source == "british-museum":
+        if not args.input:
+            print(
+                "british-museum ingest requires --input PATH to a collection CSV export",
+                file=sys.stderr,
+            )
+            return 2
+        input_path = Path(args.input)
+        with input_path.open(encoding="utf-8-sig", newline="") as handle:
+            count = db.upsert_objects(conn, british_museum.parse_csv(handle))
     else:
         print(f"unknown source: {args.source}", file=sys.stderr)
         return 1
@@ -88,6 +105,7 @@ def candidates_payload(
                 "classification": item.object.classification,
                 "medium": item.object.medium,
                 "rights": item.object.rights,
+                "credit_line": item.object.credit_line,
                 "image_url": item.object.image_url,
                 "page_url": item.object.page_url,
             },
@@ -175,6 +193,7 @@ def cmd_build(args) -> int:
     payload = build_mod.build_payload(
         candidate_entries, approvals, spine, passages,
         claims=claims, current_portion=portion_name,
+        publication_mode=args.publication_mode,
     )
     SITE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     SITE_DATA_PATH.write_text(
@@ -187,19 +206,288 @@ def cmd_build(args) -> int:
     return 0
 
 
+def _load_reviewed(world_slug: str) -> tuple[frozenset, frozenset]:
+    """Object keys and (object, ref, lexeme) triples that carry a review verdict.
+
+    Discovery re-runs have destroyed adjudicated work on every iteration of this
+    project. Reading the review artifact back in makes those pairings sticky:
+    they still count toward the fan-out cap, but a higher-scoring newcomer can
+    no longer decide which of them to discard.
+    """
+    path = WORLDS_DIR / f"{world_slug}-review.json"
+    if not path.exists():
+        return frozenset(), frozenset()
+    try:
+        review = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return frozenset(), frozenset()
+    decisions = [
+        decision for decision in review.get("decisions", [])
+        if decision.get("decision") in {"shortlist", "hold"}
+    ]
+    keys = frozenset(d["object_key"] for d in decisions if d.get("object_key"))
+    triples = frozenset(
+        (d["object_key"], d["text_ref"], d["lexeme"])
+        for d in decisions
+        if d.get("object_key") and d.get("text_ref") and d.get("lexeme")
+    )
+    return keys, triples
+
+
+def cmd_world_discover(args) -> int:
+    world_path = Path(args.world)
+    if not world_path.is_absolute():
+        world_path = REPO_ROOT / world_path
+    world = worlds_mod.load(world_path)
+    problems = worlds_mod.validate(world)
+    if problems:
+        for problem in problems:
+            print(f"{world_path}: {problem}", file=sys.stderr)
+        return 1
+
+    reviewed_keys, reviewed_pairings = _load_reviewed(world.slug)
+    if reviewed_keys:
+        print(
+            f"  protecting {len(reviewed_pairings)} adjudicated pairings across "
+            f"{len(reviewed_keys)} objects from the fan-out cap",
+            file=sys.stderr,
+        )
+
+    conn = db.connect(DB_PATH)
+    db.create_schema(conn)
+    family_runs = []
+    for family in world.families:
+        harvested = world_discovery.harvest_family(
+            conn, world, family, limit=max(args.objects_per_family * 2, 8),
+            reviewed_keys=reviewed_keys,
+        )
+        hydrated = world_discovery.hydrate_catalog(harvested, CACHE_DIR)
+        objects = world_discovery.select_diverse(
+            hydrated, args.objects_per_family, reviewed_keys=reviewed_keys
+        )
+        lexeme_results = world_discovery.search_family(
+            family,
+            world,
+            CACHE_DIR,
+            hits_per_lexeme=args.hits_per_lexeme,
+        )
+        pairings = world_discovery.pair_family(
+            family, objects, lexeme_results, reviewed=reviewed_pairings
+        )
+        family_runs.append((family, objects, lexeme_results, pairings))
+        print(
+            f"  {family.slug}: {len(objects)} objects, "
+            f"{sum(len(result.hits) for result in lexeme_results)} text samples, "
+            f"{len(pairings)} candidates",
+            file=sys.stderr,
+        )
+
+    payload = world_discovery.build_payload(world, family_runs)
+    WORLDS_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = WORLDS_DIR / f"{world.slug}-pilot.json"
+    report_path = WORLDS_DIR / f"{world.slug}-report.md"
+    json_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    report_path.write_text(
+        world_discovery.render_report(payload), encoding="utf-8"
+    )
+    if SITE_WORLD_PILOTS_PATH.exists():
+        pilot_summaries = json.loads(
+            SITE_WORLD_PILOTS_PATH.read_text(encoding="utf-8")
+        )
+    else:
+        pilot_summaries = {}
+    pilot_summaries[world.slug] = world_discovery.pilot_summary(payload)
+    SITE_WORLD_PILOTS_PATH.write_text(
+        json.dumps(pilot_summaries, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    print(
+        f"wrote {payload['stats']['pairing_candidates']} unreviewed candidates "
+        f"to {json_path} and {report_path}; updated site pilot status"
+    )
+    return 0
+
+
+def cmd_world_build(args) -> int:
+    """Compile approved editorial decisions into the site's world-pairings data."""
+    from pipeline import sefaria
+
+    world_slug = Path(args.world).stem
+    review_path = WORLDS_DIR / f"{world_slug}-review.json"
+    inventory_path = WORLDS_DIR / f"{world_slug}-inventory.json"
+
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+
+    refs = world_build.required_refs(review)
+    passages = world_build.fetch_passages(
+        refs, CACHE_DIR, offline=args.offline,
+    )
+
+    payload = world_build.compile_payload(
+        review,
+        world_build.load_object_index(inventory),
+        passages,
+        publication_mode=args.publication_mode,
+    )
+    SITE_WORLD_PAIRINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if SITE_WORLD_PAIRINGS_PATH.exists():
+        site_data = json.loads(SITE_WORLD_PAIRINGS_PATH.read_text(encoding="utf-8"))
+    else:
+        site_data = {}
+    site_data[world_slug] = payload
+    SITE_WORLD_PAIRINGS_PATH.write_text(
+        json.dumps(site_data, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(
+        f"wrote {len(payload['pairings'])} approved pairings "
+        f"({payload['decided_at']}) to {SITE_WORLD_PAIRINGS_PATH}"
+    )
+    return 0
+
+
+def cmd_world_inventory(args) -> int:
+    """Build a museum-complete census before any corpus-term search."""
+    world_path = Path(args.world)
+    if not world_path.is_absolute():
+        world_path = REPO_ROOT / world_path
+    world = worlds_mod.load(world_path)
+    problems = worlds_mod.validate(world)
+    if problems:
+        for problem in problems:
+            print(f"{world_path}: {problem}", file=sys.stderr)
+        return 1
+
+    conn = db.connect(DB_PATH)
+    db.create_schema(conn)
+    objects = db.search_historical_inventory(
+        conn,
+        culture_terms=world.culture_terms,
+        start_year=world.start_year,
+        end_year=world.end_year,
+        limit=args.limit,
+    )
+    print(
+        f"harvested {len(objects)} date-and-culture-qualified records",
+        file=sys.stderr,
+    )
+    failures: tuple[str, ...] = ()
+    removed: tuple[str, ...] = ()
+    if not args.offline:
+        result = world_inventory.enrich_inventory(objects, CACHE_DIR)
+        objects = list(result.objects)
+        failures = result.failed_keys
+        removed = result.removed_keys
+        if result.refreshed:
+            db.upsert_objects(conn, result.refreshed)
+        print(
+            f"live-refreshed {len(result.refreshed)} records; "
+            f"{len(failures)} failed; {len(removed)} no longer rights-eligible",
+            file=sys.stderr,
+        )
+
+    payload = world_inventory.build_payload(
+        world,
+        objects,
+        refresh_failures=failures,
+        rights_removed=removed,
+    )
+    WORLDS_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = WORLDS_DIR / f"{world.slug}-inventory.json"
+    report_path = WORLDS_DIR / f"{world.slug}-inventory-report.md"
+    json_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    report_path.write_text(
+        world_inventory.render_report(payload), encoding="utf-8"
+    )
+    print(
+        f"wrote {payload['stats']['catalog_groups']} catalog groups to "
+        f"{json_path} and {report_path}"
+    )
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
 
     ingest = sub.add_parser("ingest", help="load a museum source into SQLite")
-    ingest.add_argument("--source", required=True, choices=["met", "cleveland", "aic"])
+    ingest.add_argument(
+        "--source", required=True,
+        choices=["met", "cleveland", "aic", "british-museum"],
+    )
+    ingest.add_argument(
+        "--input",
+        help="source export file; currently required for british-museum",
+    )
     ingest.set_defaults(func=cmd_ingest)
 
     cand = sub.add_parser("candidates", help="generate candidate pairings for review")
     cand.set_defaults(func=cmd_candidates)
 
     build_cmd = sub.add_parser("build", help="compile approvals into site JSON")
+    build_cmd.add_argument(
+        "--publication-mode",
+        choices=["public-domain-only", "commercial", "noncommercial"],
+        default="noncommercial",
+        help="rights ceiling enforced for every approved image",
+    )
     build_cmd.set_defaults(func=cmd_build)
+
+    world_cmd = sub.add_parser(
+        "world-discover",
+        help="run object-first discovery for a bounded historical world",
+    )
+    world_cmd.add_argument(
+        "--world",
+        default="data/worlds/babylonian-talmud.json",
+        help="world configuration path, relative to the repository root",
+    )
+    world_cmd.add_argument("--objects-per-family", type=int, default=6)
+    world_cmd.add_argument("--hits-per-lexeme", type=int, default=5)
+    world_cmd.set_defaults(func=cmd_world_discover)
+
+    inventory_cmd = sub.add_parser(
+        "world-inventory",
+        help="harvest and classify a whole historical museum perimeter",
+    )
+    inventory_cmd.add_argument(
+        "--world",
+        default="data/worlds/babylonian-talmud.json",
+        help="world configuration path, relative to the repository root",
+    )
+    inventory_cmd.add_argument("--limit", type=int, default=10_000)
+    inventory_cmd.add_argument(
+        "--offline",
+        action="store_true",
+        help="use local database metadata without live source refresh",
+    )
+    inventory_cmd.set_defaults(func=cmd_world_inventory)
+
+    world_build_cmd = sub.add_parser(
+        "world-build",
+        help="compile editorially approved world pairings into site data",
+    )
+    world_build_cmd.add_argument(
+        "--world",
+        default="data/worlds/babylonian-talmud.json",
+        help="world configuration path; the slug selects its review and inventory artifacts",
+    )
+    world_build_cmd.add_argument(
+        "--publication-mode",
+        choices=["public-domain-only", "commercial", "noncommercial"],
+        default="noncommercial",
+        help="rights ceiling enforced for every approved image",
+    )
+    world_build_cmd.add_argument(
+        "--offline",
+        action="store_true",
+        help="serve passages only from the disk cache; never touch the network",
+    )
+    world_build_cmd.set_defaults(func=cmd_world_build)
 
     args = parser.parse_args(argv)
     return args.func(args)

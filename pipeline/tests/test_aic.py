@@ -37,6 +37,18 @@ def test_maps_fields_onto_normalized_shape():
     assert obj.start_year == 1789
 
 
+def test_maps_accession_dimensions_and_place_of_origin():
+    payload = load()
+    record = payload["data"][0]
+    record["main_reference_number"] = "1940.30"
+    record["dimensions"] = "Diam. 2.4 cm"
+    record["place_of_origin"] = "Greece"
+    obj = aic.parse_page(payload)[0]
+    assert obj.accession_number == "1940.30"
+    assert obj.dimensions == "Diam. 2.4 cm"
+    assert obj.country == "Greece"
+
+
 def test_fetch_all_stops_at_max_pages():
     calls = []
 

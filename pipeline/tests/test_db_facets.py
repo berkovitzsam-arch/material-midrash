@@ -64,3 +64,10 @@ def test_respects_limit():
     assert len(db.search_facets(
         seeded(), Facets(materials=("silver",)), limit=1
     )) == 1
+
+
+def test_historical_inventory_does_not_require_object_terms():
+    results = db.search_historical_inventory(
+        seeded(), culture_terms=("Sasanian",), start_year=224, end_year=651
+    )
+    assert {o.source_id for o in results} == {"1", "3"}

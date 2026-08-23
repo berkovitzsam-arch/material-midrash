@@ -64,6 +64,7 @@ def parse_page(payload: dict) -> list[MuseumObject]:
             classification=_first(record, "edmDatasetName"),
             medium=_first(record, "dcDescription"),
             rights=normalize(rights_value),
+            credit_line=_first(record, "dataProvider") or _first(record, "provider"),
             image_url=image_url,
             page_url=page_url,
             start_year=year,

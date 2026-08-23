@@ -83,3 +83,64 @@ def test_url_ref_uses_underscores_not_dots():
     assert sefaria._url_ref("Mishnah Shabbat 2:1") == "Mishnah_Shabbat_2:1"
     assert sefaria._url_ref("Exodus 25:31") == "Exodus_25:31"
     assert sefaria._url_ref("  Genesis 1:1  ") == "Genesis_1:1"
+
+
+def search_payload():
+    return {
+        "hits": {
+            "total": 12,
+            "hits": [
+                {
+                    "_id": "Shabbat 22a:7 (Wikisource Talmud Bavli [he])",
+                    "_score": 17.3,
+                    "highlight": {"exact": ["מדליק <b>משרגא</b> <b>לשרגא</b>"]},
+                },
+                {
+                    "_id": "Shabbat 22a:7 (Another Edition [he])",
+                    "_score": 16.0,
+                    "highlight": {"exact": ["<b>שרגא</b>"]},
+                },
+                {
+                    "_id": "Shabbat 22a:7 (English [en])",
+                    "_score": 10.0,
+                    "highlight": {"exact": ["lamp"]},
+                },
+                {
+                    "_id": "Pesachim 7b:4 (Edition [he])",
+                    "_score": 8.0,
+                    "highlight": {"exact": ["אור <b>שרגא</b>"]},
+                },
+            ],
+        }
+    }
+
+
+def test_search_corpus_deduplicates_versions_and_keeps_original_language():
+    captured = {}
+
+    def fake_fetch(url, body, cache_dir):
+        captured.update(body)
+        return search_payload()
+
+    hits, total = sefaria.search_corpus(
+        "שרגא",
+        ["Talmud/Bavli/Seder Moed"],
+        Path("/tmp/unused"),
+        limit=5,
+        fetch=fake_fetch,
+    )
+    assert total == 12
+    assert [hit.ref for hit in hits] == ["Shabbat 22a:7", "Pesachim 7b:4"]
+    assert hits[0].matched_forms == ("משרגא", "לשרגא")
+    assert "<b>" not in hits[0].snippet
+    assert captured["field"] == "exact"
+    assert captured["filters"] == ["Talmud/Bavli/Seder Moed"]
+
+
+def test_search_corpus_blank_term_makes_no_request():
+    def explode(*args, **kwargs):
+        raise AssertionError("should not search")
+
+    assert sefaria.search_corpus(
+        " ", ["Talmud/Bavli"], Path("/tmp/unused"), fetch=explode
+    ) == ([], 0)

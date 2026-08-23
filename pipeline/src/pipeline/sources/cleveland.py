@@ -14,6 +14,7 @@ from pipeline.models import MuseumObject
 from pipeline.rights import is_open, normalize
 
 API_URL = "https://openaccess-api.clevelandart.org/api/artworks/"
+OBJECT_API_URL = API_URL + "{}"
 
 _YEAR_RANGE = re.compile(r"(-?\d{1,4})\s*(?:-|–|to)\s*(-?\d{1,4})")
 _SINGLE_YEAR = re.compile(r"(-?\d{1,4})")
@@ -23,6 +24,18 @@ def _image_url(record: dict) -> str:
     images = record.get("images") or {}
     web = images.get("web") or {}
     return (web.get("url") or "").strip()
+
+
+def _flatten(value) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        return "; ".join(
+            f"{key}: {_flatten(item)}" for key, item in value.items() if item
+        )
+    if isinstance(value, list):
+        return "; ".join(_flatten(item) for item in value if item)
+    return str(value).strip() if value is not None else ""
 
 
 def _years(record: dict) -> tuple[int | None, int | None]:
@@ -72,6 +85,10 @@ def parse_page(payload: dict) -> list[MuseumObject]:
             page_url=(record.get("url") or "").strip(),
             start_year=start_year,
             end_year=end_year,
+            accession_number=(record.get("accession_number") or "").strip(),
+            object_name=(record.get("type") or "").strip(),
+            dimensions=_flatten(record.get("dimensions")),
+            subregion=_flatten(record.get("find_spot")),
         ))
     return objects
 
@@ -95,3 +112,15 @@ def fetch_all(
         if not records:
             return
         skip += limit
+
+
+def hydrate_object(
+    obj: MuseumObject,
+    cache_dir: Path,
+    fetch=http_cache.get_json,
+) -> MuseumObject | None:
+    """Refresh one Cleveland record, including its explicit find spot."""
+    payload = fetch(OBJECT_API_URL.format(obj.source_id), {}, cache_dir)
+    record = payload.get("data") or {}
+    parsed = parse_page({"data": [record]}) if record else []
+    return parsed[0] if parsed else None

@@ -8,3 +8,7 @@ __pycache__/
 node_modules/
 site/dist/
 site/.astro/
+
+data/http_cache/
+data/museum.db
+data/objects.db.*
