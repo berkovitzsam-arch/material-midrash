@@ -27,22 +27,25 @@ This pass reversed the discovery direction. It harvested every museum record in 
 
 ## Collection-derived material families
 
-| Family | Groups | Six-family pilot | Most common normalized types |
-|---|---:|---|---|
-| Seals, writing, and documents | 488 | covered | stamp seal (284), sealing (195), bowl (4), inscribed object (4) |
-| Food, drink, and storage vessels | 221 | covered | bowl (50), jar (47), jug or pitcher (27), other vessel (27) |
-| Jewelry and personal adornment | 102 | partial | jewelry (78), button (13), beads (3), ornament (2) |
-| Images, sculpture, and decoration | 61 | missed | sculpture or relief (58), mosaic (2), textile (1) |
-| Tools, work, and household equipment | 43 | missed | tool or implement (16), handle (12), ladle (2), spearhead (2) |
-| Architecture and built environment | 38 | missed | architectural element (31), wall painting (2), colonette (1), drain pipe (1) |
-| Dress and textiles | 23 | partial | textile (23) |
-| Weapons and armor | 16 | missed | weapon (16) |
-| Amulets and ritual objects | 14 | missed | amulet (11), intaglio (1), scepter (1), staff (1) |
-| Money and measurement | 14 | covered | coin (12), weight (2) |
-| Medicine and grooming | 8 | missed | dropper (2), earspoon (1), medicine dropper (1), mirror (1) |
-| Lamps and lighting | 6 | covered | lamp (6) |
-| Games and play | 5 | missed | game piece (5) |
-| Transport and equestrian equipment | 3 | missed | equestrian equipment (2), bell (1) |
+| Family | Groups | Six-family pilot | Most common normalized types | Most common sub-families |
+|---|---:|---|---|---|
+| Seals, writing, and documents | 488 | covered | stamp seal (284), sealing (195), bowl (4), inscribed object (4) | — |
+| Food, drink, and storage vessels | 221 | covered | bowl (50), jar (47), jug or pitcher (27), other vessel (27) | — |
+| Jewelry and personal adornment | 102 | partial | jewelry (78), button (13), beads (3), ornament (2) | bead (28), pendant (14), button (13), pin (12) |
+| Images, sculpture, and decoration | 61 | missed | sculpture or relief (58), mosaic (2), textile (1) | relief (45), sculpture (4), figurine (3), mosaic (2) |
+| Tools, work, and household equipment | 43 | missed | tool or implement (16), handle (12), ladle (2), spearhead (2) | handle (12), key (4), spoon (3), ladle (2) |
+| Architecture and built environment | 38 | missed | architectural element (31), wall painting (2), colonette (1), drain pipe (1) | stucco relief (28), moulding (2), window (2), wall painting (2) |
+| Dress and textiles | 23 | partial | textile (23) | — |
+| Weapons and armor | 16 | missed | weapon (16) | arrowhead (12), sword (2), knife blade (1), armor (1) |
+| Amulets and ritual objects | 14 | missed | amulet (11), intaglio (1), scepter (1), staff (1) | — |
+| Money and measurement | 14 | covered | coin (12), weight (2) | — |
+| Medicine and grooming | 8 | missed | dropper (2), earspoon (1), medicine dropper (1), mirror (1) | dropper (3), mirror (3), earspoon (1), palette (1) |
+| Lamps and lighting | 6 | covered | lamp (6) | — |
+| Games and play | 5 | missed | game piece (5) | chessman (3), die (1), doll (1) |
+| Transport and equestrian equipment | 3 | missed | equestrian equipment (2), bell (1) | — |
+
+Sub-family refinement names objects within a family from museum metadata; 253 of 1042 groups carry one, and the parent family is unchanged in every case.
+
 
 ## What the six-family pilot missed
 

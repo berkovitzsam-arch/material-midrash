@@ -3,8 +3,15 @@ import { withBase } from '../lib/base.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExhibitionCard from '../components/ExhibitionCard.astro';
 import WorldCard from '../components/WorldCard.astro';
+import ObjectCard from '../components/ObjectCard.astro';
+import TextCard from '../components/TextCard.astro';
 import data from '../data/pairings.json';
 import { worlds } from '../data/worlds.js';
+import { buildObjectRecords, buildTextRecords } from '../lib/collection.js';
+
+const worldObjects = buildObjectRecords(data).filter((object) => object.provenance === 'world-pairing');
+const worldTexts = buildTextRecords(data).filter((text) => text.provenance === 'world-pairing');
+const bavliWorld = worlds.find((world) => world.slug === 'babylonian-talmud');
 ---
 <BaseLayout description="Material Midrash reconstructs the physical worlds of Jewish texts through open-access museum collections and Sefaria.">
   <section class="worlds-hero">
@@ -51,6 +58,22 @@ import { worlds } from '../data/worlds.js';
       {worlds.map((world, index) => <WorldCard world={world} featured={index === 0} />)}
     </div>
   </section>
+
+  {bavliWorld && (worldObjects.length > 0 || worldTexts.length > 0) && (
+    <section class="home-exhibitions object-studies-home">
+      <header class="section-heading">
+        <div><p class="eyebrow">{bavliWorld.shortTitle}</p><h2>Approved records, on view now.</h2></div>
+        <a href={withBase(`/worlds/${bavliWorld.slug}/#approved-heading`)}>Visit the world <span aria-hidden="true">→</span></a>
+      </header>
+      <p class="section-note">These {worldObjects.length} objects and {worldTexts.length} passages carry approved editorial decisions from the Bavli research world. Each opens as a full collection record.</p>
+      <div class="object-collection-grid compact-grid">
+        {worldObjects.slice(0, 4).map((object) => <ObjectCard object={object} record={object} />)}
+      </div>
+      <div class="text-collection-list text-index">
+        {worldTexts.slice(0, 2).map((text) => <TextCard text={text} />)}
+      </div>
+    </section>
+  )}
 
   <section class="reverse-search">
     <div class="reverse-search-heading">

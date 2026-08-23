@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../../lib/base.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceBadge from '../../components/EvidenceBadge.astro';
 import ObjectCard from '../../components/ObjectCard.astro';
 import data from '../../data/pairings.json';
 import { buildObjectRecords, buildTextRecords, objectKey } from '../../lib/collection.js';
@@ -14,11 +15,12 @@ export function getStaticPaths() {
 
 const { text } = Astro.props;
 const connectedObjects = text.objects.map((object) => objectRecords.find((item) => item.key === objectKey(object))).filter(Boolean);
+const world = text.worlds?.[0];
 ---
 <BaseLayout title={text.ref} description={`${text.ref} in Hebrew and English, with its connected museum objects and Material Midrash exhibitions.`} canonicalPath={`/texts/${text.slug}/`} pageClass="text-page">
   <article class="text-record">
     <header class="text-record-heading">
-      <p class="eyebrow">Text record · via Sefaria</p>
+      <p class="eyebrow">Text record · via Sefaria{world && ` · ${world.tag}`}</p>
       <h1>{text.ref}</h1>
       <p lang="he" dir="rtl">{text.he_ref}</p>
       <a href={sefariaUrl(text.ref)} target="_blank" rel="noopener">Open the full source at Sefaria <span aria-hidden="true">↗</span></a>
@@ -31,6 +33,36 @@ const connectedObjects = text.objects.map((object) => objectRecords.find((item) 
         English: {text.english_version} ({text.english_license}).
       </p>
     </section>
+    {text.pairings?.length > 0 && (
+      <section class="record-facts">
+        <div><p class="eyebrow">Why this passage is here</p><h2>The approved connections</h2><p>Each pairing below carries an editorial decision from the {world?.shortTitle ?? 'world'} review.</p></div>
+        {text.pairings.map((pairing) => (
+          <div>
+            <div class="research-question-kicker">
+              <span>{pairing.family.replaceAll('-', ' ')}</span>
+              <EvidenceBadge type={pairing.link_type} compact />
+            </div>
+            <p class="question-lexeme" lang="he" dir="rtl">{pairing.lexeme}</p>
+            <p>{pairing.assertion}</p>
+            {pairing.citations.length > 0 && (
+              <div class="approved-citations">
+                <strong>Sources</strong>
+                <ol>
+                  {pairing.citations.map((citation) => (
+                    <li>
+                      {citation.url
+                        ? <a href={citation.url} target="_blank" rel="noreferrer">{citation.citation}</a>
+                        : citation.citation}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+    {text.exhibitions.length > 0 && (
     <section class="record-connections text-exhibitions">
       <header><p class="eyebrow">In Material Midrash</p><h2>Exhibitions that begin here</h2><p>Each exhibition asks a different material question of the same text.</p></header>
       <div class="record-exhibition-links">
@@ -43,6 +75,19 @@ const connectedObjects = text.objects.map((object) => objectRecords.find((item) 
         ))}
       </div>
     </section>
+    )}
+    {world && (
+      <section class="record-connections">
+        <header><p class="eyebrow">Provenance</p><h2>Part of a textual world</h2><p>This record was published from the approved pairings of a research world.</p></header>
+        <div class="record-exhibition-links">
+          <a href={withBase(`/worlds/${world.slug}/${world.anchor}`)}>
+            <span>World collection</span>
+            <strong>{world.title}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    )}
     <section class="connected-records">
       <header><p class="eyebrow">Connected objects</p><h2>See the physical world beside it</h2></header>
       <div class="object-collection-grid compact-grid">{connectedObjects.map((object) => <ObjectCard object={object} record={object} />)}</div>

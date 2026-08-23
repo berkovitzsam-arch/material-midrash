@@ -66,7 +66,7 @@ venv.
 | Review page | Built, **not used** — the provisional pass was scripted, not reviewed |
 | Material Midrash site | **Reimagined as a world-led research museum**: 42 static routes. The homepage and primary nav lead with textual worlds. The Bavli world is a populated **research notebook** that now leads with an **Approved pairings section (13 cards: 5 contextual, 8 parallel)** compiled from the review JSON by `pipeline world-build` into `site/src/data/world-pairings.json`, followed by 20 explicitly unapproved research questions and 2 collection gaps, plus the complete material-family ledger and object/corpus join. Meiri and Rambam remain prospectuses; the six earlier exhibitions remain secondary object studies alongside 10 object and 9 text records. |
 | World-first discovery | **v7, 2026-08-03.** 66 objects, **438 candidates**; 38 objects have a Bavli-region findspot, 0 `elsewhere`. Ten fixes in: Met ordinal-century date repair, prefix-anchored term matching, iconography-after-colon exclusion, (title+medium) diversity keying, colophon filter, findspot specificity, sticky reviewed pairings, config `exclude_terms`, and the **generic-term purge** (bare `stand`, `clay`, `pin`). Queue `babylonian-talmud-pilot.json`; report `-report.md`. v1-v6 archived alongside; config backup `babylonian-talmud.json.pre-generic-term-purge`. |
-| World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. |
+| World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. **2026-08-23: sub-family refinement added** (`world_inventory.classify_subfamily`, table-driven) — 253 of 1042 groups now carry a `sub_family` (jewelry→ring/earring/bracelet/…, architecture→brick/window/pipe/stucco-relief/…); parent families and all place data byte-identical to before (verified by full diff against `-inventory-v2-pre-subfamily-archived.*`). Offline regen caveat below. |
 | Image-rights policy | **Tiered and build-enforced.** Public-domain, attribution, noncommercial, and research-only are distinct. The default site build is explicitly noncommercial; attributed images require a credit line and museum record URL; stricter commercial or public-domain-only builds reject incompatible approved images. British Museum image records use CC BY-NC-SA 4.0 + `© The Trustees of the British Museum`. |
 | Bavli review | **COMPLETE for the current queue: 438/438 adjudicated — 20 shortlisted · 2 held · 416 rejected.** 5 leads `contextual`, 15 `parallel`, 0 `direct`. Five works read with page-level citations (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro 2013, Naveh & Shaked, Bohak); a 2026-08-23 open-access pass added Ehsani-Chombeli 2025 (verifies גושפנקא), Minov 2021, Kossowska-Janik 2016 and Bivar. **EDITORIAL DECISION MADE 2026-08-23 under Sam's delegation: 13 approved** — recorded per-decision in the review JSON and narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
 | Corpus-side lexical inventory | **Built and measured.** 122 candidate Bavli terms searched across 11 families with the pipeline's own exact-search method, then classified by reading matched forms in context: 37 strong · 31 usable · 8 review-only · 3 relocate · 12 weak · 15 homograph rejects · 16 zero. A second run added 32 more terms (145 total) and **corrected two published findings** — games and images-sculpture were both reported empty and both have terms. Joined per-family to the object inventory. Outputs: `data/worlds/babylonian-talmud-lexical-inventory.json` and `-lexical-inventory-report.md`. **The measured lexemes are now wired into the world config and the discovery run.** |
@@ -421,6 +421,20 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   fields added 2026-08-23.** The report-consistency tests were unaffected (they check decision-category
   counts), but any tooling that assumes every shortlisted lead is merely a research question is now
   wrong.
+- **`world-inventory --offline` cannot re-run the live gates, so a plain offline regen yields 1043
+  groups, not 1042** — the rights-excluded met:322960 stays in and met:327528's refresh-failure flag
+  disappears. The 2026-08-23 sub-family regen carried both known exceptions forward explicitly
+  (322960 excluded, 327528 flagged) to keep census parity; any future offline regen must do the same
+  or accept the different perimeter knowingly.
+- **Sub-family classification (`classify_subfamily`) never changes the parent family, place data, or
+  any existing field** — it only adds `sub_family` (or null). Its matching uses the naming part of
+  title (pre-colon), object_name, and classification, with medium consulted only where the table says
+  (stucco). Dimensions were deliberately NOT used — the Met single-dimension ambiguity (32.150.231)
+  makes size-based rules unsafe. Do not let a future edit match post-colon depicted imagery.
+- **62 of the 253 sub-typed groups now join a configured lexeme by their own type; ~148 have NO
+  matching museum term anywhere in the config** (beads 28, buttons 13, pins 12, arrowheads 12,
+  stucco reliefs 28, reliefs 45…). That is the honest gap list for choosing the next lexemes — do not
+  invent generic terms like "bead" for a lexeme just to close it; the generic-term trap applies.
 
 ## Session log
 
@@ -1587,3 +1601,105 @@ content, suspect a future component adding a raw root-relative href — the READ
 convention.
 
 **Next:** Sam creates the empty repo and pushes (commands in README "Deploying to GitHub Pages").
+
+### 2026-08-23 — Inventory sub-family refinement (ox-alpha)
+
+**What changed and why.** ~70 generic "jewelry" and ~30 generic "architecture" catalog groups (plus
+smaller pockets in tools/weapons/medicine/games/images) could not be joined to the world config's
+lexemes because nothing sub-typed them. Added `classify_subfamily` to
+`pipeline/src/pipeline/world_inventory.py`: a deterministic, table-driven mapping
+(`_SUBFAMILY_RULES`, keyed by parent family slug) that refines an object WITHIN its already-assigned
+family using object_name + the pre-colon naming part of title + classification, with medium consulted
+only where a rule declares it (stucco). Each object payload gains one new field, `sub_family` (null =
+falls back to the parent family unchanged); family entries gain `sub_families` counts;
+`stats.sub_typed_groups` added; the report's family table gained a "Most common sub-families" column.
+Parent families, place assessment, findspot scoring, world_discovery.py, site/src, docs/, review JSON,
+and the pilot queue were NOT touched.
+
+**Delta:** 253 of 1042 groups gained a sub-family — personal-adornment 95 (bead 28, pendant 14,
+button 13, pin 12, ring 8, bracelet 6, buckle 5, earring 4, necklace 3, inlay 2), images-sculpture 61
+(relief 45, sculpture 4, figurine 3…), architecture 38 (stucco relief 28, moulding 2, window 2,
+wall painting 2, brick/column/pipe/frieze 1 each), tools-work 30, weapons-armor 16, medicine-grooming 8,
+games-play 5.
+
+**Payoff (62 groups now join a configured lexeme BY THEIR OWN TYPE):** pendant×14→קמיע amulet terms
+(pairable); bracelet×6→אצעדה; buckle×5→קמרא/המיינא dress-personal (cross-family join, previously
+structurally invisible); statue/sculpture records→אנדרטא/צלם; dropper×3→שפופרת; glazed brick→טיט;
+colonette→אכסדרה; drain pipe→צינור; grill/window screen→חלון; die→בקוביא; loom weight/whorl→כיתנא/פילכא.
+Review-only joins: ring×8→טבעת, mirror×3→מראה, necklace→קטלא, head×2→פרצוף. **No matching lexeme
+(honest gap): stucco relief 28, relief 45, bead 28, button 13, pin 12, arrowhead 12, handle 12,
+earring 4, chessman 3, figurine 3, mosaic 2 and others (~148 groups).** Also surfaced pre-existing
+matcher false positives worth knowing: כותל 'wall' matches "Wall decoration…" titles, and markets-money
+'weight' matches "Loom weight" — not counted as payoff.
+
+**Offline-regen caveat (important):** plain `--offline` regen gives **1043** groups because it cannot
+re-run the live rights gate (met:322960 stays in) and drops met:327528's refresh-failure flag. The
+regen script carried both documented exceptions forward explicitly (322960 excluded as rights_removed,
+327528 passed as refresh_failures) to keep census parity with v2. Pre-change artifacts archived as
+`babylonian-talmud-inventory-v2-pre-subfamily-archived.{json,md}`.
+
+**Verification status: all verified by run, not assertion.** TDD followed: 7 new tests written and
+confirmed failing before implementation. Full diff of new vs archived JSON proves group keys identical
+(1042), every place triple byte-identical, every pre-existing field value identical, all stats equal,
+and `sub_family` the only addition. Final suite: **271 passing** (was 264). Report regenerated and
+inspected.
+
+**Do not redo:** the offline-gate carry-forward above; the statue/sculpture rule split (a chess piece
+whose museum object_name is "Sculpture" must stay `sculpture`, not `statue`); do not use dimensions in
+classification rules (Met single-dimension ambiguity, 32.150.231).
+
+**Next agent:** if you add lexemes, the no-match list above is the priority order — start from beads/
+buttons/pins only with SPECIFIC terms after testing inflected forms, per the generic-term gotchas.
+
+### 2026-08-23 — Collections integration, inventory sub-typing, Europeana probe, launch hygiene (ox-alpha)
+
+CEO session continuation ("keep going"). Three parallel agents plus direct work; file scopes partitioned.
+
+**1. Approved pairings became first-class public records (site agent).** The 13 approved world
+pairings now compile through `collection.js` into real Objects and Texts records: 12 object pages
+(met:322405 deduped to one record listing both its passages) + 12 text pages. Every new record renders
+rights label, credit, museum URL, findspot, evidence badge, assertion, citations for contextual leads,
+and bidirectional links to its paired record and the Bavli world page. Explore index grew to 49 records;
+homepage gained an approved-objects entrance. **Pages: 42 → 66.** A `mergeRecords()` guard fails the
+build loudly on any slug collision instead of overwriting. Verification: anchor-level link check across
+all generated HTML — 1,117 references, 0 broken; both build modes verified.
+
+**2. Inventory sub-typing (pipeline agent).** New deterministic table-driven `classify_subfamily` in
+`world_inventory.py`: 253 of 1042 groups gained a sub-family (beads 28, pendants 14, buttons 13, pins 12,
+rings 8, bracelets 6…). Payoff analysis: **62 groups are now reachable by configured lexemes by their own
+type** (pendants→קמיע, bracelets→אצעדה, buckles→קמרא, die→בקוביא, whorl→פילכא, glazed brick→טיט…);
+~148 remain lexeme-less — recorded as findings, not failures. Regenerated offline with byte-identical
+group keys, place triples, and all pre-existing fields; `sub_family` is the only addition. Pre-change copy
+archived (`-v2-pre-subfamily-archived.*`). Tests 264 → **271**.
+
+**3. Europeana Sasanian probe (research agent).** ~30 multilingual filtered queries, 25 full records
+opened. **Verdict: do NOT build a Europeana ingest path** — the big Near Eastern holders (BM, Louvre,
+Vorderasiatisches, Penn) are thin-to-absent from its open-image pool; hits are dominated by European
+material and metadata voids. Full report: `docs/research/europeana-sasanian-probe.md`. Two manual finds:
+a Humboldt **stamped mudbrick from Iraq, CC BY-SA 4.0** (the exact class the glazed-brick lead lacks) and
+a Wellcome **Mandaic bowl, CC BY 4.0** — comparative evidence ONLY (Mandaic invariant applies); verify
+attribution at source before either is used anywhere.
+
+**4. Canonical-URL bug fixed + launch hygiene (this agent).** In subpath builds, canonical URLs were
+inconsistent — some pages dropped the base entirely because `new URL(rootRelativePath, Astro.site)`
+discards `Astro.site`'s subpath, AND `Astro.url.pathname` includes base on some pages but not others
+(homepage arrives trailing-slashless). BaseLayout now normalizes: strip any base prefix (exact or
+slash-suffixed match), re-apply exactly one via `withBase`, resolve against the bare origin. Verified:
+correct single-prefixed canonicals on index/about/world/object pages; plain mode still omits canonicals.
+Also added `favicon.svg` (lamp motif, linked in head) and `robots.txt`. Final state: **66 pages, 0 broken
+anchors, 271 tests passing**, both build modes green.
+
+**⚠️ NEW INVARIANT — the discovery queue is now load-bearing for approvals.** The 13 approved pairings'
+candidate ids live in the review JSON and resolve against the v7 queue. Re-running `world-discover`
+would regenerate ids and silently orphan the approvals (sticky reviews protect *reviewed* verdicts in
+the review file, but the editorial decisions reference specific candidate ids). Do not re-run discovery
+until new objects are actually ingested, and then carry the editorial decisions forward deliberately.
+Two known matcher false positives to fix in that future cycle: כותל 'wall' ↔ "Wall decoration…" and
+'weight' ↔ "Loom weight" (both found by the sub-typing agent).
+
+**Do not redo:** the Europeana probe (null result is final), the sub-family classification, the
+collections integration, or the canonical fix.
+
+**Next:** Sam pushes → site deploys itself. Then: ingest new objects (Humboldt brick via manual record?
+Náprstek drachms?), fix the two matcher false positives as part of the next discovery cycle, extend the
+world-build/collection pattern when Meiri/Rambam worlds mature.

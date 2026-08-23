@@ -1,8 +1,10 @@
 ---
 import EvidenceBadge from './EvidenceBadge.astro';
+import { objectPath, textPath } from '../lib/collection.js';
 import { rightsName, rightsUrl, sefariaUrl } from '../lib/exhibitions.js';
 
 const { pairings = [], decision = null } = Astro.props;
+const recordObject = (object) => ({ source: object.source, source_id: object.sourceId });
 ---
 
 {pairings.length > 0 && (
@@ -73,6 +75,8 @@ const { pairings = [], decision = null } = Astro.props;
             </div>
           )}
           <div class="question-actions">
+            <a href={objectPath(recordObject(pairing.object))}>Open the object record <span aria-hidden="true">→</span></a>
+            <a href={textPath(pairing.passage.ref)}>Open the text record <span aria-hidden="true">→</span></a>
             {pairing.object.pageUrl && <a href={pairing.object.pageUrl} target="_blank" rel="noreferrer">Museum record ↗</a>}
             <a href={sefariaUrl(pairing.passage.ref)} target="_blank" rel="noreferrer">Read on Sefaria ↗</a>
           </div>

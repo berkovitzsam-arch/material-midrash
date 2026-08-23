@@ -16,11 +16,14 @@ export function getStaticPaths() {
 
 const { object } = Astro.props;
 const connectedTexts = object.passages.map((passage) => textRecords.find((item) => item.ref === passage.ref)).filter(Boolean);
+const world = object.worlds?.[0];
 const facts = [
   ['Date', object.date_display],
   ['Culture', object.culture],
   ['Classification', object.classification],
   ['Medium', object.medium],
+  ['Accession number', object.accession_number],
+  ['Findspot / place', object.place],
 ].filter(([, value]) => value);
 ---
 <BaseLayout title={object.title} description={`A museum object connected to ${object.passages.map((item) => item.ref).join(', ')} in Material Midrash.`} canonicalPath={`/objects/${object.slug}/`} pageClass="object-page">
@@ -28,7 +31,7 @@ const facts = [
     <header class="object-record-hero">
       <div class="object-record-image"><img src={object.image_url} alt={object.title} loading="eager" decoding="async" /></div>
       <div class="object-record-heading">
-        <p class="eyebrow">Object record · {sourceName(object.source)}</p>
+        <p class="eyebrow">Object record · {sourceName(object.source)}{world && ` · ${world.tag}`}</p>
         <h1>{object.title}</h1>
         <EvidenceBadge type={object.link_type} />
         {object.assertion && <p class="object-record-assertion">{object.assertion}</p>}
@@ -46,6 +49,37 @@ const facts = [
       </dl>
     </section>
 
+    {object.pairings?.length > 0 && (
+      <section class="record-facts">
+        <div><p class="eyebrow">Why this object is here</p><h2>The approved connections</h2><p>Each pairing below carries an editorial decision from the {world?.shortTitle ?? 'world'} review.</p></div>
+        {object.pairings.map((pairing) => (
+          <div>
+            <div class="research-question-kicker">
+              <span>{pairing.family.replaceAll('-', ' ')}</span>
+              <EvidenceBadge type={pairing.link_type} compact />
+            </div>
+            <p class="question-lexeme" lang="he" dir="rtl">{pairing.lexeme}</p>
+            <p>{pairing.assertion}</p>
+            {pairing.citations.length > 0 && (
+              <div class="approved-citations">
+                <strong>Sources</strong>
+                <ol>
+                  {pairing.citations.map((citation) => (
+                    <li>
+                      {citation.url
+                        ? <a href={citation.url} target="_blank" rel="noreferrer">{citation.citation}</a>
+                        : citation.citation}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+
+    {object.exhibitions.length > 0 && (
     <section class="record-connections">
       <header><p class="eyebrow">In Material Midrash</p><h2>Where this object leads</h2><p>The object appears only where a pairing has passed the project’s review gate.</p></header>
       <div class="record-exhibition-links">
@@ -58,6 +92,20 @@ const facts = [
         ))}
       </div>
     </section>
+    )}
+
+    {world && (
+      <section class="record-connections">
+        <header><p class="eyebrow">Provenance</p><h2>Part of a textual world</h2><p>This record was published from the approved pairings of a research world.</p></header>
+        <div class="record-exhibition-links">
+          <a href={withBase(`/worlds/${world.slug}/${world.anchor}`)}>
+            <span>World collection</span>
+            <strong>{world.title}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    )}
 
     <section class="connected-records">
       <header><p class="eyebrow">Connected passages</p><h2>Read the texts beside it</h2></header>

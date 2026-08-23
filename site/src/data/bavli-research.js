@@ -71,6 +71,8 @@ export const bavliResearch = {
     citations: pairing.citations,
     object: {
       key: pairing.object.key,
+      source: pairing.object.source,
+      sourceId: pairing.object.source_id,
       accessionNumber: pairing.object.accession_number,
       title: pairing.object.title,
       dateDisplay: pairing.object.date_display,

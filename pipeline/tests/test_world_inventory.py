@@ -121,6 +121,148 @@ def _bavli_world():
     )
 
 
+def test_jewelry_records_map_to_specific_subfamilies():
+    """The ~70 generic 'jewelry' groups must refine without leaving the family."""
+    cases = [
+        (dict(title="Finger ring", object_name="Ring"), "ring"),
+        (dict(title="Ring", object_name="Ring"), "ring"),
+        (dict(title="Earrings", object_name="Earrings",
+              classification="Metalwork-Ornaments"), "earring"),
+        (dict(title="Bracelet", object_name="Bracelet"), "bracelet"),
+        (dict(title="Armlet", object_name="Armlet",
+              classification="Metalwork-Ornaments"), "bracelet"),
+        (dict(title="Bead necklace", object_name="Necklace"), "necklace"),
+        (dict(title="Pendant", object_name="Pendant"), "pendant"),
+        (dict(title="Mosaic bead", object_name="Bead"), "bead"),
+        (dict(title="Beads", object_name="Beads",
+              classification="Glass-Ornaments"), "bead"),
+        (dict(title="Glass button", object_name="Button"), "button"),
+        (dict(title="Pin", object_name="Pin"), "pin"),
+        (dict(title="Belt buckle", object_name="Belt buckle"), "buckle"),
+    ]
+    for overrides, expected in cases:
+        assert world_inventory.classify_subfamily(obj(**overrides)) == expected, overrides
+
+
+def test_architecture_records_map_to_specific_subfamilies():
+    cases = [
+        (
+            dict(title="Glazed brick", object_name="Brick",
+                 classification="Ceramics-Architectural-Inscribed", medium="Ceramic, glaze"),
+            "brick",
+        ),
+        (dict(title="Drain pipe", object_name="Drain pipe", classification="Ceramics"), "pipe"),
+        (
+            dict(title="Window screen", object_name="Screen",
+                 classification="Stucco-Architectural", medium="Stucco"),
+            "window",
+        ),
+        (
+            dict(title="Grill fragment", object_name="Grill",
+                 classification="Stone-Vessels", medium="Alabaster"),
+            "window",
+        ),
+        (
+            dict(title="Colonette", object_name="Colonette",
+                 classification="Ivory/Bone-Sculpture", medium="Ivory"),
+            "column",
+        ),
+        (
+            dict(title="Frieze", object_name="Relief",
+                 classification="Stucco-Reliefs", medium="Stucco, originally painted"),
+            "frieze",
+        ),
+        (
+            dict(title="Fragment of a wall decoration with a reclining youth",
+                 object_name="Relief", classification="Stucco-Reliefs", medium="Stucco"),
+            "stucco relief",
+        ),
+        (
+            dict(title="Wall panel with a charging boar", object_name="Relief",
+                 classification="Stucco-Reliefs", medium="Stucco"),
+            "stucco relief",
+        ),
+        (
+            dict(title="Fragment of wall painting: male head", object_name="Wall painting",
+                 classification="Stucco-Paintings", medium="Stucco, plaster, paint"),
+            "wall painting",
+        ),
+        (
+            dict(title="Door socket", object_name="Door socket",
+                 classification="Stucco-Architectural", medium="Stone"),
+            "doorway",
+        ),
+        (
+            dict(title="Architectural fragment", object_name="",
+                 classification="Stucco-Architectural", medium="Stucco"),
+            "stucco relief",
+        ),
+    ]
+    for overrides, expected in cases:
+        assert world_inventory.classify_subfamily(obj(**overrides)) == expected, overrides
+
+
+def test_other_pockets_also_gain_subfamilies():
+    assert world_inventory.classify_subfamily(
+        obj(title="Arrowhead", object_name="Arrowhead")) == "arrowhead"
+    assert world_inventory.classify_subfamily(
+        obj(title="Medicine dropper", object_name="Dropper")) == "dropper"
+    assert world_inventory.classify_subfamily(
+        obj(title="Whorl", object_name="Whorl")) == "spindle whorl"
+    assert world_inventory.classify_subfamily(
+        obj(title="Loom weight", object_name="Loom weight")) == "loom weight"
+    assert world_inventory.classify_subfamily(
+        obj(title="Chessman", object_name="Chessman")) == "chessman"
+
+
+def test_depicted_imagery_after_colon_never_becomes_a_subfamily():
+    """A title's post-colon text describes what is DEPICTED, not what the object is."""
+    assert world_inventory.classify_subfamily(obj(
+        title="Drachm: Bust of Hormizd II Wearing Crown",
+        object_name="Coins",
+    )) is None
+    # An ornament merely DEPICTING rings must not become a ring.
+    assert world_inventory.classify_subfamily(obj(
+        title="Ornament: openwork roundel with rings",
+        object_name="Ornament",
+    )) is None
+
+
+def test_unmatched_objects_fall_back_to_parent_family_unchanged():
+    ambiguous = obj(title="Ornament", object_name="Ornament")
+    assert world_inventory.classify_subfamily(ambiguous) is None
+    assert world_inventory.classify_subfamily(
+        obj(title="Jewelry fragments", object_name="Jewelry")) is None
+    assert world_inventory.classify_subfamily(
+        obj(title="Piece of gold", object_name="Gold")) is None
+    assert world_inventory.classify_object(ambiguous).slug == "personal-adornment"
+
+
+def test_subfamily_classification_survives_missing_fields():
+    bare = obj(title="", object_name="", classification="", medium="")
+    assert world_inventory.classify_subfamily(bare) is None
+
+
+def test_payload_reports_subfamily_under_intact_parent_family():
+    objects = [
+        obj(source_id="ring", title="Finger ring", object_name="Ring"),
+        obj(source_id="ear", title="Earring", object_name="Earring"),
+        obj(source_id="orn", title="Ornament", object_name="Ornament"),
+    ]
+    payload = world_inventory.build_payload(
+        world(), objects, generated_at="2026-08-23T00:00:00+00:00"
+    )
+    items = {item["source_id"]: item for item in payload["objects"]}
+    assert items["ring"]["family"] == "personal-adornment"
+    assert items["ring"]["sub_family"] == "ring"
+    assert items["orn"]["family"] == "personal-adornment"
+    assert items["orn"]["sub_family"] is None
+    family = next(f for f in payload["families"] if f["slug"] == "personal-adornment")
+    subs = {item["sub_family"]: item["count"] for item in family["sub_families"]}
+    assert subs == {"ring": 1, "earring": 1}
+    assert payload["stats"]["sub_typed_groups"] == 2
+
+
 def test_place_confidence_reflects_how_specific_the_record_is():
     """A country name is weaker evidence than a named excavation.
 

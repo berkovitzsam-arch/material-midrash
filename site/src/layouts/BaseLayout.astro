@@ -5,19 +5,33 @@ import { withBase } from '../lib/base.js';
 const {
   title = 'Material Midrash',
   description = 'Reconstructing the physical worlds of Jewish texts through museum collections and Sefaria.',
-  canonicalPath = Astro.url.pathname,
   pageClass = '',
 } = Astro.props;
 
 const siteTitle = title === 'Material Midrash' ? title : `${title} · Material Midrash`;
-const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : null;
-const socialImage = Astro.site ? new URL(withBase('/og.png'), Astro.site) : withBase('/og.png');
+// Astro.url.pathname includes BASE_URL on some static pages and not others,
+// so normalize: strip any base prefix, then re-apply exactly one.
+const BASE = import.meta.env.BASE_URL || '/';
+let rawPath = Astro.url.pathname;
+if (!rawPath.startsWith('/')) rawPath = `/${rawPath}`;
+const bareBase = BASE.endsWith('/') ? BASE.slice(0, -1) : BASE;
+if (bareBase && (rawPath === bareBase || rawPath.startsWith(`${bareBase}/`))) {
+  rawPath = rawPath.slice(bareBase.length) || '/';
+}
+let canonicalPath = withBase(rawPath);
+if (!canonicalPath.endsWith('/')) canonicalPath = `${canonicalPath}/`;
+// Resolve against the bare origin: Astro.site may carry a subpath that a
+// root-relative canonical would otherwise discard.
+const siteOrigin = Astro.site ? new URL(Astro.site).origin : null;
+const canonical = siteOrigin ? new URL(canonicalPath, siteOrigin) : null;
+const socialImage = siteOrigin ? new URL(withBase('/og.png'), siteOrigin) : withBase('/og.png');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="theme-color" content="#17130f" />
     <title>{siteTitle}</title>
     <meta name="description" content={description} />

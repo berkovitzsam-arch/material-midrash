@@ -157,6 +157,132 @@ _TYPE_PATTERNS = (
 )
 
 
+# Sub-family refinement within an already-assigned material family. The parent
+# family is decided by ``classify_object`` and never changes here; a rule only
+# NAMES the object more precisely so a configured lexeme's museum terms can
+# reach it. Each rule is ``(sub_family, primary_terms, medium_terms)``: primary
+# terms match against what NAMES the object (object name, the part of the title
+# before any colon, classification); medium terms match only the medium, for
+# materials like stucco that are themselves the type evidence. Rules are
+# checked in order, most specific first, and every term is word-boundary
+# anchored at both ends with only a plural suffix allowed.
+_SUBFAMILY_RULES: dict[str, tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...]] = {
+    "personal-adornment": (
+        ("necklace", ("necklace", "neck ring"), ()),
+        ("earring", ("earring",), ()),
+        ("bracelet", ("bracelet", "armlet", "anklet"), ()),
+        ("ring", ("finger ring", "signet ring", "ring"), ()),
+        ("pendant", ("pendant",), ()),
+        ("bead", ("bead",), ()),
+        ("button", ("button",), ()),
+        ("buckle", ("buckle",), ()),
+        ("pin", ("pin",), ()),
+        ("inlay", ("inlay",), ()),
+    ),
+    "architecture-built-environment": (
+        ("brick", ("brick",), ()),
+        ("lintel", ("lintel",), ()),
+        ("doorway", ("door socket", "doorjamb", "doorway", "door"), ()),
+        ("window", ("window screen", "window grille", "window", "grill"), ()),
+        ("pipe", ("drain pipe", "pipe", "conduit", "spout"), ()),
+        ("flooring", ("flooring", "floor tile", "pavement"), ()),
+        ("wall painting", ("wall painting",), ()),
+        ("frieze", ("frieze",), ()),
+        ("column", ("colonette", "capital", "pillar", "pilaster", "column"), ()),
+        ("moulding", ("archivolt", "moulding", "molding"), ()),
+        ("stucco relief", ("wall decoration", "wall panel", "relief"), ("stucco",)),
+    ),
+    "weapons-armor": (
+        ("arrowhead", ("arrowhead",), ()),
+        ("spearhead", ("spearhead", "spear"), ()),
+        ("sword", ("sword", "dagger"), ()),
+        ("knife blade", ("knife blade",), ()),
+        ("scabbard", ("scabbard",), ()),
+        ("armor", ("armor", "mail"), ()),
+    ),
+    "medicine-grooming": (
+        ("dropper", ("medicine dropper", "dropper"), ()),
+        ("earspoon", ("earspoon",), ()),
+        ("mirror", ("mirror",), ()),
+        ("palette", ("palette",), ()),
+        ("cosmetic vessel", ("cosmetic", "kohl"), ()),
+    ),
+    "games-play": (
+        ("chessman", ("chessman",), ()),
+        ("die", ("die", "dice"), ()),
+        ("doll", ("doll",), ()),
+        ("game piece", ("game piece", "gaming piece"), ()),
+    ),
+    "tools-work": (
+        ("loom weight", ("loom weight",), ()),
+        ("spindle whorl", ("whorl",), ()),
+        ("bread stand", ("bread stand",), ()),
+        ("ladle", ("ladle",), ()),
+        ("spoon", ("spoon",), ()),
+        ("needle", ("needle",), ()),
+        ("key", ("key",), ()),
+        ("pestle", ("pestle",), ()),
+        ("mortar", ("mortar",), ()),
+        ("handle", ("handle",), ()),
+        ("whetstone", ("whetstone",), ()),
+    ),
+    "images-sculpture": (
+        ("figurine", ("figurine",), ()),
+        ("mosaic", ("mosaic",), ()),
+        ("relief", ("relief",), ()),
+        ("roundel", ("roundel",), ()),
+        ("plaque", ("plaque",), ()),
+        ("bust", ("bust",), ()),
+        ("head", ("head of", "head"), ()),
+        ("figure", ("figure",), ()),
+        ("statue", ("statue",), ()),
+        ("sculpture", ("sculpture",), ()),
+    ),
+}
+
+def _naming_blob(obj: MuseumObject) -> str:
+    """What NAMES the object: object name, the title's naming part, classification.
+
+    A museum title describes what is DEPICTED after the colon ("Drachm: Bust of
+    Hormizd II Wearing Crown" is a coin, not a crown), so only the part before
+    the first colon is trusted - the same convention world_discovery applies
+    when matching lexemes to objects.
+    """
+    naming_part = (obj.title or "").split(":", 1)[0]
+    return _normal(f"{obj.object_name} {naming_part} {obj.classification}")
+
+
+def _names_term(blob: str, term: str) -> bool:
+    normalized = _normal(term)
+    if not normalized:
+        return False
+    return re.search(
+        rf"\b{re.escape(normalized)}(?:e?s)?\b", blob
+    ) is not None
+
+
+def classify_subfamily(obj: MuseumObject) -> str | None:
+    """Refine an object within its parent family; None keeps the family generic.
+
+    Deterministic and table-driven (_SUBFAMILY_RULES). Never changes the parent
+    family, never touches place data, and returns None on anything the table
+    does not recognize - including records with empty metadata fields.
+    """
+    rules = _SUBFAMILY_RULES.get(classify_object(obj).slug)
+    if not rules:
+        return None
+    blob = _naming_blob(obj)
+    medium = _normal(obj.medium)
+    if not blob and not medium:
+        return None
+    for sub_family, primary_terms, medium_terms in rules:
+        if any(_names_term(blob, term) for term in primary_terms):
+            return sub_family
+        if medium and any(_names_term(medium, term) for term in medium_terms):
+            return sub_family
+    return None
+
+
 def _normal(value: str) -> str:
     return _SPACE.sub(" ", (value or "").casefold()).strip()
 
@@ -324,6 +450,7 @@ def _object_payload(
         "object_name": obj.object_name,
         "object_type": canonical_object_type(obj),
         "family": family.slug,
+        "sub_family": classify_subfamily(obj),
         "pilot_coverage": family.pilot_coverage,
         "is_fragment": bool(_FRAGMENT_TERMS.search(obj.title or "")),
         "date_display": obj.date_display,
@@ -380,8 +507,11 @@ def build_payload(
 
     family_counts = Counter(item["family"] for item in payload_objects)
     type_counts: dict[str, Counter] = defaultdict(Counter)
+    subfamily_counts: dict[str, Counter] = defaultdict(Counter)
     for item in payload_objects:
         type_counts[item["family"]][item["object_type"]] += 1
+        if item["sub_family"]:
+            subfamily_counts[item["family"]][item["sub_family"]] += 1
     source_counts = Counter(obj.source for obj in objects)
     rights_counts = Counter(rights.tier(obj.rights) for obj in objects)
     place_counts = Counter(item["place"]["scope"] for item in payload_objects)
@@ -421,6 +551,10 @@ def build_payload(
             "object_types": [
                 {"type": name, "count": n}
                 for name, n in type_counts[family.slug].most_common()
+            ],
+            "sub_families": [
+                {"sub_family": name, "count": n}
+                for name, n in subfamily_counts[family.slug].most_common()
             ],
             "sample_keys": sample_keys,
         })
@@ -463,6 +597,9 @@ def build_payload(
             "place_scopes": dict(sorted(place_counts.items())),
             "refresh_failures": len(refresh_failures),
             "rights_removed": len(rights_removed),
+            "sub_typed_groups": sum(
+                bool(item["sub_family"]) for item in payload_objects
+            ),
         },
         "raw_classifications": [
             {"classification": name, "count": count}
@@ -512,17 +649,27 @@ def render_report(payload: dict) -> str:
         "",
         "## Collection-derived material families",
         "",
-        "| Family | Groups | Six-family pilot | Most common normalized types |",
-        "|---|---:|---|---|",
+        "| Family | Groups | Six-family pilot | Most common normalized types | Most common sub-families |",
+        "|---|---:|---|---|---|",
     ])
     for family in payload["families"]:
         types = ", ".join(
             f"{item['type']} ({item['count']})" for item in family["object_types"][:4]
         )
+        subs = ", ".join(
+            f"{item['sub_family']} ({item['count']})"
+            for item in family.get("sub_families", [])[:4]
+        ) or "—"
         lines.append(
-            f"| {family['display']} | {family['count']} | {family['pilot_coverage']} | {types} |"
+            f"| {family['display']} | {family['count']} | {family['pilot_coverage']} "
+            f"| {types} | {subs} |"
         )
     lines.extend([
+        "",
+        f"Sub-family refinement names objects within a family from museum metadata; "
+        f"{stats['sub_typed_groups']} of {stats['catalog_groups']} groups carry one, and the "
+        "parent family is unchanged in every case.",
+        "",
         "",
         "## What the six-family pilot missed",
         "",
