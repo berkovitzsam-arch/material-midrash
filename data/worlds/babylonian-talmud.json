@@ -202,8 +202,11 @@
             "weight standard",
             "weight"
           ],
-          "note": "measured 2026-08-02: 136 hits."
+          "note": "measured 2026-08-02: 136 hits. exclude_terms 'loom weight' added 2026-08-23: the generic term 'weight' was harvesting Loom weights - textile-work equipment that belongs to כיתנא/פילכא in tools-crafts - into markets-money. The two plain stone 'Weight' records (Met 36.30.2, 36.30.3) still match."
         }
+      ],
+      "exclude_terms": [
+        "loom weight"
       ]
     },
     {
@@ -423,7 +426,7 @@
             "wall",
             "architectural element"
           ],
-          "note": "measured 2026-08-02: 161 hits, strong."
+          "note": "measured 2026-08-02: 161 hits, strong. exclude_terms 'wall decoration' and 'wall painting' added 2026-08-23: the generic term 'wall' was harvesting wall DECORATIONS - stucco/painted surfaces applied to a wall, sub-family-classified as such - as walls themselves. A genuine wall title still matches."
         },
         {
           "term": "ציר",
@@ -534,6 +537,10 @@
           "note": "REVIEW-ONLY. Homograph: בֵּינוֹ לְבֵינָהּ, 'between him and her'. The plural לבנים returns 152 but is also the adjective 'white'. Bava Metzia 118b is the good ref for both.",
           "pairable": false
         }
+      ],
+      "exclude_terms": [
+        "wall decoration",
+        "wall painting"
       ]
     },
     {

@@ -67,6 +67,7 @@ venv.
 | Material Midrash site | **Reimagined as a world-led research museum**: 42 static routes. The homepage and primary nav lead with textual worlds. The Bavli world is a populated **research notebook** that now leads with an **Approved pairings section (13 cards: 5 contextual, 8 parallel)** compiled from the review JSON by `pipeline world-build` into `site/src/data/world-pairings.json`, followed by 20 explicitly unapproved research questions and 2 collection gaps, plus the complete material-family ledger and object/corpus join. Meiri and Rambam remain prospectuses; the six earlier exhibitions remain secondary object studies alongside 10 object and 9 text records. |
 | World-first discovery | **v7, 2026-08-03.** 66 objects, **438 candidates**; 38 objects have a Bavli-region findspot, 0 `elsewhere`. Ten fixes in: Met ordinal-century date repair, prefix-anchored term matching, iconography-after-colon exclusion, (title+medium) diversity keying, colophon filter, findspot specificity, sticky reviewed pairings, config `exclude_terms`, and the **generic-term purge** (bare `stand`, `clay`, `pin`). Queue `babylonian-talmud-pilot.json`; report `-report.md`. v1-v6 archived alongside; config backup `babylonian-talmud.json.pre-generic-term-purge`. |
 | World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. **2026-08-23: sub-family refinement added** (`world_inventory.classify_subfamily`, table-driven) — 253 of 1042 groups now carry a `sub_family` (jewelry→ring/earring/bracelet/…, architecture→brick/window/pipe/stucco-relief/…); parent families and all place data byte-identical to before (verified by full diff against `-inventory-v2-pre-subfamily-archived.*`). Offline regen caveat below. |
+| Rambam world | **Census stood up 2026-08-23 (ox-alpha).** `data/worlds/rambam.json` validates clean; live `world-inventory` run produced **473 records → 449 catalog groups**, 445 image-ready, all public-domain. In-perimeter 140 = **all Egypt**, incl. **105 Met glass coin weights** recovered by title-proxy terms (Met leaves culture EMPTY on them) and Cleveland's 132 bone spindle whorls; Iranian inkwells/Qasr-i Abu Nasr correctly excluded. All 263 Cleveland groups score `unknown` place (culture-string-only geography — see Gotcha). Audit appended to `-inventory-report.md`. Lexemes are UNMEASURED PROPOSALS only; no discovery has run. |
 | Image-rights policy | **Tiered and build-enforced.** Public-domain, attribution, noncommercial, and research-only are distinct. The default site build is explicitly noncommercial; attributed images require a credit line and museum record URL; stricter commercial or public-domain-only builds reject incompatible approved images. British Museum image records use CC BY-NC-SA 4.0 + `© The Trustees of the British Museum`. |
 | Bavli review | **COMPLETE for the current queue: 438/438 adjudicated — 20 shortlisted · 2 held · 416 rejected.** 5 leads `contextual`, 15 `parallel`, 0 `direct`. Five works read with page-level citations (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro 2013, Naveh & Shaked, Bohak); a 2026-08-23 open-access pass added Ehsani-Chombeli 2025 (verifies גושפנקא), Minov 2021, Kossowska-Janik 2016 and Bivar. **EDITORIAL DECISION MADE 2026-08-23 under Sam's delegation: 13 approved** — recorded per-decision in the review JSON and narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
 | Corpus-side lexical inventory | **Built and measured.** 122 candidate Bavli terms searched across 11 families with the pipeline's own exact-search method, then classified by reading matched forms in context: 37 strong · 31 usable · 8 review-only · 3 relocate · 12 weak · 15 homograph rejects · 16 zero. A second run added 32 more terms (145 total) and **corrected two published findings** — games and images-sculpture were both reported empty and both have terms. Joined per-family to the object inventory. Outputs: `data/worlds/babylonian-talmud-lexical-inventory.json` and `-lexical-inventory-report.md`. **The measured lexemes are now wired into the world config and the discovery run.** |
@@ -435,6 +436,11 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   matching museum term anywhere in the config** (beads 28, buttons 13, pins 12, arrowheads 12,
   stucco reliefs 28, reliefs 45…). That is the honest gap list for choosing the next lexemes — do not
   invent generic terms like "bead" for a lexeme just to close it; the generic-term trap applies.
+- **The Met's Fatimid drawer has EMPTY culture fields — the Rambam config recovers it by title-proxy terms.** Measured 2026-08-23: Met records titled "Coin Weight" (107 in-band), its tiraz textiles (24), and its inkwells carry `culture: ''`. A pure culture-term perimeter silently excluded the dossier's single best object class. `search_historical_inventory` matches culture terms against LOWER(culture) **OR LOWER(title)**, so `rambam.json`'s culture_terms include specific object titles ("Coin Weight", "tiraz", "inkwell", "pen box", "pen case") as documented title proxies — noise-checked to add almost only uncultured Met records. Never widen this with generic words; the proxies work because they are exact titles.
+- **Cleveland's Egypt evidence lives ONLY inside culture strings, so all 263 Cleveland groups in the Rambam census score place `unknown`** (97 say "Egypt, Fatimid period, Caliphate of …" in culture). `assess_place` reads normalized place fields only — correctly, per the culture-is-not-findspot invariant — but the geography table therefore UNDER-counts the Egyptian core (~140 shown vs ~237 plausible). The honest fix is a new evidence tier scoring dated dynastic attributions, NOT matching culture strings as findspot.
+- **`assess_place` hardcodes the in-scope label `bavli_region` for every world.** In `rambam-inventory.json` it means "inside the Rambam perimeter (Egypt/Maghreb/al-Andalus)", not Babylonia. `_IRAN_TERMS`/`_ELSEWHERE_TERMS` are likewise Bavli-shaped constants (they still did useful exclusion work for Nishapur/Qasr-i Abu Nasr inkwells/jars). Read `place.evidence`, never the scope name alone; a per-world label is an open tooling fix.
+- **Mishneh Torah corpus paths are verified — note `Sefer Nezikim`, not Nezikin.** All fourteen Sefer paths under `Halakhah/Mishneh Torah/Sefer …` plus `Responsa/Rishonim/Rambam/Iggerot HaRambam` were probed live through `pipeline.sefaria.search_corpus` on 2026-08-23 (bare-path filter pulls commentary apparatus; enumerate Sefarim instead). The Guide's Hebrew path remains unresolved (0-hit anomaly) and stays OUT of the filters and out of any Guide lexeme configuration.
+- **Museum web pages bot-block plain curl** (metmuseum.org 429, artic.edu 403 to curl -A Mozilla). Verify records via their open APIs (collectionapi.metmuseum.org, openaccess-api.clevelandart.org, api.artic.edu), which answer fine.
 
 ## Session log
 
@@ -1754,3 +1760,47 @@ review.
 asks Humboldt for a brick date (unlocks its entry to the Bavli census). Pipeline next cycle:
 europeana.py credit defaults, matcher false-positive fixes (כותל, weight), then the discovery re-run
 with sub-families wired in once new objects land.
+
+### 2026-08-23 — Rambam world stood up: config + live inventory census + audit (ox-alpha)
+
+Second textual world configured and its museum-side census harvested. Configuration + harvest +
+reporting only; **zero pipeline code changed**.
+
+**What was done:**
+1. **`data/worlds/rambam.json`** — validates clean: material band 969–1250 (biography 1138–1204
+   noted in-file), 22 culture terms, 16 target-place terms (Andalusian cities named specifically,
+   never bare "Spain"; Coptic and Palestine deliberately out of perimeter, both documented), 15
+   corpus filters (14 MT Sefarim + Iggerot — every one probed live through
+   `pipeline.sefaria.search_corpus` first), 10 families / 31 lexemes. Every lexeme note states its
+   honest status: UNMEASURED PROPOSAL, dossier raw count with commentary-contamination caveat, or
+   measured zero kept visible (דרהם = 0 is itself a finding). `boundary_of_claims` carries twelve
+   explicit notes: Temple-vocabulary exclusion (the מנורה trap transfers verbatim), Guide-Hebrew
+   unresolved, commentary contamination designed around, Geniza documents not yet ingestable,
+   Cambridge research-only, Christian-Spain noise policy, tooling caveats.
+2. **Live run** (`world-inventory`, no `--offline` needed despite Met degradation): 473 → 449
+   catalog groups, 469 live-refreshed, 4 refresh failures (met:448635/467447/468062/698574), 0
+   rights removals, 445 image-ready, all public-domain tier. Outputs:
+   `data/worlds/rambam-inventory.json` + `rambam-inventory-report.md`.
+3. **Audit appended to the report** as "## Editor's audit" (generated numbers untouched):
+   in-perimeter 140 = all Egypt incl. 105 coin weights via title proxies; Cleveland's
+   culture-string-only geography under-counts Egypt (~97 records at `unknown`);
+   iranian_plateau exclusions verified correct; 5/5 spot-checks pass against live museum APIs;
+   four tooling gaps listed (bavli_region label hardcoding, Bavli-shaped place constants, no
+   dynastic-attribution evidence tier, Sasanian hardcoded in report preamble).
+
+**Verified vs assumed:** spot-checks, corpus-path probes, DB term counts, proxy-noise check — all
+run live this session. NOT verified: any lexeme against clean MT filters; whether Cleveland's
+132 spindle whorls carry findspot data beyond culture (they may be from a named dig); Maghreb/
+al-Andalus coverage (none exists locally to verify).
+
+**Landmines:** the title-proxy mechanism in culture_terms (see Gotcha) must not be widened with
+generic words; `bavli_region` scope label means Rambam-perimeter here; do not re-point site
+components at `-inventory.json` yet — no site rendering for this world exists and counts are
+research-only.
+
+**Do not redo:** the Sefer-path probes, the DB per-term counts, the proxy noise-check, the five
+API spot-checks.
+
+**Next:** Sam decides on the `documentary` evidence tier (unlocks Geniza ingest); then measure
+the Rambam lexemes to the lexical-inventory standard before any discovery run; the dynastic-
+attribution place-evidence tier is the highest-value inventory-side fix if this world proceeds.

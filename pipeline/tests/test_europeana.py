@@ -23,6 +23,33 @@ def test_parses_public_domain_mark_record():
     assert lamp.rights == "https://creativecommons.org/publicdomain/mark/1.0/"
 
 
+def test_credit_line_defaults_to_the_data_provider():
+    """A regenerated candidates.json must still carry attribution.
+
+    Hand-added credit lines on candidate records were lost on every regen;
+    the default now comes from the record's own provider name so a re-run
+    never publishes an attributed image without its credit.
+    """
+    lamp = europeana.parse_page(load())[0]
+    assert lamp.credit_line == "Rijksmuseum"
+
+
+def test_credit_line_falls_back_to_the_provider_field():
+    """Some records carry `provider` but no `dataProvider`."""
+    payload = load()
+    del payload["items"][0]["dataProvider"]
+    payload["items"][0]["provider"] = ["Rijksmuseum, Amsterdam"]
+    lamp = europeana.parse_page(payload)[0]
+    assert lamp.credit_line == "Rijksmuseum, Amsterdam"
+
+
+def test_credit_line_is_empty_when_no_provider_name_exists():
+    payload = load()
+    del payload["items"][0]["dataProvider"]
+    lamp = europeana.parse_page(payload)[0]
+    assert lamp.credit_line == ""
+
+
 def test_rejects_rights_reserved_record():
     titles = {o.title for o in europeana.parse_page(load())}
     assert "Restricted Menorah" not in titles
