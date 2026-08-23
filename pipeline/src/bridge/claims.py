@@ -13,6 +13,28 @@ LINK_TYPES = frozenset({"direct", "contextual", "parallel"})
 SCHOLARLY_LINK_TYPES = frozenset({"direct", "contextual"})
 PROVENANCE = frozenset({"manual", "resolved", "prospected"})
 
+# SPEC ONLY — NOT YET WIRED INTO PUBLICATION GATING.
+#
+# Proposed FIFTH link-type: `documentary` (see pipeline.geniza.DOCUMENTARY_TIER
+# for the canonical definition). A primary document contemporaneous with or
+# near the text's world attests the object/practice — e.g. a 12th-century
+# Fustat order for a brass inkwell beside Hilkhot Tefillin. It ranks strictly
+# below `direct` and is explicitly NOT scholarship: no scholar argues anything,
+# the document itself is the witness. It therefore cannot be treated as
+# SCHOLARLY_LINK_TYPES and must never be inflated into `direct`.
+#
+# Validation rule when wired in — a `documentary` claim must carry:
+#   1. a document reference (PGPID and/or Geniza shelfmark),
+#   2. an image-or-manifest link (IIIF manifest URL),
+#   3. a rights note (license/holder statement for the cited image).
+# Until deliberately wired, validate() keeps rejecting 'documentary' so no
+# pairing can reach publication carrying it half-specified.
+DOCUMENTARY_LINK_TYPE_SPEC = {
+    "name": "documentary",
+    "status": "not-wired",
+    "rank": "below direct",
+}
+
 
 @dataclass(frozen=True)
 class Claim:

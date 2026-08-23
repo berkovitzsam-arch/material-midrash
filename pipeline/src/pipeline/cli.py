@@ -14,6 +14,7 @@ from pathlib import Path
 from pipeline import candidates as candidates_mod
 from pipeline import concepts as concepts_mod
 from pipeline import db
+from pipeline import geniza as geniza_mod
 from pipeline.candidates import Candidate
 from pipeline.sources import aic, british_museum, cleveland, europeana, manual, met
 from pipeline import world_build
@@ -33,6 +34,9 @@ SITE_DATA_PATH = REPO_ROOT / "site" / "src" / "data" / "pairings.json"
 SITE_WORLD_PILOTS_PATH = REPO_ROOT / "site" / "src" / "data" / "world-pilots.json"
 SITE_WORLD_PAIRINGS_PATH = REPO_ROOT / "site" / "src" / "data" / "world-pairings.json"
 WORLDS_DIR = DATA_DIR / "worlds"
+GENIZA_DIR = DATA_DIR / "geniza"
+GENIZA_STORE_PATH = GENIZA_DIR / "pgp-documents.json"
+GENIZA_REPORT_PATH = GENIZA_DIR / "pgp-report.md"
 
 
 def _ingest_met(conn) -> int:
@@ -423,6 +427,41 @@ def cmd_world_inventory(args) -> int:
     return 0
 
 
+def cmd_geniza_fetch(args) -> int:
+    """Download/normalize the PGP snapshot into data/geniza/pgp-documents.json."""
+    output_path = Path(args.output) if args.output else GENIZA_STORE_PATH
+    payload = geniza_mod.fetch_pgp_index(CACHE_DIR)
+    payload, mode = geniza_mod.commit_decision(payload)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(
+        f"wrote {payload['total_documents']} documents "
+        f"({payload['maimonides_document_count']} mentioning Maimonides, "
+        f"{mode}) to {output_path}"
+    )
+    return 0
+
+
+def cmd_geniza_report(args) -> int:
+    """Write/print the PGP store summary; reads the store written by geniza-fetch."""
+    input_path = Path(args.input) if args.input else GENIZA_STORE_PATH
+    if not input_path.exists():
+        print(
+            f"no Geniza store at {input_path}; run `pipeline geniza-fetch` first",
+            file=sys.stderr,
+        )
+        return 1
+    output_path = Path(args.output) if args.output else GENIZA_REPORT_PATH
+    payload = json.loads(input_path.read_text(encoding="utf-8"))
+    report = geniza_mod.render_report(payload)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(report, encoding="utf-8")
+    print(report, end="")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -501,6 +540,30 @@ def main(argv=None) -> int:
         help="serve passages only from the disk cache; never touch the network",
     )
     world_build_cmd.set_defaults(func=cmd_world_build)
+
+    geniza_fetch_cmd = sub.add_parser(
+        "geniza-fetch",
+        help="download and normalize the Princeton Geniza Project document index",
+    )
+    geniza_fetch_cmd.add_argument(
+        "--output",
+        help="store path (default data/geniza/pgp-documents.json)",
+    )
+    geniza_fetch_cmd.set_defaults(func=cmd_geniza_fetch)
+
+    geniza_report_cmd = sub.add_parser(
+        "geniza-report",
+        help="summarize the PGP document store as markdown",
+    )
+    geniza_report_cmd.add_argument(
+        "--input",
+        help="store path (default data/geniza/pgp-documents.json)",
+    )
+    geniza_report_cmd.add_argument(
+        "--output",
+        help="report path (default data/geniza/pgp-report.md)",
+    )
+    geniza_report_cmd.set_defaults(func=cmd_geniza_report)
 
     args = parser.parse_args(argv)
     return args.func(args)
