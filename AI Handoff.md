@@ -24,6 +24,33 @@ and appends a dated, author-tagged Session log entry describing what changed, wh
 verified versus assumed, and what the next agent should not redo. Durable knowledge goes
 here, not into any single agent's private memory.
 
+## Start here (next agent)
+
+Read Gotchas before touching anything — several were paid for in wasted runs. Then:
+
+1. **The editorial decision has been made** (2026-08-23, by Claude under Sam's explicit
+   delegation of that session): **13 of the 20 shortlisted leads are APPROVED** (5
+   `contextual`, 8 `parallel`), 7 retained as research questions, 2 holds unchanged. The
+   decision record is `docs/decisions/2026-08-23-bavli-editorial-decisions.md`; the machine
+   record is the `editorial_decision` field on each decision in
+   `data/worlds/babylonian-talmud-review.json`. Do not re-litigate it without new evidence;
+   do not duplicate the approval list anywhere else.
+2. **Approved world pairings now have a publication path**: `pipeline world-build` compiles
+   them (rights gate first, citation gate for contextual) into
+   `site/src/data/world-pairings.json`, rendered as an "Approved pairings" section on the
+   Bavli world page. **Nothing is public until deployment**, which remains blocked on
+   Sam choosing a target.
+3. **The binding constraint remains the object side.** §7 of
+   `data/worlds/babylonian-talmud-review-report.md` lists ten acquisition targets. New
+   discovery runs against the same collection cannot produce better results.
+4. **Archive before overwriting anything in `data/worlds/`; none of it is in git.**
+   A previous agent destroyed the v1 review JSON this way.
+
+Run tests with `.venv/bin/python -m pytest pipeline` from the repo root (264 passing).
+The CLI additionally needs the package installed (`pip install -e ./pipeline` — done in
+`.venv`). The system Python on this machine has neither `pytest` nor `requests` — use the
+venv.
+
 ## Current state
 
 | Component | Status |
@@ -32,35 +59,59 @@ here, not into any single agent's private memory.
 | Atlas plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
 | Bridge spec | Written, pending Sam's review |
 | Bridge plan | Written: `docs/superpowers/plans/2026-07-24-bridge-layer.md`, 9 tasks |
-| Atlas pipeline | **Built and tested**, 143 tests passing |
-| Museum ingest | **156,941 objects** — Met 104,545 · Cleveland 41,432 · AIC 10,964 |
+| Atlas pipeline | **Built and tested**, 214 tests passing |
+| Museum ingest | Local DB currently **156,074 objects** — Met 104,545 · Cleveland 40,565 · AIC 10,964. This differs from the 156,941 recorded after the original ingest; cause uninvestigated. A British Museum CSV-export adapter is built but no real British Museum export has been ingested yet. |
 | Concept spine | 12 concepts, all AAT ids verified against live Getty |
 | Candidates | 215 generated across all 12 concepts |
 | Review page | Built, **not used** — the provisional pass was scripted, not reviewed |
-| Astro site | **Builds and renders**, verified in a browser at desktop and 375px |
+| Material Midrash site | **Reimagined as a world-led research museum**: 42 static routes. The homepage and primary nav lead with textual worlds. The Bavli world is a populated **research notebook** that now leads with an **Approved pairings section (13 cards: 5 contextual, 8 parallel)** compiled from the review JSON by `pipeline world-build` into `site/src/data/world-pairings.json`, followed by 20 explicitly unapproved research questions and 2 collection gaps, plus the complete material-family ledger and object/corpus join. Meiri and Rambam remain prospectuses; the six earlier exhibitions remain secondary object studies alongside 10 object and 9 text records. |
+| World-first discovery | **v7, 2026-08-03.** 66 objects, **438 candidates**; 38 objects have a Bavli-region findspot, 0 `elsewhere`. Ten fixes in: Met ordinal-century date repair, prefix-anchored term matching, iconography-after-colon exclusion, (title+medium) diversity keying, colophon filter, findspot specificity, sticky reviewed pairings, config `exclude_terms`, and the **generic-term purge** (bare `stand`, `clay`, `pin`). Queue `babylonian-talmud-pilot.json`; report `-report.md`. v1-v6 archived alongside; config backup `babylonian-talmud.json.pre-generic-term-purge`. |
+| World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. |
+| Image-rights policy | **Tiered and build-enforced.** Public-domain, attribution, noncommercial, and research-only are distinct. The default site build is explicitly noncommercial; attributed images require a credit line and museum record URL; stricter commercial or public-domain-only builds reject incompatible approved images. British Museum image records use CC BY-NC-SA 4.0 + `© The Trustees of the British Museum`. |
+| Bavli review | **COMPLETE for the current queue: 438/438 adjudicated — 20 shortlisted · 2 held · 416 rejected.** 5 leads `contextual`, 15 `parallel`, 0 `direct`. Five works read with page-level citations (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro 2013, Naveh & Shaked, Bohak); a 2026-08-23 open-access pass added Ehsani-Chombeli 2025 (verifies גושפנקא), Minov 2021, Kossowska-Janik 2016 and Bivar. **EDITORIAL DECISION MADE 2026-08-23 under Sam's delegation: 13 approved** — recorded per-decision in the review JSON and narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
+| Corpus-side lexical inventory | **Built and measured.** 122 candidate Bavli terms searched across 11 families with the pipeline's own exact-search method, then classified by reading matched forms in context: 37 strong · 31 usable · 8 review-only · 3 relocate · 12 weak · 15 homograph rejects · 16 zero. A second run added 32 more terms (145 total) and **corrected two published findings** — games and images-sculpture were both reported empty and both have terms. Joined per-family to the object inventory. Outputs: `data/worlds/babylonian-talmud-lexical-inventory.json` and `-lexical-inventory-report.md`. **The measured lexemes are now wired into the world config and the discovery run.** |
+| Social preview | Bespoke `site/public/og.png` generated and wired into metadata; set `SITE_URL` during deployment for absolute canonical/social URLs. |
 | Curation | **Provisional only — 10 pairings picked by Claude. Redo this.** |
 | Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
-| Bridge Path B | Not started (prospecting + coverage reporting) |
-| Ingest pipeline | Not started |
-| Concept spine (`concepts.json`) | Not started |
-| Review page | Not started |
-| Site (Astro) | Not started |
+| Bridge Path B | **Built and tested 2026-08-23**: OpenAlex client, OpenAlex→Unpaywall OA resolution (returns `None` for pre-DOI works by design), gazetteer-vs-text entity prospecting (always emits `promoted: False` — promotion is human-only), append-only JSONL coverage log with an honest `verdict()` that recommends deleting Path B at ≥50 runs with <2% promotion rate. CLI: `bridge prospect --ref` / `bridge report`. First real smoke run: 5 candidates for Bava Kamma 117a, all irrelevant — **0% promotion recorded honestly**. Gazetteer is a module constant in `prospect.py`, not `data/gazetteer.json`. |
+| Deployment | Not deployed. Private Sites publishing was attempted on 2026-08-01 but the workspace has Sites disabled. |
 
-**Nothing is built yet.** The repo contains the spec and this file.
+**Known-stale items: both fixed 2026-08-02 (Claude).** The review ledger now labels its 108 as the
+*first* queue, states the current queue's size/families/objects/Bavli-region count beside it as
+explicitly unreviewed, and renders `review.revisionNote`. All of it is derived from the artifacts at
+build time via `bavli-research.js` (`research.currentQueue`) — no count is typed into a component.
 
 **Pending Sam actions:**
-- Review the spec.
+- **Choose a deployment target** — the only remaining gate between the 13 approved pairings
+  and the public. Sites publishing is disabled on this workspace (attempted 2026-08-01).
+- **Redo the provisional concept curation** in `review/index.html`; the ten old
+  Claude-selected pairings still render as secondary object studies.
+- **Request PDFs of Shaked 1994 ("Items of Dress… Iranian Loanwords in Jewish Babylonian
+  Aramaic," *Irano-Judaica* III, pp. 106–115) and Gignoux & Gyselen 1989** — these are now
+  the top scholarly asks: five leads rest on Middle Persian words (kamar, zarda, sanvarta,
+  puzmekei verified nowhere open-access; gushpanka IS now verified by Ehsani-Chombeli 2025),
+  and the ring-seal lead's gendered-split counterpoint wants its proper source.
+- **Ask the Met which axis the single dimension on 32.150.231 (Goblet) refers to**, and ask
+  Cleveland to resolve the date contradiction on 1954.593. Two research questions stay
+  unpublished partly on these.
+- **Ask the Met about 32.150.15 (Glazed brick):** its old primary image 404s, the object API
+  currently returns null fields (degraded, verified 2026-08-23), and a candidate replacement
+  (`DP-45647-001.jpg`) returns 200 but its provenance as this record's primary image is
+  unconfirmed. Do not hand-patch the inventory until confirmed.
+- Verify the Sperber citation and assertion against the article before attaching or
+  publishing that Bridge claim.
 - Register a personal Europeana API key before launch (development is unblocked by the
   shared `api2demo` key, but don't ship depending on it).
-- **Request an NLI API key** — this is now the highest-leverage pending action in the
-  project. It unlocks RAMBI, the only index curated for pre-DOI Jewish studies, which is
-  where the open scholarly graph fails worst.
+- Download a bounded British Museum collection-results CSV for the Sasanian term and preserve
+  exported object/image URL columns before running `ingest --source british-museum --input ...`.
+- **Request an NLI API key** — unlocks RAMBI, the only index curated for pre-DOI Jewish studies.
 - Request a free Semantic Scholar key (raises the anonymous 429 limit).
-- Not needed for v1, but eventually: request a DPLA key
-  (`curl -XPOST "https://api.dp.la/v2/api_key/<email>"`), a Smithsonian api.data.gov key,
-  and an NLI key. All are tied to his identity; **agents must not request them.**
+- Not needed for v1, but eventually: DPLA key and Smithsonian api.data.gov key. All are tied
+  to his identity; **agents must not request them.**
 
-**Open decisions:** none blocking. See "Open questions" at the end of the spec.
+**Open decisions:** choose a deployment target while Sites remains disabled; decide when
+Sam is ready to replace the provisional curation; decide which newly exposed inventory
+families should receive corpus lexemes first. None blocks local development.
 
 ## Gotchas & invariants
 
@@ -115,12 +166,261 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
 - **`python -m pipeline.cli` needs the package installed** (`pip install -e ./pipeline`).
   pytest works without it via `pythonpath` in pyproject.toml, so tests passing does not
   mean the CLI will run.
-- **Rights are default-deny at ingest.** CC0 and Public Domain Mark only. Ambiguous rights
-  are rejected, never flagged-and-shipped — this site republishes images publicly.
+- **Rights are tiered and default-deny, not one boolean.** CC0/Public Domain Mark work in every
+  build; CC BY/BY-SA require credit; CC BY-NC/BY-NC-SA require credit and a declared
+  `noncommercial` build. Unknown statements are research-only. The Python build and the static
+  site both reject incompatible approved images; do not bypass the credit or build-mode checks.
+- **The British Museum collection endpoints are private implementation details, not a dependable
+  public API.** Verified 2026-08-02: its site JavaScript calls `/api/_searchterm`, `/api/_object`,
+  `/api/_image`, and `/api/_download`, but ordinary read-only requests return 403 at the edge.
+  Use `pipeline.sources.british_museum` against a museum-generated CSV/normalized manifest; do
+  not add HTML scraping, browser-session cookies, or those private endpoints as a build dependency.
+- **The Material Midrash redesign is not a new curation pass.** It renders only the ten
+  already-approved pairings, but those approvals and their assertions are still Claude's
+  provisional work. A better interface does not make them publication-ready.
+- **The generated social card is campaign art, not a museum record.** `site/public/og.png`
+  contains an AI-generated lamp and atmospheric manuscript layer. Never present it as an
+  artifact from the curated collection.
+- **Deployed builds need `SITE_URL`.** Without it the static build intentionally omits
+  canonical URLs and uses a root-relative social-image path rather than writing localhost
+  into metadata.
+- **Public Explore is curated-only, not a live API search.** Its 25 records come entirely
+  from approved content in `site/src/data/pairings.json`: 6 exhibitions, 10 objects, and
+  9 texts. Never mix `data/candidates.json` into this surface without review.
+- **Public record URLs are deterministically derived.** Object slugs use museum source +
+  source id; text slugs use the Sefaria ref. A changed source id/ref changes the URL, so add
+  redirects if an identifier ever needs correction after deployment.
 - **`open-museum-mcp` is a curation aid, never a build dependency.** It's a query-time
   agent tool; making the build depend on it puts a third party's uptime in the critical path.
-- **Scope discipline:** this is a pet project optimized for delight, not completeness. v1 is
-  12–15 concepts across 3 portions, highly polished. Resist expanding the spine.
+- **The world is now the primary public unit.** Do not add more concept exhibitions as the
+  default growth strategy. New work should build bounded historical-world catalogs and then
+  search their target corpora; concept-first exhibitions survive only as secondary studies.
+- **Research notebook is not curation.** Meiri and Rambam remain prospectuses. The Bavli page is
+  now populated with the complete bounded object inventory and 17 reviewed research questions,
+  but those cards are deliberately labelled unapproved and are not pairings or collection records.
+  Never describe them as approved or mix them into Explore, Objects, Texts, or `pairings.json`.
+- **The Bavli notebook imports live research artifacts at site build time.**
+  `site/src/data/bavli-research.js` derives its counts and cards from the inventory, lexical
+  inventory, and review JSON. Do not manually duplicate those counts in `worlds.js`, and do not
+  turn a review status into an approval merely by routing it to a public research surface.
+- **Sefaria search results duplicate textual occurrences by edition.** The world pipeline
+  requests extra hits, keeps Hebrew/Aramaic only, and deduplicates by passage ref. Raw totals
+  still count indexed versions and must not be described as unique passages.
+- **Use exact corpus search for discovery precision.** The broad Hebrew lemmatizer matched
+  `המיינא` (belt) to forms of `ימינא` (right) and creates other false lexical families.
+  Exact search is now the default; use the lemmatizer only deliberately.
+- **Unpointed homographs still defeat exact search.** `כד` overwhelmingly means Aramaic
+  "when" in the top Bavli results, not a jar. It remains visible as `pairable: false` for
+  lexical research and cannot generate candidates until sense disambiguation exists.
+- **`culture: Sasanian` is not a findspot. The pipeline can now tell the difference — keep it that way.**
+  Verified live 2026-08-02: the Met's `subregion` field shows
+  that four pilot objects were excavated at **Ctesiphon in Mesopotamia** (lamp 32.150.163, storage
+  jar 32.150.49, goblet 32.150.231, jug 32.150.87; all Rogers Fund 1932, from the Met's own 1931–32
+  expedition) while four others come from **Qasr-i Abu Nasr in Fars** (lamp stand 34.107.1, belt
+  buckle 34.107.106, buckle 36.30.64, bottle 36.30.58) — a thousand km away in the dynastic
+  homeland, not the Bavli's region. Those fields are ingested, and since 2026-08-02 findspot is
+  *scored* above culture (`world_discovery.FINDSPOT_SCORES`, ±4 to ±8 against culture's +4).
+  **Never caption a Fars or Bactrian object as Babylonian.**
+- **Findspot scoring alone was not enough, and the second half of the fix is easy to undo by
+  accident.** `select_diverse` promotes any object contributing an unrepresented museum term
+  *before* it looks at score. That pass readmitted the Bactrian cup as its family's only 'cup' at
+  score 2 — the exact object the curatorial review had rejected on geography — even after scoring
+  had pushed it to the bottom. Objects with a negative findspot score are now barred from the
+  vocabulary pass and can only arrive through the score-ordered fill. **Any future ranking or
+  diversity heuristic must respect the same rule**, or geography quietly re-enters the queue.
+- **A thin family is a finding, not a bug to be filled.** Weapons, medicine/grooming, games and
+  furniture still select Qasr-i Abu Nasr (Fars) objects at score 6 because those families have no
+  Bavli-region material at all. That is the honest output. Do not relax the findspot penalty to make
+  a family look fuller — the penalty is what makes the gap visible.
+- **Nothing in the scratchpad survives; put anything reusable in the repo.** The review report was produced by a
+  generator living in the session temp directory, which a tmp cleaner deleted mid-session while the report it had
+  produced stayed in `data/worlds/`. Earlier in the same session, re-running that generator had also silently reverted
+  a hand edit. **Consequence, now enforced:** the report's narrative is hand-maintained, its derived numbers are
+  recomputed from `babylonian-talmud-review.json`, and `pipeline/tests/test_review_report_consistency.py` fails if the
+  report headline, the coverage totals, and the live queue ever disagree. Do not reintroduce a prose generator in /tmp.
+- **Naveh & Shaked settle what a written amulet physically was — reuse this, do not re-derive it.** Sam supplied
+  *Amulets and Magic Bowls*, 2nd ed. (Naveh & Shaked), and it was read 2026-08-03. p. 14: metal-sheet amulets of gold,
+  silver, copper or lead were incised, rolled into a narrow strip, and inserted into a metal container "reminiscent of
+  a mezuza in shape", worn on the body or hung in a house or synagogue. **That is what Met 32.150.95, the Ctesiphon
+  bronze amulet case, is.** p. 48: the amulets open with the formula **qmyʼ tb, "a proper amulet"** — the objects use
+  the Bavli's own word of themselves and assert their own validity in line 1, which is exactly what Shabbat 61a-b
+  legislates. p. 90: nineteen rolled bronze amulets were excavated from the apse of the synagogue at Maʼon/Nirim.
+  **Counter-fact from the same page:** metal-sheet amulets are mainly a Syria/Palestine/Asia Minor form and are only
+  "not entirely absent" from Mesopotamia, where the characteristic form is the inscribed clay bowl. So the Ctesiphon
+  case is the *less* typical local form — which is also the strongest argument for acquiring an incantation bowl.
+- **⚠️ THE MET'S OWN NUMERIC DATES ARE WRONG FOR ORDINAL-CENTURY RECORDS, AND IT HAS BEEN SILENTLY SHRINKING THE
+  PERIMETER.** Verified live 2026-08-03: for "ca. 5th–6th century CE" the Met API returns
+  `objectBeginDate: 5, objectEndDate: 5` — the ordinal read as a literal year. For "ca. 3rd–7th century CE" it
+  correctly returns 200–699, so the error is per-record, not universal. Our `met._year()` faithfully reads their
+  numeric fields, so **this is the Met's data error, not ours** — but the consequence is ours: **2,298 Met records
+  carry "century" in `date_display` with `|start_year| < 30`**, and re-deriving from the display text puts **579 of
+  them inside the Bavli's 224–651 perimeter, 326 of those Sasanian and all CC0.**
+- **The project's #1 named collection gap is not a collection gap — it is a harvest bug.** Among those 326 are
+  **met:321885 "Incantation bowl with Aramaic inscription"** and **met:321886 "Incantation bowl with pseudo-Aramaic
+  inscription"** — Sasanian, ca. 5th–6th century CE, `region: Mesopotamia`, CC0, both with live images. The v3 review
+  named the Babylonian incantation bowl (Abaye's מָנָא, Sanhedrin 67b:11) as the single most important missing object
+  class and reported that the bounded inventory contained none. **The Met has two and they were excluded by the date
+  parse.** The fix is a date-display fallback in `met.py`: when the museum's numeric range is implausible against its
+  own display string, derive the range from the text. The remaining ~324 are mostly stamp seals, which the inventory
+  already over-supplies, so the bowls are the prize.
+- **Therefore treat the v3 review's headline with one qualification.** "The binding constraint has moved to the object
+  side" holds for saddles, the kelila, matting, needles and pens — nothing in any harvested source matches those. It
+  does NOT hold for the incantation bowl, which was in the database all along.
+- **Bohak is the only source in this project that discusses the amulet sugya itself — and it still is not `direct`.**
+  Sam supplied *Ancient Jewish Magic: A History* (Bohak, CUP), read 2026-08-03. p. 370: the Mishnah permits carrying
+  an amulet on Shabbat only if it is *min ha-mumḥe*, which "may be translated either as 'unless it is made by an
+  approved person,' or as 'unless it is approved,' and both meanings are analyzed in the talmudic discussions of this
+  ruling" — that ambiguity **is** Rav Pappa at Shabbat 61a:14 and 61b:4-5. p. 371: the criterion is that an approved
+  amulet "healed three times", and the rabbis defer to professional physicians, so the question is "not a religious
+  question but a medical one". p. 372, the key move: an approved amulet's contents "remained unknown, rolled up or
+  folded and tucked neatly in a tube or a pouch", and rabbinic literature shows no practice of unrolling one to
+  inspect it. **The tube is why the test could only ever be an outcome test.** p. 373: "amulets of roots", "amulets of
+  herbs", "amulets of writing" are recognised rabbinic categories and the sources discuss "the different materials of
+  their containers".
+- **Why the amulet lead is `contextual` and not `direct`, precisely.** `direct` needs a source discussing the passage
+  AND this specific object or a clearly defined archaeological group containing it. Bohak discusses the passage and
+  the object *class* plus the **Palestinian** Nirim cache; he never mentions Ctesiphon or Mesopotamian amulet cases,
+  and Naveh & Shaked place metal-sheet amulets mainly in Syria-Palestine and Asia Minor. **The gap-closer is a study
+  of the Ctesiphon or Mesopotamian metal-amulet material read alongside Shabbat 61a-b.** Do not upgrade on strength
+  of feeling — the evidence is strong and the criterion is still not met.
+- **A museum title is not a scholarly identification, and Brunner's catalogue is the check for Met seals.**
+  Verified 2026-08-03: the Met's 1931-32 Ctesiphon campaign produced only **three** seals, named in the
+  acquisition concordance of Brunner, *Sasanian Stamp Seals in The Metropolitan Museum of Art* (1978), pp. 41-42 —
+  **32.150.194** (black glass), **32.150.199** (brown chalcedony), **32.150.201** (hematite). **Met 32.150.180,
+  which the Met titles "Stamp seal" and which the pipeline selected, is NOT in that corpus**, and ceramic is not a
+  material category in Brunner's taxonomy. Before pairing any Met seal, check it against Brunner's concordance —
+  the PDF is open access at metmuseum.org.
+- **`select_diverse` throws away distinct objects that share a generic museum title.** `seen_titles` keys on a
+  normalised title signature, so the four Ctesiphon seals all titled "Stamp seal" — different materials, all
+  scoring 16 — collapse to ONE, and key order picked the ceramic outlier that Brunner excludes. Two "Pendant"
+  records collapse the same way. This cost the review its strongest seal lead. Key the dedup on (title, medium) or
+  on accession number.
+- **Encyclopaedia Iranica still 403s** (`iranicaonline.org`, verified 2026-08-03). It was the target for the
+  naphtha-lamp-fuel question and remains unreachable. Do not re-derive.
+- **These three works are open access and have been read — reuse them rather than re-finding them:**
+  Azarpay (ed.) 2001, *Sasanian Seals from the Collection of the late Edward Gans* (escholarship.org/uc/item/8ns6650c);
+  Brunner 1978, *Sasanian Stamp Seals in The MMA* (resources.metmuseum.org PDF, scanned — no text layer, render
+  pages to read); Shaked, Ford & Bhayro 2013, *Aramaic Bowl Spells* vol. 1 (archive.org full text, greppable).
+  The bowls volume states that incantation bowls self-designate as **qmyʼ, "amulet"** — the Bavli's own word — and
+  that spells were "normally executed by a professional", which is the מוּמְחֶה גַּבְרָא of Shabbat 61a-b.
+- **The v1 review's Azarpay citation was mis-titled.** It gave "Sasanian Seals and Sealings, 2001"; the actual work
+  is *Sasanian Seals from the Collection of the late Edward Gans at the University of California, Berkeley*. The work
+  is real, is Azarpay 2001, and is open access — only the title was wrong.
+- **Word-boundary anchoring at the START is not enough — a term that is a PREFIX of an unrelated word still
+  matches.** Measured in the v3 review: `stand` matched "**stand**ing noble" and put a sardonyx stamp seal in the
+  table family; `mat` matched "**mat**ching cavesson" and put a horse bit in the mat family; `pen` matched
+  "**Pen**dant" and put two pendants in the pen family. 29 candidates from one defect. Anchor the END too and allow
+  only a short plural suffix. Do not treat the 2026-08-02 `inhabited` fix as having closed this.
+- **A museum title often describes what is DEPICTED, not what the object is.** Cleveland's "Drachm: Bust of Hormizd II
+  Wearing **Crown**" was harvested as a crown, and "Fire altar, Zoroastrian priest holding **sword**" as a weapon. Both
+  records' own `object_name` field reads "Coins". 19 candidates were pictures of objects. Prefer `object_name`
+  agreement where the field exists.
+- **`unknown` findspot currently outranks a recorded distant one, so missing data is rewarded.** `unknown` scores 0 and
+  `iranian_plateau` scores −4, and Cleveland catalogues coins without provenance as a matter of practice — so
+  unprovenanced Cleveland drachms displaced Met 322364, a drachm with a recorded findspot, from every money pairing.
+  Also modulate by specificity: a record whose only place datum is the country "Iran" is weaker evidence of a wrong
+  findspot than one excavated at Qasr-i Abu Nasr.
+- **מנורה and אבנט are Temple words, not household words.** In every sampled passage מְנוֹרָה is the seven-branched
+  Temple Candelabrum (Shmuel and Rav even argue about its reconstructed height) and אַבְנֵט is the priestly belt. Both
+  sound like ordinary object words and neither is; pairing either with a surviving object is close to guaranteed to be
+  false and, for the menorah, religiously misleading. Treat them like `כד`.
+- **`זיין` is a verb homograph.** At Berakhot 35b:15 חַמְרָא **זָיֵין**, מִשְׁחָא לָא זָיֵין means "wine nourishes, oil
+  does not" (root זו״ן), not "weapon". Same class as `כד`, `נר` and `חרש`.
+- **Sasanian textiles in this inventory were all found in EGYPT.** Not an error — Sasanian-style textiles survive from
+  dry Egyptian burial contexts, so "Sasanian" on those records is a style attribution and Egypt is the findspot. Never
+  let the culture field imply a Mesopotamian origin for a textile.
+- **The live Met object API returns an EMPTY `classification` for records whose CSV data has one.** Verified across all
+  38 Met records in the v3 queue. It is a dump-versus-API field-availability difference, not a correction. Anything
+  that treats the live empty value as authoritative will silently wipe good data.
+- **Sefaria segment indexes include chapter colophons.** `Eruvin 82a:9` is הַדְרָן עֲלָךְ חַלּוֹן with empty English,
+  and it entered the queue as a reviewable candidate. Filter empty-English segments.
+- **Nothing in `data/worlds/` is in git.** The v1 review JSON was destroyed on 2026-08-02 by writing the v3 review to
+  the same filename. Archive before overwriting, every time.
+- **Museum term matching is word-boundary-anchored at the start, and it must stay that way.** It was a
+  naive substring match until 2026-08-02, which harvested an "Oval bowl with grapevine scrolls
+  **inha-bit-ed** by birds" into the equestrian family because the term `bit` appears inside
+  `inhabited`. Short object words are common — bit, pin, pan, awl, urn — so substring matching quietly
+  corrupts a queue. `_contains` now anchors `\b` at the start only, so plurals still match ('lamp' in
+  'Two lamps'). Do not "simplify" it back.
+- **A generic museum term is worse than none — this trap has now bitten twice.** First with
+  `shofar`/`horn` (Baroque urns outscoring an actual shofar), then on 2026-08-02 when `כשפים` was given
+  the museum term `bowl` and `זוגות` was given `cup`: a plain Sasanian bowl and a Bactrian drinking cup
+  crowded ten actual **Amulet case** records out of the amulets family. Prefer `incantation bowl` over
+  `bowl`, `drinking vessel` over `cup`.
+- **A zero or near-zero Bavli hit count is a hypothesis about spelling before it is a fact about the
+  corpus.** Measured: `קוביא` returned 3 hits and the games family was written off as empty; the
+  inflected `בקוביא` returns **34** and `קוביוסטוס` 15. Likewise `אנדרטא` (21) gave the images family a
+  term after `צלם` alone looked thin. Two published findings had to be corrected for this reason. Test
+  inflected and Aramaic forms before concluding a family has no text.
+- **Never rank Bavli lexemes by raw hit count — frequency is anti-correlated with usefulness at the
+  top of the range.** Measured 2026-08-02 across 122 terms: the four highest counts are all unusable
+  homographs (`חרש` 547 = a deaf-mute *and* `כלי חרש` earthenware; `אלה` 432 = "these"; `מטה` 415 =
+  tribe/staff; `כסא` 362 = throne/seat *and* an Aramaic cup), while `גושפנקא` and `קסדא` at 3 hits
+  each are among the most valuable terms in the corpus. Other traps already identified, do not
+  re-derive: `קטלא` = killing (not necklace), `שירים` = sacrificial remnants (not bracelets),
+  `לבינה` = "between him and her" (not brick), `כדור` = "like the generation" (not ball),
+  `מספרים` = "declare" (not shears), `כוש` = Cush, `פלך` = district, `קשת` = rainbow,
+  `סייף` = execution by sword.
+- **Read the wreckage of a failed lexeme search — it is where the best terms were found.** Three of
+  the eight by-product terms in the lexical inventory came from lexemes classified
+  `reject-homograph`. The most useful vessel word in the corpus, **`כלי חרש`** (an earthenware
+  vessel, the category a whole body of purity law turns on), surfaced *only* from the collapse of
+  the `חרש` search, and no proposed lexeme would have found it.
+- **Aramaic spelling variance costs real recall.** `זוזא` returns 173 where `זוז` returns 361 for
+  the same coin. Several apparent zero-hit terms (`מרצופין`, `קסת`, `פוזמק`) are probably spelling
+  artefacts, not genuine absences — vary spelling and inflection before concluding the Bavli is
+  silent on an object.
+- **The Bavli's `נר` is a homograph and must be treated like `כד`.** At Menachot 85b:3 the matched
+  form `נָר` means "ploughs (a fallow field)", not "lamp" — BDB lists `נִיר` as a separate entry and
+  Sefaria's own English reads "one plows the entire field." `צלחת` and `בקבוק` return zero Bavli
+  hits because they are Modern Hebrew. Do not re-derive these; see the review report §6.
+- **The retrieval score can rank the wrong sibling segment higher.** Avodah Zarah 31a:9 (an abstract
+  dispute with no physical description) scored 14 and drew all six seals; 31a:10 (Rava describing a
+  jar mouth smeared with clay and stamped) scored 12. Search score is not object-informativeness.
+- **The sampler never looks at a hit's neighbours, and that is where the best material was.**
+  Shabbat 46a:7 — Rav Yehuda on the **naphtha** lamp vs the oil lamp, a distinctively Mesopotamian
+  fuel — sits one segment after a retrieved hit and never entered the queue. Same for Shabbat 46a:5
+  (the `מנורה`/`נר` distinction) and 59b:12 (the royal gold belt).
+- **AIC 1940.30 is unusable as recorded.** AIC gives its place of origin as **Greece** and files it
+  under Greek/Roman/Byzantine art, while its own description identifies the Sasanian king Varahran
+  II; its recorded date (238–275) does not overlap his reign (276–293). Do not silently correct it.
+- **Museum metadata has semantic and structural traps.** "Large Scale Roundel" is not a
+  weighing scale, and Cleveland catalogs coin parents and faces as separate records. The
+  config now uses specific material terms and the selector collapses Cleveland accession
+  suffixes; continue inspecting snippets and catalog records rather than trusting strings.
+- **The complete bounded inventory is not the Bavli-region collection.** The live 2026-08-02
+  census has 716 catalog groups: 176 with a recorded Bavli-region place, 362 on the Iranian
+  plateau, 146 broadly attributed to "Iran or Mesopotamia," 8 elsewhere/other, and 24 with no
+  recorded place. `culture: Sasanian` is only the harvest perimeter. Use the `place.scope` and
+  `place.evidence` fields in `babylonian-talmud-inventory.json` before selecting an object.
+- **The live inventory has two explicit source exceptions.** Met 322960 (Dish) now fails the
+  public-domain/image rights gate and is excluded. Met 327528 (Jar) returns 404 from the live
+  object API, remains in the research census with `refresh_failure_keys`, and is the only one
+  of 716 catalog groups without a live open image. Do not silently treat either as verified.
+
+- **The Met's object API can degrade to all-null fields while returning HTTP 200** (verified 2026-08-23:
+  `objects/322642` returned nulls for every field). Do not read a null-field response as data withdrawal
+  or as "no image"; re-probe later. Related: 32.150.15's old primary image 404s and a candidate
+  replacement (`DP-45647-001.jpg`) 200s, but its provenance is unconfirmed — see Pending actions before
+  touching that record.
+- **The approval list lives in exactly one place: `editorial_decision` on each decision in
+  `data/worlds/babylonian-talmud-review.json`.** The `world-build` compiler reads it from there; do not
+  duplicate approvals into a second file, and do not "approve" anything by editing site data directly.
+- **met:322405 (the Ctesiphon Aramaic incantation bowl) appears in TWO approved pairings** — Sanhedrin
+  67b:11 and Shabbat 61a:16. That is intentional: one object can genuinely serve two passages. Do not
+  dedupe it.
+- **Gushpanka is verified; kamar/zarda/sanvarta/puzmekei are not.** Ehsani-Chombeli 2025 (*Language
+  Studies* 15(2), open access, gushpanka entry read) verifies גושפנקא = Middle Persian *gushpanqā,
+  signet ring. It covers Berakhot only — grep-confirmed absent for the other four words. Shaked 1994
+  (*Irano-Judaica* III) remains unread and unobtainable; it is the likely home of the rest.
+- **Minov 2021 (*Entangled Religions* 12, open access) corroborates the Mesopotamian-form counter-fact**
+  — worn metal amulets in Babylonia are literarily attested but archaeologically near-absent — but never
+  mentions Shabbat 61a-b. Cite it for the counter-fact only; it cannot upgrade any amulet lead past
+  `contextual`.
+- **The v7-era review JSON carries an `editorial` block and per-decision `editorial_decision`
+  fields added 2026-08-23.** The report-consistency tests were unaffected (they check decision-category
+  counts), but any tooling that assumes every shortlisted lead is merely a research question is now
+  wrong.
 
 ## Session log
 
@@ -307,3 +607,952 @@ via `review/index.html`; `data/candidates.json` has all 215.
 **Also unverified:** `data/claim_store.json` contains the Sperber claim entered from Sam's
 recollection in conversation, not from the article. Its `notes` field says so. Do not
 publish it until Sam checks the citation and the assertion against the actual text.
+
+### 2026-08-01 — Material Midrash product reimagination (Codex)
+
+Rebuilt the public Astro experience around the new **Material Midrash** premise: a museum
+of Jewish texts and their physical worlds, rather than a grid-first concept atlas.
+
+**What changed:** added a shared museum layout and navigation; a cinematic homepage led by
+“What kind of lamp did the Mishnah mean?”; `/exhibitions/` and six long-form exhibition
+routes; a client-side searchable `/explore/`; an honest `/parashah/` fallback that refuses
+to invent a match; an `/about/` method and evidence key; reusable passage, object, evidence,
+and exhibition components; responsive exhibition-room styling; and a bespoke generated
+social card at `site/public/og.png`. Old `/atlas/:slug` URLs still render the new exhibition
+view. The obsolete expanding `PairingCard` component was removed. README now describes the
+new product and documents `SITE_URL` for deployed metadata.
+
+**Why:** Sam explicitly approved the full reimagination. The product now foregrounds the
+journey `text → object → evidence`; the Atlas remains the underlying data and Explore layer.
+The weekly feature gracefully shows a curated fallback when the current portion has no
+coverage instead of leading to a dead end.
+
+**Curation boundary:** no new object was approved and no link type was upgraded. The site
+still renders the ten provisional Claude-selected `parallel` pairings and their provisional
+assertions. The redesign must not be mistaken for human editorial review.
+
+**Verification:** the final `npm run build` generated 17 static routes successfully; source
+checks confirmed the flagship, evidence room, Explore, About, and social asset were present,
+with no localhost metadata or obsolete expanding-card copy. All 143 pipeline tests passed.
+Per the Sites workflow, no new browser visual QA was performed because Sam did not explicitly
+request browser testing; the prior card-based version's desktop/mobile browser verification
+does not validate this redesign. The social card's required English title and subtitle were
+visually inspected and correct; its imagery is generated campaign art, not a collection
+object.
+
+**Deployment:** attempted private publishing through Sites, but the connector returned
+“Sites is not yet enabled for this workspace.” No site project or deployment was created.
+
+**Do not redo:** the information-architecture pivot, responsive exhibition CSS, social-card
+generation, or Sites access check. Next work should be human curation and browser QA, then a
+deployment through an enabled target. Preserve the evidence labels and never silently turn
+a `parallel` into a scholarly claim.
+
+### 2026-08-01 — Bidirectional objects and texts (Codex)
+
+Built out the reverse-navigation promise so visitors can begin with an exhibition, a museum
+object, or a Jewish text and move cleanly among all three.
+
+**What changed:** added deterministic collection builders in `site/src/lib/collection.js`;
+10 `/objects/:slug` records and an `/objects/` index; 9 `/texts/:slug` records and a
+`/texts/` index; reusable object and text cards; exhibition-to-object and
+exhibition-to-text links; object-to-text/exhibition backlinks; text-to-object/exhibition
+backlinks; object/text entrances on the homepage; and a rebuilt Explore page that searches
+and filters all 25 curated records across exhibitions, objects, and texts. Navigation now
+exposes Objects and Texts as first-class collections.
+
+**Curation boundary:** every record is derived exclusively from the already-built
+`pairings.json`. No candidate, object, assertion, citation, or link type was added or
+upgraded. The ten object approvals remain provisional until Sam reviews them.
+
+**Verification:** the final Astro build generated 38 static pages. A generated-output link
+check parsed every HTML page and confirmed that every root-relative internal link resolves.
+All 143 pipeline tests passed and `git diff --check` was clean. No browser visual or
+interaction QA was performed because Sam did not explicitly request it; the Explore script
+compiled successfully but its clicking/filtering behavior still needs a browser pass before
+launch.
+
+**Deployment:** not retried. Sites-disabled status is already known from the preceding
+session and the handoff explicitly says not to repeat that check.
+
+**Do not redo:** object/text record generation or the cross-link architecture. Next work
+should prioritize human curation, browser QA, and then deployment—not more unreviewed public
+content.
+
+### 2026-08-01 — Textual worlds become the primary product (Codex)
+
+Sam clarified that the reverse-search idea is not merely a pipeline technique: the public
+museum should be organized around **The Physical World of the Babylonian Talmud**, **The
+Physical World of the Meiri**, **The Physical World of the Rambam**, and future coherent
+textual worlds.
+
+**What changed:** replaced the object-led homepage with a world-first entrance; made Worlds
+the first navigation item; added a `/worlds/` collection and dedicated Bavli, Meiri, and
+Rambam pages; defined each world by corpus, geography, period, object families, research
+questions, and a boundary-of-claim warning; rewrote the Method page around the sequence
+world → museum field → corpus → judgment; and demoted the six existing exhibitions to
+explicitly secondary, provisional object studies. README now describes the world-first
+product and discovery direction.
+
+**Why:** this reverses the old fame bias. Rather than choosing a known passage or religious
+object and hunting for an illustration, the research inventories a historical environment,
+normalizes its object vocabulary, and only then tests those objects against a selected
+Jewish corpus.
+
+**Curation boundary:** no museum candidate, passage, assertion, citation, or evidence label
+was added. The three world pages are honest research prospectuses, not populated
+collections. The ten old pairings remain provisional and are visibly labeled as an earlier
+secondary collection.
+
+**Verification:** `npm run build` completed successfully and generated 42 static pages;
+`git diff --check` passed; generated HTML contains the new world-first navigation and copy.
+No browser visual or interaction QA was performed, following the site workflow unless Sam
+explicitly requests it. Deployment was not retried because Sites is known to be disabled
+for this workspace.
+
+**Do not redo:** the front-end information-architecture decision or create pretend matches
+to make the prospectus pages look full. The next substantive build is the bounded Sasanian
+Babylonia × Bavli museum harvest, object taxonomy, lexical mapping, and review queue.
+
+### 2026-08-01 — Sasanian Babylonia × Bavli discovery pilot (Codex)
+
+Built and ran the first repeatable historical-world discovery pipeline.
+
+**What changed:** added a validated historical-world configuration model; a six-family
+Bavli pilot config with curated museum terms and Hebrew/Aramaic lexemes; bounded date and
+culture harvesting from the local museum database; diverse object selection and Met image
+hydration; cached POST support for Sefaria's search API; original-language, corpus-filtered,
+edition-deduplicated text search; scored object-type leads; public-safe pilot summaries; a
+machine-readable queue and Markdown report; and the `world-discover` CLI command. The Bavli
+world page now displays only aggregate research progress, never unreviewed candidates.
+
+**Live result:** 29 distinct museum objects, 71 distinct sampled Bavli refs, and 108
+unreviewed leads across table vessels, storage vessels, money, seals, lamps, and personal
+equipment. Promising clusters include Sasanian lamps × `שרגא`, buckles × `המיינא`,
+seals × `חותם`, jars × `חבית`, and drachms × `זוז`. These are object-type leads,
+not historical identifications.
+
+**Failures found and fixed:** broad lemmatization confused belt forms with "right"; the
+homograph `כד` returned "when" rather than jar; "large-scale" matched weighing scales; generic
+"coin" allowed dinar passages to pair with drachms; and separately cataloged coin faces
+crowded the sample. Exact search is now the default, `כד` is review-only, museum terms are
+more specific, drachms map only to the closer `זוז` lead, and Cleveland parent/face records
+are grouped by accession.
+
+**Verification:** all 153 pipeline tests pass. The final live run completed from cached and
+live museum/Sefaria data, generated valid JSON and Markdown outputs, the Astro build
+generated all 42 pages successfully, and `git diff --check` passed.
+No browser visual QA was performed because Sam did not request it. No candidate was added
+to the public collection.
+
+**Do not redo:** the initial live API shape probe, the lemmatizer-vs-exact failure test, or
+the first six-family harvest. Next work is review: inspect the 108 leads, promote a very
+small number to deeper historical research, and expand lexical senses or object families
+only in response to measured gaps.
+
+### 2026-08-01 — Bavli pilot curator prompt (Codex)
+
+Created `docs/prompts/2026-08-01-bavli-pilot-reviewer.md` as the complete handoff prompt
+for a separate research-curator AI. It requires full coverage of all 108 candidate IDs,
+live museum and passage verification, independent lexical/material/historical scoring,
+verified scholarship for any claim stronger than a parallel, and separate JSON and
+Markdown review outputs. It explicitly forbids modifying public approvals or pairings.
+
+**Verification:** prompt paths, current candidate totals, evidence taxonomy, known lexical
+failures, required output schema, completion checks, and AI Handoff obligations were all
+included. No code, candidate, approval, or public content changed.
+
+**Do not redo:** reconstruct review criteria from chat. Give the next curator the saved
+prompt verbatim and let its review artifacts become the durable record.
+
+### 2026-08-02 — Bavli pilot curatorial review, all 108 leads (Claude)
+
+Executed `docs/prompts/2026-08-01-bavli-pilot-reviewer.md` end to end. **14 shortlisted, 5 held,
+89 rejected**, every one of the 108 candidate IDs adjudicated exactly once with five independent
+scores, three separate analyses, citations, and named open questions.
+
+**What was actually verified, not assumed:** all 29 museum records were re-fetched live from the
+Met, Cleveland and AIC APIs — every record still exists, every one is CC0 or Met public-domain,
+every one has an image, and none has been withdrawn or re-attributed since ingest. All 36
+candidate passages plus 10 neighbouring segments were read in full from Sefaria's v3 API in
+Hebrew/Aramaic with the English only as an aid, never as the basis of identification. Lexical
+senses were checked against Jastrow, Klein and BDB through Sefaria's lexicon endpoint.
+
+**The finding that matters most is metadata, not matching.** The Met's `subregion` field is not
+ingested, and it separates Ctesiphon (Mesopotamia — the Bavli's own landscape) from Qasr-i Abu Nasr
+(Fars, a thousand km away). See the new Gotcha. Three of the four shortlisted lamp leads and one
+storage lead rest on the Ctesiphon provenance; the belt lead is *weakened* by the Fars provenance
+and the review says so in its own entry.
+
+**Outputs:** `data/worlds/babylonian-talmud-review.json` (schema per the prompt, mechanically
+validated: 108 unique IDs matching the pilot exactly, coverage totals summing, every `contextual`
+carrying a complete citation, all scores integers 0–3, every non-shortlist carrying a null link
+type and empty assertion) and `data/worlds/babylonian-talmud-review-report.md` (all nine required
+sections).
+
+**Evidence classes:** 11 `parallel`, 3 `contextual`, **0 `direct`** — nothing reached direct,
+because no source located this session discusses a specific Bavli passage alongside a specific
+artefact. The three `contextual` recommendations rest on Azarpay (ed.) 2001 on Sasanian sealing
+practice (open access, **read and quoted**), Shaked 1995 on Jewish Sasanian sigillography, and
+Jastrow on `שרגא` as an *earthen* lamp and on `קמרא` citing Shabbat 59b directly.
+
+**Honest verification limits — do not treat these as settled.** Shaked 1995 and Mokhtarian 2015
+were verified *bibliographically only*; neither was read, and neither carries a claim beyond what
+its title asserts. Encyclopaedia Iranica returned 403 to both WebFetch and curl and could not be
+consulted at all. Whether the Talmudic `זוז` or Abaye's `זוזא פשיטא` is the Sasanian drachm is
+**unresolved** and no scholarship resolving it was found — the money lead is a research question,
+not an identification. Two shortlisted leads are blocked on museum queries (see Pending actions).
+
+**Curation boundary — nothing was promoted.** `data/approvals.json`, `data/claims.json` and
+`site/src/data/pairings.json` are untouched; no site page was modified; `git status` confirms only
+the two new review files and this handoff changed. Shortlisting is not approval.
+
+**Do not redo:** the live re-verification of all 29 museum records; the full reading of the 46
+passages; the lexicon lookups; the `נר`/ploughing and `צלחת`/`בקבוק` failures; the Ctesiphon vs
+Qasr-i Abu Nasr provenance split; the AIC 1940.30 contradiction; or the search for scholarship on
+the zuz/drachm question (it was attempted and came up empty — the handoff's existing finding that
+the open scholarly graph does not cover this corpus held again).
+
+**Next work, in order:** fix findspot ingestion (recommendation 1) and adjacency expansion
+(recommendation 2), then **re-run the pilot** — both are cheap and both would change which
+candidates the queue produces. Do not publish any of the 14 before that, and do not treat the
+review's shortlist as a curation pass; it is a reading list for Sam.
+
+### 2026-08-02 — Complete inventory-first Sasanian census (Codex)
+
+Reversed the pilot's starting point in code and ran the full bounded museum census before using
+any Sefaria lexeme or object-family seed.
+
+**What changed:** added additive SQLite columns and normalized model fields for accession number,
+museum object name, dimensions, geography type, city, country, region, subregion, locale, locus
+and excavation; updated Met CSV/live, Cleveland and AIC adapters to populate them; added the
+`search_historical_inventory` culture/date-only query; built `world_inventory.py` with structural
+record grouping, place assessment, collection-side family/type normalization, fragment flags,
+pilot coverage comparison and JSON/Markdown reporting; added the `world-inventory` CLI; documented
+it in README; and added the Bavli's explicit target-place terms to its config. Existing databases
+migrate additively through `create_schema`; no destructive rebuild is required.
+
+**Live result:** 724 date-and-culture-qualified source records were harvested. One stale Met dish
+(322960) failed the current rights gate, leaving 723 research records; seven Cleveland coin
+face/child records collapsed into their parent objects, leaving **716 catalog groups**. **715/716**
+have a current open image. Place evidence divides them into 176 Bavli-region, 362 Iranian-plateau,
+146 ambiguous "Iran or Mesopotamia," 4 elsewhere, 4 other recorded places and 24 unknown. The sole
+live failure is Met 327528, a jar whose API endpoint returns 404; it remains explicitly flagged.
+
+**The new object-side map:** 254 seals/writing groups and 186 vessel groups still dominate, but the
+old six-family pilot missed or only partly covered jewelry/adornment (85), architecture (36),
+tools/work (35), sculpture/decoration (32), textiles (23), weapons/armor (16), amulets/ritual (14),
+medicine/grooming (8), games/play (5), and equestrian equipment (3). The report deliberately calls
+these museum families, not textual matches. It also guards the known "large scale roundel" trap and
+classifies loom weights as work equipment rather than generic commerce.
+
+**Verification:** all **163 pipeline tests pass**. The final live/cached command completed with 722
+records refreshed, one current rights exclusion and one 404 explicitly recorded. The JSON and
+Markdown outputs were inspected, including source totals, place-scope totals, representative
+objects, AIC 36673's automatic Greece-versus-Sasanian warning, and the 715-image count. No Sefaria
+search ran, no review file was changed, and no object, candidate or approval was published. Site
+routes were not changed and therefore were not rebuilt in this session.
+
+**Do not redo:** do not repeat the 724-record live harvest merely to recover place metadata; the
+responses are cached and the normalized fields are now in `data/objects.db`. Do not rebuild the
+taxonomy from the six lexeme families — use the inventory report as the object-side starting point.
+The next useful step is to choose high-value newly exposed families and construct reviewed corpus
+lexemes for them, while retaining the inventory's place scope as a hard evidence facet.
+
+### 2026-08-02 — Corpus-side lexical inventory, and the join to the object census (Claude)
+
+Ran in parallel with Codex's inventory-first object census. **Deliberate division of labour: Codex
+took the object/museum side, Claude took the corpus side, and no shared pipeline file was touched
+by Claude** — `world_inventory.py`, `cli.py`, `db.py`, `models.py` and `worlds.py` were all being
+actively edited, so this session produced data artifacts only, via a standalone script that
+replicates `pipeline.sefaria.search_corpus` exactly rather than importing it.
+
+**Why the corpus side needed doing:** an inventory-first harvest can surface an object family but
+cannot tell you whether the Bavli has anything to say about it. The pilot review had already shown
+the failure mode — three excellent Sasanian dishes produced zero candidates because `צלחת` is
+Modern Hebrew. One dead lexeme stranded three objects silently.
+
+**What was measured:** 122 candidate terms across 11 families, using the pipeline's own method
+(exact field, Bavli corpus filters, Hebrew/Aramaic only, deduped by ref), then classified by
+**reading the matched forms in context** — 37 strong, 31 usable, 8 review-only, 3 relocate,
+12 weak, 15 homograph rejects, 16 zero.
+
+**The finding that neither inventory could produce alone.** Joining the two per-family shows the
+binding constraint is a *different side* in different families, with two near-mirror extremes:
+**seals — 254 objects against ~3 usable terms and ~3 distinct research questions** (harvesting more
+seals cannot help), versus **lighting — 5 objects against the strongest corpus material in the
+project**, which produced four of the seventeen shortlisted leads (only more objects can help).
+A single overall yield number hides this completely.
+
+**Also worth knowing before more effort is spent:** games is effectively empty in the Bavli (every
+proposed term zero or homograph) so the 5 game pieces cannot be paired; weapons is nearly empty
+*except* Shabbat 62a:6, a compact glossary where Rav renders Hebrew arms into Aramaic/Iranian
+(shiryon/zarda, kasda/sanvarta, magafayim/puzmekei) — configure those, not the Hebrew; and
+images-sculpture (32 objects) has zero coverage because the Bavli treats images as **idolatry**,
+not craft, so it needs Avodah Zarah ch. 3 and a different research frame, not another lexeme.
+
+**Raw frequency is anti-correlated with usefulness at the top of the range.** The four highest
+counts measured — `חרש` 547, `אלה` 432, `מטה` 415, `כסא` 362 — are all homographs or badly split,
+while `גושפנקא` and `קסדא` (3 hits each) are among the most valuable terms in the file. Do not rank
+lexemes by count.
+
+**Best individual finds:** `כלילא` (Shabbat 59b — a named ornament in Nehardea and Mehoza, *with a
+count* of how many existed); `גושפנקא` (the Middle Persian signet the seals review said was
+missing); `קמיע` (Shabbat 61a-b, written vs. herbal amulets — the bridge to incantation bowls);
+`כוזא` (a jug hung at a doorway for whoever needs it); `סודר` (qinyan sudar — a cloth as a legal
+instrument).
+
+**Method note worth keeping: read the wreckage of a failed search.** Three of eight by-product terms
+came from lexemes classified `reject-homograph`. The most valuable single term in the file —
+**`כלי חרש`, the Bavli's generic word for an earthenware vessel** — emerged only from the collapse
+of the `חרש` homograph, and no proposed lexeme would have found it. For a collection that is
+overwhelmingly ceramic it may be the most useful vessel word in the corpus.
+
+**Review revision:** per Sam's ruling that `parallel` is a fine outcome and that open questions may
+be published *as questions* ("we have not read X yet"), three candidates held only on an unanswered
+question were promoted to shortlist with the question published in the assertion itself. Coverage
+is now 17 / 2 / 89. No rejection was revisited and no link type was upgraded.
+
+**Honest limits — do not treat these as settled.** Verdicts rest on the top 3–5 hits per term, not
+every occurrence. Spelling and inflection were *not* systematically varied, and `זוזא` (173) vs
+`זוז` (361) for the same coin shows how much recall one spelling choice costs — several `zero`
+verdicts (`מרצופין`, `קסת`, `פוזמק`) are probably spelling artefacts, not real absences. Items 9–11
+in the recommended-lexeme list (`צלם`/`פרצוף`/`אנדרטא`, `מראה`, `פילכא`) are **untested proposals
+reasoned from the object inventory**, not measurements. No scholarship was consulted for this file.
+
+**Do not redo:** the 122-term measurement, the homograph classifications, the by-product extraction,
+or the per-family join to the object census. If you add lexemes to
+`data/worlds/babylonian-talmud.json`, take them from the ranked list in the report rather than
+inventing new ones, and **do not configure any term marked `reject-homograph` or `review-only`
+without the passage-scoped allowlist** the pilot review recommended.
+
+**Next:** wire the top ranked lexemes into the world config and re-run discovery; sub-type the 70
+generic "jewelry" and 30 generic "architectural element" records so the join can actually be made;
+and probe the three untested proposals before configuring them.
+
+### 2026-08-02 — Bavli world becomes a public research notebook (Codex)
+
+Turned the Bavli world page from a prospectus into the presentation layer for the parallel object-
+and corpus-side investigations. This was deliberately a **site-only** change: no pipeline config,
+review verdict, candidate, approval, or curated pairing was changed.
+
+**What changed:** added `site/src/data/bavli-research.js`, which derives a build-time view model
+directly from the object inventory, lexical inventory, and review JSON; added
+`WorldResearchNotebook.astro`; and routed only the Bavli world through it. The page now presents
+the 716-group census, geography and 14-family coverage ledger; the object-inventory × corpus-
+inventory diagnosis for six priority families; the 17 / 2 / 89 review ledger; all 17 shortlisted
+leads as explicitly unapproved research questions with their citations and unresolved issues; and
+the two holds as collection gaps. Meiri and Rambam still use the existing prospectus treatment.
+
+**Why:** Sam explicitly accepts parallel relationships and wants unanswered questions publishable
+as questions, including honest statements that a source has not yet been read. The notebook makes
+the project's evidence and uncertainty public without laundering shortlisting into curation.
+
+**Verification:** `npm run build` completed all **42 static pages**. Generated-output checks found
+exactly 17 research-question cards, the two-hold section, the expected 17 / 2 / 89 review coverage,
+716 / 715 object and image totals, the 122-term lexical headline, and all six join diagnoses. A
+generated-site link check examined 36 internal links across 42 HTML pages and found **0 missing**;
+`git diff --check` is clean. Browser visual QA was not run because the Sites workflow forbids
+browser automation unless requested. Deployment was not retried because Sites is known disabled
+for this workspace.
+
+**Do not redo:** do not manually copy research counts into site content; the notebook derives them
+from the artifacts at build time. Do not create public object/text records for the 17 questions,
+add them to `pairings.json`, or describe them as approved. The next pipeline-side step remains the
+lexeme-configured discovery rerun and better subtyping of generic jewelry and architecture records.
+
+### 2026-08-02 — Tiered image rights and British Museum import boundary (Codex)
+
+Expanded the project beyond the previous CC0/Public Domain Mark-only gate without weakening the
+default-deny invariant. `pipeline.rights` now distinguishes public-domain, attribution,
+noncommercial, and research-only records and enforces three declared build modes. The normal
+Material Midrash build is `noncommercial`; a CC BY/SA or BY-NC/NC-SA object must carry an exact
+credit line and museum-record URL, and NC objects fail commercial or public-domain-only builds.
+The approved-pairing compiler enforces the policy before writing site data, and the static site
+independently validates the same contract before generating object routes. Object pages, plates,
+and research cards now render linked license labels and credits when present.
+
+Added `credit_line` to `MuseumObject` and SQLite via an additive migration, passed it through
+candidate and inventory artifacts, and updated the current Bavli inventory without changing its
+724 harvested / 723 eligible / 716 grouped census. Added `pipeline.sources.british_museum` plus
+`pipeline.cli ingest --source british-museum --input PATH`. The adapter accepts the museum's
+human-readable CSV headings or normalized equivalents, preserves findspot separately from culture,
+labels image-bearing rows CC BY-NC-SA 4.0, and attaches the requested credit
+`© The Trustees of the British Museum`. Rows without an image URL are retained as research-only
+rather than assigned image permission they have not demonstrated.
+
+**Access finding:** the British Museum web app exposes `/api/_searchterm`, `/api/_object`,
+`/api/_image`, and `/api/_download` calls in its current public JavaScript, but the exact ordinary
+read-only term request returned 403. The connector therefore treats a museum-generated CSV or
+reviewed normalized manifest as the supported boundary. It does not scrape HTML or depend on a
+browser/WAF session. This can be replaced later by a documented API without changing normalized
+objects or rights policy.
+
+**Verification:** all **173 pipeline tests pass**, including British Museum parsing, credit-line DB
+round trips, rights tiers, attribution requirements, and NC rejection in a commercial build. The
+cached live world-inventory refresh again produced 716 groups with one rights exclusion and one
+explicit fetch failure. `npm run build` produced all **42 static pages** with the site-side rights
+validator active, and `git diff --check` is clean. A real British Museum CSV was **not available and
+has not been ingested**; the adapter is verified against representative export headings only. No
+British Museum object has entered the curated collection, no pilot verdict or approval changed,
+and browser visual QA was not run.
+
+**Do not redo:** do not reverse-engineer the four private `/api/_*` routes into the production
+pipeline, and do not mark a British Museum row publishable merely because the institution uses the
+license generally. Preserve the specific image URL + license + exact credit per normalized record.
+The next useful object-side action is to download the bounded Sasanian results export, inspect its
+actual columns, add explicit image URLs if its download omits them, ingest it, and rerun the world
+inventory before any new text matching.
+
+### 2026-08-02 — The two inventories get wired in, and discovery is re-run (Claude)
+
+Both inventories were complete and **neither was in the machinery**. The world config still carried
+`צלחת` and `בקבוק` — both measured at zero Bavli hits — and `world_discovery.py` had none of the
+curatorial review's ranked fixes. Re-running discovery would have reproduced the same 108 candidates
+byte for byte, while **149 of the 716 inventory objects (21%) sat in families no configured lexeme
+could reach**, plus 49 more stranded inside covered families by those two dead words.
+
+**Sequencing mattered and is worth remembering.** The fan-out cap had to land *before* the lexemes.
+With 90 lexemes against 716 objects and the old uncapped join, seals alone would have produced
+254 objects × 5 refs = ~1,270 candidates for one term. Measured on the real run: **758 candidates
+without the cap, 501 with it — 33% suppressed**, all of it redundancy.
+
+**Three fixes, TDD, each test written failing first** (`pipeline/src/pipeline/world_discovery.py`):
+- `pair_family(max_objects_per_hit=2)` — one passage beside six interchangeable drachms is one
+  research question. Max objects on a single (lexeme, ref) went from **6 to 2**.
+- `deduplicate_hits()` — containment rather than Jaccard, because the duplicate pattern is quotation
+  with extra framing; strips Hebrew points so vocalized and unvocalized copies collapse. Catches all
+  four duplication patterns the review documented.
+- `expand_with_neighbors()` / `neighbor_refs()` — **Shabbat 46a:7, the naphtha lamp, is now in the
+  queue** and paired against the Ctesiphon ceramic lamp. 53 of the new refs sit on a daf the pilot had
+  already touched but never looked beside.
+- Plus `_contains` was changed from naive substring to word-boundary-anchored (see the new Gotcha).
+
+**Config:** 6 → **16 families**, 17 → **90 lexemes** (80 pairable, 10 review-only). Every lexeme
+carries its measured hit count and verdict inline; every homograph is kept as `pairable:false` rather
+than deleted, following the `כד` precedent. Backup at `babylonian-talmud.json.pre-lexeme-backup`.
+
+**Result:** 73 objects, 558 refs, **501 candidates across 16 families**. New families producing real
+matches: `אנדרטא` × *Head of a king* × Sanhedrin 62a (the idolatry frame); `בקוביא` × *Die* ×
+Shevuot 31a; `צינור` × *Drain pipe* × Bava Kamma 67a; `קמיע` × *Amulet inscribed in Middle Persian*.
+
+**Two published findings were WRONG and are corrected.** A second measurement run (32 more terms,
+145 total) overturned them: games was reported empty with a "do not invest" recommendation, but
+`בקוביא` returns 34 where `קוביא` returned 3; and images-sculpture was reported as having no corpus
+coverage, but `אנדרטא` returns 21 in exactly the idolatry frame that had been predicted. Both errors
+had one cause — a single spelling or framing tested and generalised — and both were caught only
+because the term had been flagged `weak-needs-variants` instead of closed. The JSON and report say
+the verdicts were wrong rather than quietly patching them.
+
+**Two defects I introduced and then found in my own output**, both now fixed and both recorded as
+Gotchas: giving `כשפים` the museum term `bowl` crowded ten actual Amulet-case records out of the
+amulets family (the shofar/horn generic-label trap, repeated); and `_contains` substring matching
+harvested an *"Oval bowl … inhabited by birds"* into the equestrian family because `bit` appears
+inside `inhabited`. Verified afterwards: **zero substring false positives remain** across all 73
+selected objects.
+
+**Verification:** 186 pipeline tests pass (was 173; 13 added). `npm run build` produces 42 pages.
+World config validates clean. `data/approvals.json`, `data/claims.json` and
+`site/src/data/pairings.json` are untouched.
+
+**⚠️ The v1 review verdicts do NOT carry over.** The 17 shortlisted / 2 held / 89 rejected decisions
+were written against v1 candidate ids, which no longer exist. The review artifacts remain valid as
+research and as the record of *why* these fixes were made, but **the 501-candidate v2 queue is
+entirely unreviewed**, and 10 of its 16 families have never been looked at by anyone.
+
+**Still not done — the review's recommendation #3.** Findspot is ingested and reported but still not
+*scored*. The Bactrian Kushano-Sasanian cup that the curatorial review explicitly rejected on
+geography was selected again by this run. Until place scope is a scoring input, discovery keeps
+re-proposing objects the review already ruled out. That is the highest-value remaining pipeline fix.
+
+**Do not redo:** the three TDD fixes, the config rewrite, the 145-term measurement, or the two
+corrections. **Do not** re-run discovery expecting the v1 ids back — take a backup first if you need
+them; the v1 queue is archived at `data/worlds/babylonian-talmud-pilot-v1-archived.json`, which is what
+the review JSON's candidate ids resolve against.
+
+**Next:** implement findspot scoring, then re-run and review the v2 queue family by family — starting
+with the ten families nobody has looked at.
+
+### 2026-08-02 — Findspot becomes a scoring input, and the site stops implying a stale verdict (Claude)
+
+Closed the review's recommendation #3, the last outstanding pipeline fix, and the two known-stale
+site items. **No candidate, approval, assertion, citation, or link type was created or upgraded.**
+
+**The defect, measured rather than assumed.** Place metadata was ingested and reported but never
+scored, so every object in a family scored identically on geography. Measured directly: a lamp the
+Met excavated at Ctesiphon in Mesopotamia and a lamp from Qasr-i Abu Nasr in Fars both scored
+exactly **10**, and so did a Bactrian one. The pipeline could not express the single most important
+distinction in the whole inventory.
+
+**Four TDD tests written failing first**, then `FINDSPOT_SCORES` in `world_discovery.py`:
+`bavli_region` +6 high / +4 medium, `ambiguous` +1, `unknown` and `other_recorded_place` 0,
+`iranian_plateau` −4, `elsewhere` −8. Deliberately larger than the +4 Sasanian culture bonus, so
+place outranks culture as the review asked. `assess_place` is *imported from* `world_inventory`
+rather than reimplemented — one definition of place scope across both stages.
+
+**Scoring alone did not fix it, and that is the finding worth keeping.** After re-running, the
+Bactrian Kushano-Sasanian cup — the review's worked example — was *still in the queue* at score 2.
+`select_diverse` promotes any object contributing an unrepresented museum term before it consults
+score, so the cup returned as its family's only 'cup'. A fifth test reproduced that exact mechanism
+(the first attempt at it passed for the wrong reason — the limit was reached before the cup was
+ever considered — and was rewritten until it failed correctly). Objects with a negative findspot
+score are now barred from the vocabulary pass. New Gotcha; it is easy to reintroduce.
+
+**Result, v2 → v3:** 501 → **462 candidates**, 73 → **71 objects**, Bavli-region objects 29 → **33**,
+`elsewhere` objects **1 → 0**. Eighteen objects with no recorded findspot were displaced by fifteen
+excavated at Ctesiphon. Table vessels went from a mix of unprovenanced Cleveland silver plus the
+Bactrian cup to **six Ctesiphon objects, all at score 16**. AIC 36673 — the Varahran II drachm the
+handoff flags as unusable, recorded by AIC as *Greece* — dropped out on its own.
+
+**Also now visible to a reviewer:** the report carries a "Findspot of the selected objects" section
+with the per-scope counts and their score effect, and every object line states its findspot inline
+("bavli region — Mesopotamia Ctesiphon"). Reviewing 462 candidates from JSON alone was not
+realistic.
+
+**Site (both stale items closed).** The review ledger now reads "All 108 candidates of the **first**
+discovery queue," followed by the current queue's size, families, objects and Bavli-region count,
+marked *none of those has been reviewed by anyone*; and `review.revisionNote` finally renders. Both
+derive from the artifacts at build time through a new `research.currentQueue` in `bavli-research.js`
+— no count is typed into a component.
+
+**Verification.** 194 pipeline tests pass (was 186; 8 added, each seen failing first). `npm run
+build` produces 42 pages. Browser QA *was* run this time, at 1280px and 375px: the new caveats span
+the ledger full-width below the counts, no horizontal overflow at either size, no console errors.
+`git diff --check` clean; `data/approvals.json`, `data/claims.json` and `site/src/data/pairings.json`
+unmodified.
+
+**Do not redo:** the findspot weights, the `select_diverse` geography bar, or the v3 run. The v2
+queue and report are archived at `data/worlds/babylonian-talmud-pilot-v2-archived.json` and
+`-report-v2-archived.md` if you need to diff against them.
+
+**Next — and there is no cheap pipeline fix left to hide behind.** Every recommendation the v1
+review made has landed. The 462-candidate v3 queue is entirely unreviewed and ten of its sixteen
+families have never been looked at; review it family by family, starting with the 33 Bavli-region
+objects. Running discovery again before that only grows an unread queue.
+
+### 2026-08-02 — The v3 queue is reviewed, all 462 (Claude)
+
+Executed `docs/prompts/2026-08-01-bavli-pilot-reviewer.md` against the findspot-scored v3 queue.
+**16 shortlisted · 2 held · 444 rejected**, every candidate id adjudicated exactly once with five
+independent scores, three analyses, and named unresolved questions.
+
+**What was actually verified rather than assumed.** All **45** museum records behind the queue were
+re-fetched live from the Met, Cleveland and AIC APIs: every one still exists, every one is
+public-domain, every one has an image, none has been re-attributed. All **283** distinct passages
+were fetched from Sefaria and read in Hebrew/Aramaic with the English only as an aid.
+
+**Every recommendation is `parallel`. There is no `contextual` and no `direct`, because no scholarly
+source was read this session.** The v1 review had verified and quoted Azarpay (ed.) 2001 on Sasanian
+sealing practice; that citation was deliberately NOT carried over onto the stamp-seal lead, because
+reusing a citation this reviewer had not read would break the rule the citation requirement exists to
+enforce. Reading it is the clearest upgrade path in the file.
+
+**The finding that reframes the project: the binding constraint has moved to the object side.** In v1
+the recurring failure was lexical. Here, with the measured lexicon wired in, the corpus performed and
+the collection did not — roughly **150 of the 444 rejections are rejections of the OBJECT, not the
+passage**. The Bavli's best material on saddles, head ornaments, matting, needles, pens, incantation
+vessels and money has nothing adequate in the bounded inventory. §7 of the report lists ten
+acquisition targets; the two most precisely specified are a cast-metal kelila (Shabbat 59b:6 names
+אֲנִיסְכָּא as against a woven one) and a Babylonian incantation bowl (Abaye's מָנָא, Sanhedrin
+67b:11). **Adding more lexemes will no longer help. Adding objects will.**
+
+**Volume is an inverse signal of value.** markets-money is the largest family — 76 candidates, one in
+six — and produced **zero** shortlists: coin words are units of account in valuation arguments, not
+objects. The four largest families yielded 4 shortlists from 216 candidates; lamps, tools and amulets
+yielded 3 from 92.
+
+**Findspot scoring, added hours earlier, paid for itself.** 11 of the 16 shortlisted leads rest on an
+object excavated at Ctesiphon, and the Bactrian cup never reached the queue.
+
+**The strongest five:** the Ctesiphon ceramic lamp × Shabbat 46a:7 (Rav Yehuda on the naphtha lamp —
+a distinctively Mesopotamian fuel, and a passage the adjacency fix put in the queue for the first
+time); the Ctesiphon ceramic stamp seal × Avodah Zarah 31a:10 (Rava describing a jar mouth smeared
+with clay and stamped — the best object-to-operation fit in the queue, and the segment the retrieval
+score had previously ranked *below* its abstract neighbour); the Ctesiphon spindle whorl × Megillah
+14b:4 (Rav Nahman's proverb that a woman spins while she talks); the Ctesiphon amulet case × Shabbat
+61a:16 (a container that makes the written/herbal distinction physical); and the 86 cm Ctesiphon
+storage jar × Avodah Zarah 65a:9 (a hundred jars for a hundred perutot — the object supplies the unit
+the wage prices).
+
+**Five new pipeline defects found by reading the output, all now in Gotchas and ranked in §8:** prefix
+string matching (`stand`→"standing", `mat`→"matching", `pen`→"Pendant" — 29 candidates); museum titles
+describing depicted iconography rather than the object (coin "crown" and "sword" — 19 candidates);
+`unknown` findspot outranking a recorded distant one, which rewards missing provenance; the generic
+term `weight` harvesting a loom weight into the money family (the fourth instance of that trap); and
+a Sefaria chapter colophon entering the queue as a candidate.
+
+**⚠️ I destroyed the v1 review JSON** by writing the v3 review to the same untracked filename without
+archiving first. The complete v1 *report* survives at `-review-report-v1-archived.md` and its 17
+rendered leads at `-review-v1-rendered.html`; the per-candidate JSON for the 89 v1 rejections is gone.
+It was superseded work whose ids resolved against an archived queue, but the loss was avoidable and
+is now a Gotcha: nothing in `data/worlds/` is in git.
+
+**Site:** the notebook derives from the review JSON at build time, so it now renders the v3 review
+automatically — 16 research-question cards, the 2 holds, and a rewritten ledger. Both stale items
+fixed earlier in the session are superseded by this and were updated again.
+
+**Verification:** 194 pipeline tests pass. `npm run build` produces 42 pages; generated-HTML checks
+confirm 16 question cards, both holds, 462/16/2/444 coverage, and zero unresolved object placeholders.
+Mechanical validation of the review JSON: 462 unique ids matching the pilot exactly, coverage totals
+summing, all scores integers 0–3, every non-shortlist carrying a null link type and empty assertion,
+no `contextual`/`direct` without a citation. `git diff --check` clean. `data/approvals.json`,
+`data/claims.json` and `site/src/data/pairings.json` untouched.
+
+**Do not redo:** the 45 live record re-verifications, the 283 passage readings, the per-family
+adjudication, or the five defect discoveries. **Do not re-run discovery before applying fixes 1–4 in
+§8** — it would reproduce every one of those 48 defective candidates.
+
+**Next:** Sam decides on the 16. Then apply the §8 fixes and pursue the §7 acquisition targets — in
+that order, because more discovery against the same collection cannot produce better results.
+
+### 2026-08-03 — Scholarly pass on the shortlist, and it changed the answers (Claude)
+
+Sam asked whether the review had checked scholarship. It had not — stage 4 of the curator prompt was skipped
+entirely, 0 sources across 462 decisions. This session ran a focused pass on the five leads where a
+classification could plausibly change, and the result argues hard against ever skipping it again.
+
+**Three works read in full and now cited:**
+- Azarpay, Guitty (ed.). 2001. *Sasanian Seals from the Collection of the late Edward Gans at the University of
+  California, Berkeley*. ECAI Publication, UC Berkeley. Open access, escholarship.org/uc/item/8ns6650c.
+- Brunner, Christopher J. 1978. *Sasanian Stamp Seals in The Metropolitan Museum of Art*. MMA. Open access PDF
+  at resources.metmuseum.org — **scanned, no text layer**; render pages to read it.
+- Shaked, Shaul, James Nathan Ford & Siam Bhayro. 2013. *Aramaic Bowl Spells: Jewish Babylonian Aramaic Bowls,
+  Volume One*. Brill. Full text on archive.org, greppable.
+
+**Two upgrades to `contextual`.** Ring seal (Met 25.80) × Shabbat 60a:3, on Azarpay's account of the seal as a
+commercial and administrative guarantee and Brunner's "omnipresence in legal and commercial functions" — which is
+why a sealed ring is working equipment rather than jewellery. And the Ctesiphon amulet case × Shabbat 61a:16, on
+Shaked/Ford/Bhayro: the bowls **self-designate as qmyʼ, the Bavli's own word**, from a root meaning to bind an
+amulet to the arm, and spells were "normally executed by a professional" — precisely the מוּמְחֶה גַּבְרָא whose
+expertise Rav Pappa establishes across clients rather than the amulet's own record.
+
+**One downgrade, and it is the important one.** The review's best-rated lead was the Ctesiphon ceramic stamp seal
+(Met 32.150.180) × Avodah Zarah 31a:10, Rava on a jar mouth smeared with clay and stamped. Azarpay *confirms the
+practice* almost verbatim — clay impressed with a seal, tied over covered goods, broken only at use. But Brunner's
+concordance shows the Met's Ctesiphon campaign produced only three seals — 32.150.194, .199, .201 — and
+**32.150.180 is not among them**; ceramic is not even a material category in his taxonomy. The passage survives;
+the pairing does not. It is now a `hold` whose fix is a re-pairing to a Brunner-catalogued sealstone, and all three
+of those are in our inventory with open images.
+
+**Which exposed a pipeline defect worth more than the lead.** All four Ctesiphon seals are titled "Stamp seal" and
+score 16; `select_diverse`'s `seen_titles` collapses them to one and key order picked the ceramic outlier. The three
+published sealstones were discarded *before scoring*. New Gotcha and now recommendation #0.
+
+**A scholarly counterpoint worth publishing as one.** Rava holds a sealed ring is a man's ornament, an unsealed one
+a woman's. Brunner writes of "a man or a woman's seal", and Gignoux & Gyselen devoted a study to women's Sasanian
+seals (1989, identified, *not* read). The material record does not obviously support the gendered split.
+
+**Honest limits.** Encyclopaedia Iranica 403s again, so the naphtha-fuel question — the best upgrade path for the
+strongest lead — is still open. Naveh & Shaked 1985, Bohak 2007, Gignoux & Gyselen 1989 and any study of Iranian
+loanwords in the Bavli were all unobtainable. **Eleven of the fifteen shortlisted leads have had no scholarly check
+at all**, and the Middle Persian identifications (zarda, sanvarta, puzmekei, kamar, gushpanka) remain unverified.
+Sam has offered to supply PDFs; the request list is in the final response and in §10 of the report.
+
+**Verification:** 194 tests pass; 42 pages build; site renders 15 question cards, 2 contextual badges with expanded
+source citations and working links, 3 holds; no console errors; no horizontal overflow. `git diff --check` clean.
+`approvals.json`, `claims.json`, `pairings.json` untouched.
+
+**Do not redo:** the three source readings, the Brunner concordance check, or the Iranica 403.
+
+### 2026-08-03 — Naveh & Shaked read; the amulet lead becomes the best-supported in the project (Claude)
+
+Sam supplied *Amulets and Magic Bowls: Aramaic Incantations of Late Antiquity*, 2nd ed. (Naveh & Shaked) — the
+top item on the request list. It was read and it resolved three separate questions at once.
+
+**What it establishes for Shabbat 61a:16 × Met 32.150.95 (Ctesiphon bronze amulet case):**
+- **The object class.** p. 14: metal-sheet amulets of gold, silver, copper or lead were incised, then folded and
+  rolled into a narrow strip and inserted into a metal container "reminiscent of a mezuza in shape", which could be
+  worn on the body as a phylactery or hung in a house or a synagogue. The Met's case is that container. Dimensions
+  corroborate: their Amulet 2 is a copper sheet c. 6 × 6 cm, which rolls to a strip a 6.3 cm case would hold.
+- **The self-designation.** p. 48: the amulets open **qmyʼ tb, "a proper amulet"**. The objects use the Bavli's own
+  word of themselves and claim their own validity in the first line — which reframes the sugya. Rav Pappa is not
+  inventing a category; he is legislating how to test a claim the artefacts were already making.
+- **The synagogue use, archaeologically.** p. 90: nineteen rolled bronze amulets from the apse of the Maʼon/Nirim
+  synagogue.
+
+Scores moved to object_type_fit 3, scholarly_support 2. It stays **`contextual`, not `direct`**, for a checkable
+reason now recorded as a Gotcha: their Talmud index engages Shabbat 67b, 110a and 111b but **not Shabbat 61a-b**.
+
+**The counter-fact matters as much as the support.** From the same page: metal-sheet amulets are mainly typical of
+Syria, Palestine and Asia Minor and only "not entirely absent" from Mesopotamia and Iran, where the characteristic
+written form is the inscribed earthenware bowl. So the Ctesiphon case is the *less* typical local form. That is now
+in the assertion, and it strengthens the incantation-bowl acquisition target rather than weakening the lead.
+
+**Also strengthened:** every Sanhedrin 67b:11 candidate now carries this citation for the collection gap — the bowls
+are the Mesopotamian form and this project's bounded inventory holds none.
+
+**Verification:** 194 tests pass; 42 pages build; the site renders 15 cards, 2 contextual badges, 3 holds, and the
+amulet card's expanded source block shows the Naveh & Shaked citation with page references. `git diff --check` clean.
+`approvals.json`, `claims.json`, `pairings.json` untouched. Report §9 and §10 regenerated from the template, so the
+counts derive rather than being typed (an earlier hand-edit had been silently reverted by re-running the generator —
+edit `report`-generating templates, not their output).
+
+**Still wanted, in priority order:** a study of Iranian loanwords in the Bavli (five leads rest on unverified Middle
+Persian: kamar, zarda, sanvarta, puzmekei, gushpanka); Encyclopaedia Iranica "Lighting Equipment and Heating Fuel"
+or any source on naphtha as a Mesopotamian lamp fuel (the strongest lead, Shabbat 46a:7, still has no support);
+Bohak, *Ancient Jewish Magic* (2007); Gignoux & Gyselen, "Sceaux de femmes à l'époque sassanide" (1989).
+
+### 2026-08-03 — Bohak read; the amulet lead reaches scholarly_support 3 and stops there (Claude)
+
+Sam supplied Bohak, *Ancient Jewish Magic: A History* (CUP). It is the only work located in this whole project that
+**discusses the sugya itself**, and reading it settled both how strong the amulet lead is and exactly why it cannot
+be `direct`.
+
+**What Bohak establishes (pp. 370-373, chapter "Magic and magicians in rabbinic literature"):**
+- p. 370 — the Mishnah's *min ha-mumḥe* is ambiguous between "made by an approved person" and "itself approved", and
+  "both meanings are analyzed in the talmudic discussions of this ruling". That ambiguity is precisely Rav Pappa's
+  argument at Shabbat 61a:14 and 61b:4-5, which this review had identified from the Hebrew alone.
+- p. 371 — the criterion is that an approved amulet "healed three times"; the rabbis neither monopolise nor regulate
+  amulet production and defer to professional physicians, so the question is "not a religious question but a medical
+  one".
+- p. 372 — **the load-bearing point:** an approved amulet's contents "remained unknown, rolled up or folded and tucked
+  neatly in a tube or a pouch", and there is no rabbinic practice of unrolling a suspect amulet to inspect it. The
+  tube is why the halakhic test could only ever be an outcome test. That makes Met 32.150.95 the *precondition* of the
+  argument, not an illustration of it.
+- p. 373 — "amulets of roots", "amulets of herbs" and "amulets of writing" are recognised rabbinic categories, and the
+  sources discuss "the different materials of their containers". This retires an open question from the earlier round.
+
+**Score moved to scholarly_support 3** (scholarship explicitly connects the textual problem to this material
+evidence). **Link type stays `contextual`.** `direct` requires the source to discuss the passage *and* this specific
+object or an archaeological group containing it; Bohak discusses the passage and the object class plus the Palestinian
+Nirim cache, and never touches Ctesiphon or Mesopotamian amulet cases. Recorded as a Gotcha so no future agent
+upgrades it on the strength of how good the evidence feels.
+
+**Five works have now been read across the two scholarly rounds** (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro
+2013, Naveh & Shaked 2nd ed., Bohak 2008/2011). All are cited with page numbers in the review JSON and §10 of the
+report.
+
+**Verification:** 194 tests pass; 42 pages build; the amulet card renders three source citations; 15 cards, 2
+contextual badges, 3 holds; `git diff --check` clean; approvals/claims/pairings untouched.
+
+**Still wanted, unchanged and now the whole remaining list:** a study of Iranian loanwords in the Bavli (five leads
+rest on unverified Middle Persian — kamar, zarda, sanvarta, puzmekei, gushpanka); anything on naphtha as a
+Mesopotamian lamp fuel (Shabbat 46a:7, the strongest lead, still has zero support — Iranica 403s); Gignoux & Gyselen
+1989 on women's Sasanian seals. **Eleven of the fifteen shortlisted leads still have no scholarly check at all** —
+the two rounds covered seals and amulets only.
+
+### 2026-08-03 — Met date repair, six pipeline fixes, v4 queue; the #1 collection gap turns out to have been a bug (Claude)
+
+Sam could not obtain the remaining books, so the scholarly pass closed at five works. Asked for next steps, I first
+tested the v3 review's central claim — "the binding constraint has moved to the object side" — by querying the local
+156k-object DB for the objects the review said were missing. **The most important one was there all along.**
+
+**The finding.** The Met's own API returns `objectBeginDate: 5, objectEndDate: 5` for "ca. 5th–6th century CE" — the
+ordinal encoded as a literal year. It gets "ca. 3rd–7th century CE" right (200–699), so the fault is per-record. Our
+`met._year()` faithfully read their numbers, so the error is theirs; the consequence was ours. **2,298 Met records
+were affected; 1,675 were repairable; 579 fall inside the Bavli's 224–651 window once corrected.** Among them: **four
+Met incantation bowls** — the object class the v3 review named as the single most important missing one (Abaye's
+מָנָא, Sanhedrin 67b:11), reported as "the bounded inventory contains none".
+
+**Six fixes, all TDD, each test written failing first (206 tests, was 194):**
+1. `met.resolve_years()` / `century_span()` — believe the display string when the museum's numerics are plainly the
+   ordinal. Conservative: never overwrites a plausible numeric range, never touches BCE.
+2. `_contains` now anchors BOTH ends with an optional plural suffix. Kills `stand`→"standing", `mat`→"matching",
+   `pen`→"Pendant".
+3. `_naming_part` — a museum title names the object before the first colon and describes its imagery after. Kills the
+   coin "Wearing Crown" and "holding sword" matches.
+4. `select_diverse` keys diversity on (title signature, **medium**) — recovers the three Brunner-catalogued Ctesiphon
+   sealstones the title-only key had discarded.
+5. `is_structural_segment` / `drop_structural_segments` — drops chapter colophons like הדרן עלך חלון.
+6. Findspot specificity: `iranian_plateau` at country-level only → −2, at a named findspot → −4. **`elsewhere` is
+   deliberately NOT softened** — doing so readmitted the AIC Varahran II drachm that AIC records as Greek. There is a
+   regression test for exactly that.
+
+**Database repaired in place.** 1,675 Met rows updated via `met.resolve_years`; backup at `data/objects.db.pre-date-repair`.
+A fresh `ingest --source met` would now produce the same values, so the repair is equivalent, not a divergence.
+
+**Result: inventory 716 → 1042 catalog groups; discovery v4 = 451 candidates, 39 Bavli-region objects, 0 `elsewhere`.**
+Both reviewed gaps closed: the three published Ctesiphon sealstones are in the seals family, and **two incantation
+bowls now pair with Sanhedrin 67b:11 and with the whole Shabbat 61a-b קמיע sugya at score 20 — the highest in the
+queue.**
+
+**⚠️ NEW PROBLEM, and the next decision.** Adding higher-scoring objects **evicted three already-reviewed pairings**
+under the `max_objects_per_hit=2` cap, tie-broken arbitrarily by `object.key`. 15 of 18 reviewed verdicts still
+resolve; three do not:
+- `met:322406 × Shabbat 43a:1` (bowl inverted over a lamp) — displaced by the two incantation bowls at equal score. An
+  incantation bowl is a *worse* fit for that ruling than a plain ceramic bowl, so this is a semantic loss, not a gain.
+  Root cause is the generic-term trap again: `bowl` matches "Incantation **bowl**", pulling magical objects into
+  table-vessels.
+- `met:322538 Ring seal × Shabbat 60a:3` — a **`contextual`** lead; its object left the queue entirely, outscored 16–11
+  by the Ctesiphon sealstones.
+- `met:322408 Amulet case × Shabbat 61a:16` — the project's **best-supported lead** (scholarly_support 3, Bohak +
+  Naveh & Shaked); displaced by the bowls at 20 vs 16.
+
+**Recommended fix, not yet built:** make reviewed pairings sticky — `pair_family` should accept a set of
+already-adjudicated candidate ids that bypass the fan-out cap. This project has now invalidated review work on every
+re-run (v1→v2→v3→v4); that is the structural cause and it is worth fixing before the next run. Secondarily, stop
+`bowl` claiming incantation bowls for table-vessels.
+
+**Verification:** 206 tests pass; 42 pages build; `git diff --check` clean; `approvals.json`, `claims.json`,
+`pairings.json` untouched. The review JSON still describes v3 and has NOT been re-pointed at v4 — do that only
+after deciding the stickiness question, or the three displaced verdicts will silently become unresolvable.
+
+**Do not redo:** the DB date diagnosis, the repair, the six fixes, or the v4 run.
+
+### 2026-08-03 — Sticky reviews, the delta reviewed, and the bowls land (Claude)
+
+Continuation of the same session at Sam's discretion. Three fixes, the v5/v6 re-runs, and adjudication of the
+130 new candidates.
+
+**Two more pipeline fixes, TDD (209 tests, was 206):**
+7. **Sticky reviewed pairings.** `pair_family(reviewed=...)` and `select_diverse(reviewed_keys=...)` sort adjudicated
+   pairings first, so the fan-out cap still bounds the queue but can no longer choose which reviewed pairing to throw
+   away. `cli._load_reviewed()` reads the review artifact back in. This is the structural fix for the failure that has
+   cost this project review work on **every** iteration — v4 alone silently evicted three verdicts including two of
+   the `contextual` leads. After the fix: **18/18, then 21/21, reviewed verdicts resolve.**
+8. **`ObjectFamily.exclude_terms`,** a config-level lever for the generic-term trap, which has now bitten six times.
+   Two uses: `table-vessels` excludes "incantation bowl" (so `bowl` stops pulling magical vessels into tableware, which
+   had displaced the plain Ctesiphon bowl from the ruling about inverting one over a lamp), and `amulets-ritual`
+   excludes "Mandaic".
+
+**The Mandaic exclusion is a curatorial decision, not a technical one.** Met 32.150.89 and 32.150.90 are both
+Ctesiphon incantation bowls of the same date; one is inscribed in **Mandaic**, one in **Aramaic**. Mandaic bowls are
+the product of the Mandaean religious community — a different religion with its own scripture and priesthood, treated
+as a separate corpus by Naveh & Shaked and by Shaked/Ford/Bhayro. Tie-breaking by object key had put the Mandaean bowl
+ahead of the Jewish Aramaic one for Shabbat 61a:16. **Never let Mandaean ritual material illustrate a rabbinic
+ruling.** The Mandaic bowl remains in the inventory as comparative evidence and is worth publishing later as an
+explicit comparison — but not as a pairing.
+
+**Delta reviewed: 130 new candidates → 4 shortlists, 126 rejects** (then +1 shortlist after the Mandaic fix).
+
+**The four new shortlists, and two of them close gaps this review itself had named:**
+- **Incantation bowl (Aramaic, Ctesiphon) × Sanhedrin 67b:11**, `contextual`. Abaye divides magic by whether the
+  practitioner insists on a particular מָנָא. The vessel the review said did not exist.
+- **Incantation bowl × Shabbat 61a:16**, `contextual`, scholarly_support 3. Shortlisted *alongside* the amulet case:
+  the case is the container of a written amulet, the bowl is a written amulet that calls itself qmyʼ.
+- **Stamp seal, glass, Brunner cat. 204 × Avodah Zarah 31a:10**, `contextual`. The re-pairing the earlier hold
+  specified; the ceramic 32.150.180 is now `reject`, superseded.
+- **Window roundel × Eruvin 76b:7**, `parallel`. 62 cm stucco closure from Ctesiphon against a rule fixing a window at
+  four handbreadths square — and it shows the shape the rule omits: a round screen, not a square one.
+- **Palette × Shabbat 109a:1** (פוך), `parallel`. Rabbi Yohanan on what kohl actually did to the eye. Same palette as
+  the kilor lead; the convergence is the point, though both speaker and object are non-Babylonian.
+
+**New lexical finding: `סרק` is a three-way homograph** — rouge, but also *barren* of a tree (אִילַן סְרָק, Bava
+Batra 27b:15, Bava Kamma 91b:20-21) and *combed* of flax (פִּשְׁתָּן סְרָק, Bekhorot 29b:11). Four of five sampled
+refs were the wrong sense. Mark review-only.
+
+**Generic terms still to remove from the config** (code cannot fix these — only config): bare `stand` from שולחן
+(matched a 42 cm lamp stand as a table), bare `clay` from טיט (matched a 1.8 cm clay *sealing* as mortar), `pin` from
+מחט (a needle has an eye; Shabbat 123a:12 turns on that).
+
+**Refined gap:** the weapons family finally has two real swords, but both are prestige objects (gold over wood; silver
+scabbard) recorded only to country-level "Iran". Rejected on register and provenance — the family still wants an
+ordinary weapon with a Mesopotamian findspot.
+
+**Coverage is now structurally honest.** `coverage` describes the **current queue only** and sums to 457. The 136
+verdicts on archived candidate ids are retained under `superseded_decisions` and every decision carries
+`in_current_queue`, so the count can never again silently mix work on a queue that no longer exists.
+
+**Verification:** 209 tests pass. `npm run build` → 42 pages. Site renders 20 question cards, 5 contextual badges,
+2 holds; **all 18 remote museum images return HTTP 200** (checked directly, since the browser pane reported one
+mid-load); no console errors; no horizontal overflow. `git diff --check` clean. `approvals.json`, `claims.json`,
+`pairings.json` untouched — nothing promoted.
+
+**Do not redo:** the sticky-review mechanism, the two exclude_terms decisions, the delta adjudication, or the
+`סרק` homograph measurement.
+
+**Next:** Sam's editorial decision on the 20. Then remove the three generic terms above and re-run — that is a small,
+well-specified change, and stickiness now means it will not cost the review work again.
+
+### 2026-08-03 — Generic terms purged; first re-run in project history that cost no review work (Claude)
+
+Sam asked for the three generic museum terms to be removed and discovery re-run.
+
+**Removed from `data/worlds/babylonian-talmud.json`** (backup: `.pre-generic-term-purge`), each with an inline note
+recording what it had matched:
+- bare **`stand`** from `שולחן` — had matched a 42 cm bronze lamp stand, a plain stand, and a ceramic bread stand as
+  *tables*;
+- bare **`clay`** from `טיט` — had matched a 1.8 cm clay **sealing** as building mortar;
+- **`pin`** from `מחט` — a pin has no eye, and Shabbat 123a:12 turns on exactly that.
+
+**Result: 457 → 438 candidates.** Five objects left families they never belonged to (both Pins out of tools-crafts,
+`Stand` and `Ceramic bread stand` out of furniture-household, `Sealing` out of architecture-building); one object,
+`Wall decoration with geometric design`, returned to architecture as a slot opened. **Zero new unreviewed candidates** —
+the seven re-appearing ids all already carried verdicts — so no re-adjudication was needed.
+
+**All 22 adjudicated verdicts survived. That is the first discovery re-run in this project's history that destroyed no
+review work**, and it is the sticky-review mechanism doing exactly what it was built for.
+
+Coverage is now **438/438 — 20 shortlisted · 2 held · 416 rejected**, 5 `contextual` / 15 `parallel` / 0 `direct`.
+Still one generic term standing, worth watching: `tool or implement` on `מחט`, a normalized type string that has not
+yet matched anything.
+
+**A process failure, and the guard built for it.** The session temp directory was cleared by a tmp cleaner partway
+through, taking the review-report generator with it while the report itself stayed in the repo. Nothing durable was
+lost — the review JSON, inventory, queue and archives are all in `data/worlds/` — but it exposed that the report's
+derived numbers had no link to their source. Added
+**`pipeline/tests/test_review_report_consistency.py`** (5 tests): every current candidate has exactly one verdict, the
+review and queue agree on which candidates exist, coverage totals sum to the queue, the report's headline matches the
+JSON, no `contextual`/`direct` lacks a citation, and only shortlisted candidates carry a link type. These would have
+caught both this drift and the earlier silent revert of a hand edit.
+
+**Verification:** 214 tests pass (was 209; 5 added). `npm run build` → 42 pages; site renders 20 cards, 5 contextual
+badges, 2 holds, ledger reading 438/20/2/416. `git diff --check` clean. `approvals.json`, `claims.json`,
+`pairings.json` untouched.
+
+**Do not redo:** the generic-term purge or the v7 run. **Do not** rebuild a report generator under /tmp.
+
+**Next:** Sam's editorial decision on the 20 shortlisted leads is the only thing outstanding. Everything the pipeline
+side can usefully do without new objects or new scholarship has now been done.
+
+### 2026-08-23 — Sam delegates ownership; CEO session: scholarship pass, editorial decisions, publication path, Bridge Path B (ox-alpha)
+
+Sam instructed this agent to act as project owner ("you own it… don't ask me questions"), for fun on his
+side but real on the agent's. Three hard lines were declared and held: no API keys in Sam's name, no
+deployment attempts, no evidence-label inflation.
+
+**Four parallel workstreams, file scopes partitioned to avoid conflicts:**
+
+1. **Open-access scholarship prospector** (research-only subagent). Read in full: **Ehsani-Chombeli
+   2025** (*Language Studies* 15(2)) — verifies גושפנקא = MP *gushpanqā*, signet ring; **Minov 2021**
+   (*Entangled Religions* 12) — corroborates from the Mesopotamian side that worn metal amulets are
+   literarily attested but archaeologically near-absent there; **Kossowska-Janik 2016** (*Ethnobiology
+   Letters* 7) — first OA treatment of Sasanian spindle whorls as a class; **Bivar** on the Dēn
+   iconography — women owned seals in their own names. Honest nulls: nothing OA connects Shabbat 46a:7
+   to naphtha-as-Babylonian-fuel; no OA full text of Gignoux & Gyselen 1989 or Shaked 1994
+   (*Irano-Judaica* III); kamar/zarda/sanvarta/puzmekei remain unverified. All six sources appended to
+   the relevant decisions in the review JSON with explicit limits recorded.
+2. **Editorial decisions** (made by this agent under delegation): **13 of 20 shortlisted leads APPROVED**
+   (5 contextual incl. both amulet leads at ss=3 and both seal leads; 8 parallel, all Ctesiphon objects),
+   7 retained as research questions (Fars-only objects, unestablished object functions, or blocked on
+   museum queries), 2 holds unchanged. Criteria and per-lead rationale:
+   `docs/decisions/2026-08-23-bavli-editorial-decisions.md`; machine record: `editorial_decision` fields
+   + `editorial` block in `data/worlds/babylonian-talmud-review.json`. Applied via a one-shot script kept
+   at `docs/decisions/2026-08-23_apply_editorial.py` for auditability.
+3. **Publication path built by a code subagent**: new `pipeline world-build` command +
+   `pipeline/src/pipeline/world_build.py`. Reads approvals ONLY from the review JSON's
+   `editorial_decision` fields (no duplicated list), rights gate first (reuses
+   `PublicationRightsError`), contextual-without-citation refuses (reuses `UnsupportedClaimError`),
+   deterministic output, offline mode. Compiled: `site/src/data/world-pairings.json`, 13 pairings,
+   byte-identical re-run. Site: new `ApprovedPairings.astro` section above the research questions;
+   research-question cards untouched and still labelled unapproved. Objects/Texts collection surfaces
+   deliberately NOT extended yet — that is a real IA decision, flagged not snuck in.
+4. **Bridge Path B built by a second code subagent**: OpenAlex client, OpenAlex→Unpaywall resolution,
+   gazetteer-vs-text prospecting (always emits `promoted: False`; promotion is human-only), JSONL
+   coverage log whose `verdict()` honestly recommends deleting Path B at ≥50 runs with <2% promotion.
+   First real smoke run: 0% promotion, recorded as such. Found that plan Task 7 had silently never
+   landed (handoff said "Path A CLI built" but scholarship clients did not exist).
+
+**Also:** site QA subagent fixed four accessibility defect classes (AA contrast on tiny text ×3,
+aria-label-on-div → role="group", layer-list chips → role=list/listitem, EvidenceBadge tooltip meaning
+now also sr-only text). Its one open find — Met 32.150.15's dead image URL — was investigated live this
+session: the Met object API is currently degraded to all-null fields (HTTP 200), so the replacement
+image could NOT be confirmed; documented in Pending actions rather than hand-patched.
+
+**Verification:** 264 pipeline tests pass (214 → 245 after Path B → 264 after world-build), each new
+test written failing first per the subagents' reports. `npm run build` produces 42 pages; generated HTML
+verified: 1 approved section, 13 cards, badge split exactly 5 contextual / 8 parallel matching the review
+JSON, 20 research-question cards unchanged. Inventory refresh re-ran clean (1042 groups). The editorial
+script ran twice due to a substring-matching bug caught by its own assertion (sources dedup-guarded).
+Browser visual QA NOT run (workflow requires explicit request). `approvals.json`, `claims.json`,
+`pairings.json` untouched. Nothing deployed.
+
+**Landmines:** Met API all-null degradation (new Gotcha); met:322405 intentionally appears in two
+approved pairings — do not dedupe; the approval list must never be duplicated outside the review JSON.
+
+**Do not redo:** the scholarship searches (nulls included), the editorial adjudication, the world-build
+compiler, Bridge Path B, or the inventory refresh.
+
+**Next:** deployment target choice (Sam); Objects/Texts collection integration for world pairings (IA
+decision); pursue §7 acquisition targets; Shaked 1994 + Gignoux & Gyselen 1989 PDFs are the top
+scholarly asks.
