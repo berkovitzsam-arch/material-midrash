@@ -1,4 +1,5 @@
 import { copyFor, validatePublishedObject } from './exhibitions.js';
+import { withBase } from './base.js';
 
 function slugify(value) {
   return String(value)
@@ -17,7 +18,7 @@ export function objectSlug(object) {
 }
 
 export function objectPath(object) {
-  return `/objects/${objectSlug(object)}/`;
+  return withBase(`/objects/${objectSlug(object)}/`);
 }
 
 export function textSlug(ref) {
@@ -25,7 +26,7 @@ export function textSlug(ref) {
 }
 
 export function textPath(ref) {
-  return `/texts/${textSlug(ref)}/`;
+  return withBase(`/texts/${textSlug(ref)}/`);
 }
 
 export function buildObjectRecords(data) {

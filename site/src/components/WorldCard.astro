@@ -1,8 +1,9 @@
 ---
+import { withBase } from '../lib/base.js';
 const { world, featured = false } = Astro.props;
 ---
 <article class:list={['world-card', { featured }]}>
-  <a class="world-card-link" href={`/worlds/${world.slug}/`} aria-label={`Enter ${world.title}`}>
+  <a class="world-card-link" href={withBase(`/worlds/${world.slug}/`)} aria-label={`Enter ${world.title}`}>
     <div class="world-card-topline">
       <span>World {world.order}</span>
       <span>{world.period}</span>

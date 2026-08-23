@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExhibitionCard from '../components/ExhibitionCard.astro';
 import WorldCard from '../components/WorldCard.astro';
@@ -12,13 +13,13 @@ import { worlds } from '../data/worlds.js';
       <h1>The physical worlds of Jewish texts.</h1>
       <p class="hero-deck">The Babylonian Talmud had bowls, coins, clothes, lamps, contracts, workshops, and streets. So did the Meiri. So did the Rambam. This museum begins there.</p>
       <div class="hero-actions">
-        <a class="primary-action" href="/worlds/">Enter the worlds <span aria-hidden="true">→</span></a>
-        <a class="quiet-action" href="/about/">How the research works</a>
+        <a class="primary-action" href={withBase("/worlds/")}>Enter the worlds <span aria-hidden="true">→</span></a>
+        <a class="quiet-action" href={withBase("/about/")}>How the research works</a>
       </div>
     </div>
     <div class="worlds-hero-index" role="group" aria-label="Featured textual worlds">
       {worlds.map((world) => (
-        <a href={`/worlds/${world.slug}/`}>
+        <a href={withBase(`/worlds/${world.slug}/`)}>
           <span class="worlds-hero-number">{world.order}</span>
           <div>
             <p>{world.place}</p>
@@ -44,7 +45,7 @@ import { worlds } from '../data/worlds.js';
   <section class="home-worlds">
     <header class="section-heading">
       <div><p class="eyebrow">Opening worlds</p><h2>Choose a corpus.</h2></div>
-      <a href="/worlds/">See the research collection <span aria-hidden="true">→</span></a>
+      <a href={withBase("/worlds/")}>See the research collection <span aria-hidden="true">→</span></a>
     </header>
     <div class="world-grid">
       {worlds.map((world, index) => <WorldCard world={world} featured={index === 0} />)}
@@ -67,7 +68,7 @@ import { worlds } from '../data/worlds.js';
   <section class="home-exhibitions object-studies-home">
     <header class="section-heading">
       <div><p class="eyebrow">From the earlier collection</p><h2>Object studies</h2></div>
-      <a href="/exhibitions/">Browse all object studies <span aria-hidden="true">→</span></a>
+      <a href={withBase("/exhibitions/")}>Browse all object studies <span aria-hidden="true">→</span></a>
     </header>
     <p class="section-note">These provisional pairings begin with a concept or passage. They remain useful close-looking exercises, but they are no longer the museum’s main organizing structure.</p>
     <div class="exhibition-grid">
@@ -79,6 +80,6 @@ import { worlds } from '../data/worlds.js';
     <p class="eyebrow">The cross-world index</p>
     <h2>Follow an object across texts and places.</h2>
     <p>As the worlds grow, the index will reveal how a lamp, a bowl, a garment, or a coin changes across centuries of Jewish writing.</p>
-    <a class="primary-action light" href="/explore/">Explore the current collection <span aria-hidden="true">→</span></a>
+    <a class="primary-action light" href={withBase("/explore/")}>Explore the current collection <span aria-hidden="true">→</span></a>
   </section>
 </BaseLayout>

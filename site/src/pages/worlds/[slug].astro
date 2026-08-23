@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorldResearchNotebook from '../../components/WorldResearchNotebook.astro';
 import { worlds } from '../../data/worlds.js';
@@ -112,7 +113,7 @@ const research = world.slug === 'babylonian-talmud' ? bavliResearch : null;
 
     <section class="world-next">
       <p class="eyebrow">Continue to another world</p>
-      <a href={`/worlds/${next.slug}/`}>
+      <a href={withBase(`/worlds/${next.slug}/`)}>
         <span>World {next.order}</span>
         <strong>{next.title}</strong>
         <span aria-hidden="true">→</span>

@@ -107,7 +107,32 @@ cd site && npm install && npm run build
 ```
 
 Set `SITE_URL` during a deployed build to emit canonical and absolute social
-metadata, for example `SITE_URL=https://example.com npm run build`.
+metadata. For a build served under a subpath, set `BASE_PATH` too, for example:
+
+```bash
+SITE_URL=https://USER.github.io/material-midrash \
+BASE_PATH=/material-midrash npm run build
+```
+
+## Deploying to GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the site automatically on
+every push to `main`. It computes `SITE_URL` and `BASE_PATH` from the repository
+name (empty base for a `<owner>.github.io` repository), enables Pages via the
+Actions token on first run, and deploys the built `site/dist`.
+
+One-time setup:
+
+```bash
+# create an empty repository named material-midrash on github.com, then:
+git remote add origin git@github.com:YOURUSERNAME/material-midrash.git
+git push -u origin main
+```
+
+Pages is enabled automatically by the first run of the deploy workflow; the site
+appears at `https://YOURUSERNAME.github.io/material-midrash/`. The weekly
+rebuild workflow (`weekly.yml`) refreshes the parashah data and its push re-triggers
+deployment.
 
 ## Licensing
 

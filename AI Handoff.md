@@ -74,7 +74,7 @@ venv.
 | Curation | **Provisional only — 10 pairings picked by Claude. Redo this.** |
 | Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
 | Bridge Path B | **Built and tested 2026-08-23**: OpenAlex client, OpenAlex→Unpaywall OA resolution (returns `None` for pre-DOI works by design), gazetteer-vs-text entity prospecting (always emits `promoted: False` — promotion is human-only), append-only JSONL coverage log with an honest `verdict()` that recommends deleting Path B at ≥50 runs with <2% promotion rate. CLI: `bridge prospect --ref` / `bridge report`. First real smoke run: 5 candidates for Bava Kamma 117a, all irrelevant — **0% promotion recorded honestly**. Gazetteer is a module constant in `prospect.py`, not `data/gazetteer.json`. |
-| Deployment | Not deployed. Private Sites publishing was attempted on 2026-08-01 but the workspace has Sites disabled. |
+| Deployment | **CI ready, awaiting first push.** `.github/workflows/deploy.yml` builds the site on every push to `main` (computing `SITE_URL`/`BASE_PATH` from the repo name) and deploys via GitHub Pages, enabling Pages itself on first run. The site is now **base-path-aware**: a `withBase()` helper (`site/src/lib/base.js`) prefixes every internal link and the og-image fallback; `astro.config.mjs` reads `SITE_URL` + `BASE_PATH`. Both build modes verified locally (root-relative unchanged; subpath build has 0 un-prefixed or broken internal anchors across all 42 pages). One-time setup is two commands in README; no gh CLI on this machine, so an agent cannot create the repo. |
 
 **Known-stale items: both fixed 2026-08-02 (Claude).** The review ledger now labels its 108 as the
 *first* queue, states the current queue's size/families/objects/Bavli-region count beside it as
@@ -1556,3 +1556,34 @@ compiler, Bridge Path B, or the inventory refresh.
 **Next:** deployment target choice (Sam); Objects/Texts collection integration for world pairings (IA
 decision); pursue §7 acquisition targets; Shaked 1994 + Gignoux & Gyselen 1989 PDFs are the top
 scholarly asks.
+
+### 2026-08-23 — GitHub Pages deployment wired; site made base-path-aware (ox-alpha)
+
+Continuation of the CEO session. Sam chose GitHub Pages as the deployment target and confirmed he
+has a GitHub account. No `gh` CLI exists on this machine, so the repo itself cannot be created by an
+agent — the workflow is fully built and Sam runs exactly two commands.
+
+**What changed:**
+- **Base-path awareness.** The site previously assumed root serving. Added `site/src/lib/base.js`
+  (`withBase()`, driven by `import.meta.env.BASE_URL`); applied it to the header nav, wordmark,
+  og-image fallback, all static hrefs on the homepage, all template-literal links in seven components/
+  pages, and centrally in `collection.js` (`objectPath`, `textPath`). `astro.config.mjs` now reads
+  `BASE_PATH` alongside `SITE_URL`.
+- **`.github/workflows/deploy.yml`** — on push to `main`: compute `https://<owner>.github.io/<repo>`
+  + `/repo` base from the event payload (empty base if the repo IS `<owner>.github.io`), build with
+  those env vars, `configure-pages@v5` with `enablement: true` (so no manual Pages toggle is needed),
+  upload + deploy artifacts. `weekly.yml`'s push of a refreshed pairings.json re-triggers it.
+
+**Verification:** plain build → 42 pages, root-relative links unchanged (`href="/worlds/"`). Subpath
+build with `SITE_URL=https://samtest.github.io/material-midrash BASE_PATH=/material-midrash` → canonical
+and og:image carry the subpath, every internal link and asset is prefixed, and an anchor-level link
+check across all 42 generated pages found 0 broken internal links. One real bug caught by the subpath
+build: a TypeScript annotation in `base.js` that esbuild rejects (fixed), and `objectPath`/`textPath`
+were initially missed until the dist grep exposed them — the check script is what proves coverage.
+Pipeline tests untouched: still 264 passing.
+
+**Do not redo:** the withBase refactor or the deploy workflow. If the deployed site shows unstyled
+content, suspect a future component adding a raw root-relative href — the README documents the
+convention.
+
+**Next:** Sam creates the empty repo and pushes (commands in README "Deploying to GitHub Pages").

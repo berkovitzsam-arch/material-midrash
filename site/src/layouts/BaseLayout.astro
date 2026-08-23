@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { withBase } from '../lib/base.js';
 
 const {
   title = 'Material Midrash',
@@ -10,7 +11,7 @@ const {
 
 const siteTitle = title === 'Material Midrash' ? title : `${title} · Material Midrash`;
 const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : null;
-const socialImage = Astro.site ? new URL('/og.png', Astro.site) : '/og.png';
+const socialImage = Astro.site ? new URL(withBase('/og.png'), Astro.site) : withBase('/og.png');
 ---
 <!doctype html>
 <html lang="en">
@@ -39,17 +40,17 @@ const socialImage = Astro.site ? new URL('/og.png', Astro.site) : '/og.png';
   <body class={pageClass}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Material Midrash home">
+      <a class="wordmark" href={withBase('/')} aria-label="Material Midrash home">
         <span>Material</span>
         <span class="wordmark-he" lang="he" dir="rtl">מדרש בחומר</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="/worlds/">Worlds</a>
-        <a href="/exhibitions/">Object studies</a>
-        <a href="/objects/">Objects</a>
-        <a href="/texts/">Texts</a>
-        <a href="/explore/">Explore</a>
-        <a href="/about/">Method</a>
+        <a href={withBase('/worlds/')}>Worlds</a>
+        <a href={withBase('/exhibitions/')}>Object studies</a>
+        <a href={withBase('/objects/')}>Objects</a>
+        <a href={withBase('/texts/')}>Texts</a>
+        <a href={withBase('/explore/')}>Explore</a>
+        <a href={withBase('/about/')}>Method</a>
       </nav>
     </header>
     <main id="main">

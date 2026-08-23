@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base.js';
 import EvidenceBadge from './EvidenceBadge.astro';
 import { copyFor, layerName } from '../lib/exhibitions.js';
 
@@ -7,13 +8,13 @@ const copy = copyFor(concept);
 const lead = concept.objects[0];
 ---
 <article class:list={['exhibition-card', { featured }]} data-collection-item data-kind="exhibitions" data-search={[concept.display_en, concept.display_he, ...concept.layers, ...concept.passages.map((p) => p.ref), ...concept.objects.map((o) => o.title)].join(' ').toLowerCase()}>
-  <a class="exhibition-card-image" href={`/exhibitions/${concept.slug}/`} aria-label={`Enter ${copy.title}`}>
+  <a class="exhibition-card-image" href={withBase(`/exhibitions/${concept.slug}/`)} aria-label={`Enter ${copy.title}`}>
     <img src={lead.image_url} alt="" loading="lazy" decoding="async" />
     <span class="exhibition-number">Object study {copy.number}</span>
   </a>
   <div class="exhibition-card-body">
     <p class="eyebrow">{copy.eyebrow}</p>
-    <h2><a href={`/exhibitions/${concept.slug}/`}>{copy.shortTitle}</a></h2>
+    <h2><a href={withBase(`/exhibitions/${concept.slug}/`)}>{copy.shortTitle}</a></h2>
     <p>{copy.deck}</p>
     <div class="card-meta">
       <EvidenceBadge type={lead.link_type} compact />

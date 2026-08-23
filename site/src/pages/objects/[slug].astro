@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EvidenceBadge from '../../components/EvidenceBadge.astro';
 import TextCard from '../../components/TextCard.astro';
@@ -49,7 +50,7 @@ const facts = [
       <header><p class="eyebrow">In Material Midrash</p><h2>Where this object leads</h2><p>The object appears only where a pairing has passed the project’s review gate.</p></header>
       <div class="record-exhibition-links">
         {object.exhibitions.map((exhibition) => (
-          <a href={`/exhibitions/${exhibition.slug}/`}>
+          <a href={withBase(`/exhibitions/${exhibition.slug}/`)}>
             <span>Exhibition {exhibition.copy.number}</span>
             <strong>{exhibition.copy.shortTitle}</strong>
             <span aria-hidden="true">→</span>

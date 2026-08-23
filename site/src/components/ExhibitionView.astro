@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EvidenceBadge from './EvidenceBadge.astro';
 import ObjectPlate from './ObjectPlate.astro';
@@ -97,7 +98,7 @@ const nextCopy = copyFor(next);
 
     <section class="exhibition-end">
       <p class="eyebrow">Continue through the object studies</p>
-      <a href={`/exhibitions/${next.slug}/`}>
+      <a href={withBase(`/exhibitions/${next.slug}/`)}>
         <span>Object study {nextCopy.number}</span>
         <strong>{nextCopy.shortTitle}</strong>
         <span aria-hidden="true">→</span>
