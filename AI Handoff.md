@@ -46,7 +46,7 @@ Read Gotchas before touching anything — several were paid for in wasted runs. 
 4. **Archive before overwriting anything in `data/worlds/`; none of it is in git.**
    A previous agent destroyed the v1 review JSON this way.
 
-Run tests with `.venv/bin/python -m pytest pipeline` from the repo root (264 passing).
+Run tests with `.venv/bin/python -m pytest pipeline` from the repo root (343 passing).
 The CLI additionally needs the package installed (`pip install -e ./pipeline` — done in
 `.venv`). The system Python on this machine has neither `pytest` nor `requests` — use the
 venv.
@@ -67,7 +67,7 @@ venv.
 | Material Midrash site | **Reimagined as a world-led research museum**: 42 static routes. The homepage and primary nav lead with textual worlds. The Bavli world is a populated **research notebook** that now leads with an **Approved pairings section (13 cards: 5 contextual, 8 parallel)** compiled from the review JSON by `pipeline world-build` into `site/src/data/world-pairings.json`, followed by 20 explicitly unapproved research questions and 2 collection gaps, plus the complete material-family ledger and object/corpus join. Meiri and Rambam remain prospectuses; the six earlier exhibitions remain secondary object studies alongside 10 object and 9 text records. |
 | World-first discovery | **v7, 2026-08-03.** 66 objects, **438 candidates**; 38 objects have a Bavli-region findspot, 0 `elsewhere`. Ten fixes in: Met ordinal-century date repair, prefix-anchored term matching, iconography-after-colon exclusion, (title+medium) diversity keying, colophon filter, findspot specificity, sticky reviewed pairings, config `exclude_terms`, and the **generic-term purge** (bare `stand`, `clay`, `pin`). Queue `babylonian-talmud-pilot.json`; report `-report.md`. v1-v6 archived alongside; config backup `babylonian-talmud.json.pre-generic-term-purge`. |
 | World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. **2026-08-23: sub-family refinement added** (`world_inventory.classify_subfamily`, table-driven) — 253 of 1042 groups now carry a `sub_family` (jewelry→ring/earring/bracelet/…, architecture→brick/window/pipe/stucco-relief/…); parent families and all place data byte-identical to before (verified by full diff against `-inventory-v2-pre-subfamily-archived.*`). Offline regen caveat below. |
-| Rambam world | **Census stood up 2026-08-23 (ox-alpha).** `data/worlds/rambam.json` validates clean; live `world-inventory` run produced **473 records → 449 catalog groups**, 445 image-ready, all public-domain. In-perimeter 140 = **all Egypt**, incl. **105 Met glass coin weights** recovered by title-proxy terms (Met leaves culture EMPTY on them) and Cleveland's 132 bone spindle whorls; Iranian inkwells/Qasr-i Abu Nasr correctly excluded. All 263 Cleveland groups score `unknown` place (culture-string-only geography — see Gotcha). Audit appended to `-inventory-report.md`. Lexemes are UNMEASURED PROPOSALS only; no discovery has run. |
+| Rambam world | **Census stood up 2026-08-23 (ox-alpha); place-evidence tier landed 2026-08-24.** `data/worlds/rambam.json` validates clean; live `world-inventory` run produced **473 records → 449 catalog groups**, 445 image-ready, all public-domain. Perimeter scope now labeled **`in_perimeter`** (140 = all Egypt, incl. **105 Met glass coin weights** recovered by title-proxy terms); **99 groups moved unknown→`culture_derived_place` weak tier (87 Egypt)** via dynastic culture strings, unknown 270→171; Iranian inkwells/Qasr-i Abu Nasr correctly excluded. Pre-change artifacts archived as `rambam-inventory-v1-pre-placetier-archived.{json,md}` (the archived report holds the full 2026-08-23 Editor's audit; the current report carries a 2026-08-24 addendum). Lexemes are MEASURED (see config notes); no discovery has run. |
 | Image-rights policy | **Tiered and build-enforced.** Public-domain, attribution, noncommercial, and research-only are distinct. The default site build is explicitly noncommercial; attributed images require a credit line and museum record URL; stricter commercial or public-domain-only builds reject incompatible approved images. British Museum image records use CC BY-NC-SA 4.0 + `© The Trustees of the British Museum`. |
 | Bavli review | **COMPLETE for the current queue: 438/438 adjudicated — 20 shortlisted · 2 held · 416 rejected.** 5 leads `contextual`, 15 `parallel`, 0 `direct`. Five works read with page-level citations (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro 2013, Naveh & Shaked, Bohak); a 2026-08-23 open-access pass added Ehsani-Chombeli 2025 (verifies גושפנקא), Minov 2021, Kossowska-Janik 2016 and Bivar. **EDITORIAL DECISION MADE 2026-08-23 under Sam's delegation: 13 approved** — recorded per-decision in the review JSON and narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
 | Corpus-side lexical inventory | **Built and measured.** 122 candidate Bavli terms searched across 11 families with the pipeline's own exact-search method, then classified by reading matched forms in context: 37 strong · 31 usable · 8 review-only · 3 relocate · 12 weak · 15 homograph rejects · 16 zero. A second run added 32 more terms (145 total) and **corrected two published findings** — games and images-sculpture were both reported empty and both have terms. Joined per-family to the object inventory. Outputs: `data/worlds/babylonian-talmud-lexical-inventory.json` and `-lexical-inventory-report.md`. **The measured lexemes are now wired into the world config and the discovery run.** |
@@ -414,10 +414,27 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   Studies* 15(2), open access, gushpanka entry read) verifies גושפנקא = Middle Persian *gushpanqā,
   signet ring. It covers Berakhot only — grep-confirmed absent for the other four words. Shaked 1994
   (*Irano-Judaica* III) remains unread and unobtainable; it is the likely home of the rest.
-- **Minov 2021 (*Entangled Religions* 12, open access) corroborates the Mesopotamian-form counter-fact**
+- **Minov (*Entangled Religions*, open access) corroborates the Mesopotamian-form counter-fact**
   — worn metal amulets in Babylonia are literarily attested but archaeologically near-absent — but never
   mentions Shabbat 61a-b. Cite it for the counter-fact only; it cannot upgrade any amulet lead past
-  `contextual`.
+  `contextual`. **Citation corrected 2026-08-24: it is vol. 13(3), 2022, DOI 10.46586/er.13.2022.9873
+  (was mis-cited as vol. 12, 2021).**
+- **Citation drift survived two read-in-full passes — re-fetch cited URLs before publishing.** The
+  defense pass (2026-08-24) found two defects no reading had caught: Minov's wrong year/volume, and the
+  CAIS "A Sassanian Iconography of the Dēn" essay being by **Gherardo Gnoli (1993), quoting Bivar** —
+  previously mis-cited to Bivar as author (datum unchanged; both now fixed in the review JSON).
+- **resources.metmuseum.org PDF endpoints serve an Incapsula bot-challenge to agents** (212-byte HTML
+  page with HTTP 200) — verified 2026-08-24 for the Brunner PDF; webfetch gets nothing. A 200 is not a
+  download; check bytes. Brunner concordance refs (cat. 204 = 32.150.194, cat. 224 = 25.80) stand from
+  earlier rendered-page reads and were NOT re-checkable in the defense pass.
+- **Met Ctesiphon pieces came via Berlin's partage half and may include German-first-season finds.**
+  Chaves Yates 2018 (Met Heilbrunn essay): "the divided finds are from both expeditions." Findspot
+  (Ctesiphon) unaffected, but "the Met's own 1931–32 expedition" phrasing should be read as the joint
+  campaign's division of finds. The essay is open access and now a cited source on eleven leads.
+- **Naphtha was not exclusively Babylonian** — Herodotus 6.119 attests naphtha wells in Persis. The
+  Shabbat 46a:7 assertion's "distinctively Babylonian fuel" framing mildly overstates; recorded as a
+  nuance in that lead's defense_review, approval untouched. Connan et al. 1999 (Phil Trans B, OA via
+  PMC1692448) documents Mesopotamian petroleum-seep exploitation but does not treat lamps or the passage.
 - **The v7-era review JSON carries an `editorial` block and per-decision `editorial_decision`
   fields added 2026-08-23.** The report-consistency tests were unaffected (they check decision-category
   counts), but any tooling that assumes every shortlisted lead is merely a research question is now
@@ -437,8 +454,9 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
   stucco reliefs 28, reliefs 45…). That is the honest gap list for choosing the next lexemes — do not
   invent generic terms like "bead" for a lexeme just to close it; the generic-term trap applies.
 - **The Met's Fatimid drawer has EMPTY culture fields — the Rambam config recovers it by title-proxy terms.** Measured 2026-08-23: Met records titled "Coin Weight" (107 in-band), its tiraz textiles (24), and its inkwells carry `culture: ''`. A pure culture-term perimeter silently excluded the dossier's single best object class. `search_historical_inventory` matches culture terms against LOWER(culture) **OR LOWER(title)**, so `rambam.json`'s culture_terms include specific object titles ("Coin Weight", "tiraz", "inkwell", "pen box", "pen case") as documented title proxies — noise-checked to add almost only uncultured Met records. Never widen this with generic words; the proxies work because they are exact titles.
-- **Cleveland's Egypt evidence lives ONLY inside culture strings, so all 263 Cleveland groups in the Rambam census score place `unknown`** (97 say "Egypt, Fatimid period, Caliphate of …" in culture). `assess_place` reads normalized place fields only — correctly, per the culture-is-not-findspot invariant — but the geography table therefore UNDER-counts the Egyptian core (~140 shown vs ~237 plausible). The honest fix is a new evidence tier scoring dated dynastic attributions, NOT matching culture strings as findspot.
-- **`assess_place` hardcodes the in-scope label `bavli_region` for every world.** In `rambam-inventory.json` it means "inside the Rambam perimeter (Egypt/Maghreb/al-Andalus)", not Babylonia. `_IRAN_TERMS`/`_ELSEWHERE_TERMS` are likewise Bavli-shaped constants (they still did useful exclusion work for Nishapur/Qasr-i Abu Nasr inkwells/jars). Read `place.evidence`, never the scope name alone; a per-world label is an open tooling fix.
+- **Cleveland's Egypt evidence lives ONLY inside culture strings — now scored as an explicit WEAK tier, not as findspot.** `culture_derived_place` (confidence low) landed 2026-08-24: fires only when every place field is empty, requires an explicit country word AND a recognized post-antique Islamic dynasty, exactly one country word; never Sasanian/ancient dynasties; never any world's perimeter scope. In the Rambam census 99 groups moved unknown→culture_derived_place (87 weak-Egypt, 8 Syria, 2 Spain, 2 Iraq); ~10 Egypt-saying groups honestly stay unknown ("Egypt, 10th century" has no dynasty; "Egypt or Syria" attributes nothing; "Modern forgery (?)" is not evidence). The tier scores 0 in discovery until deliberately calibrated.
+- **`assess_place` no longer hardcodes the in-perimeter label.** A world config may declare `in_perimeter_scope_label`; rambam.json declares `"in_perimeter"` (140 groups relabeled). Worlds declaring nothing keep `bavli_region`, and the Bavli inventory regenerated byte-identical after the refactor (test-pinned: `pipeline/tests/test_inventory_byte_stability.py`, which encodes the met:322960/met:327528 carry-forward). `world_discovery._scored_scope` maps a world's own label back onto the FINDSPOT_SCORES table so renamed perimeters don't silently score 0.
+- **The inventory report preamble still says "a Babylonian findspot" for every world.** The culture term is parameterized (`culture: Fatimid` renders for the Rambam), but the "Babylonian findspot" wording and the interpretation-boundary's "search the Bavli" phrase remain template-fixed because no config key or payload field can produce the Bavli's exact bytes ("the Bavli", "Babylonian") — changing them breaks byte-stability. Needs a per-world report short-name decision before fixing.
 - **Mishneh Torah corpus paths are verified — note `Sefer Nezikim`, not Nezikin.** All fourteen Sefer paths under `Halakhah/Mishneh Torah/Sefer …` plus `Responsa/Rishonim/Rambam/Iggerot HaRambam` were probed live through `pipeline.sefaria.search_corpus` on 2026-08-23 (bare-path filter pulls commentary apparatus; enumerate Sefarim instead). The Guide's Hebrew path remains unresolved (0-hit anomaly) and stays OUT of the filters and out of any Guide lexeme configuration.
 - **Museum web pages bot-block plain curl** (metmuseum.org 429, artic.edu 403 to curl -A Mozilla). Verify records via their open APIs (collectionapi.metmuseum.org, openaccess-api.clevelandart.org, api.artic.edu), which answer fine.
 
@@ -1825,3 +1843,54 @@ Extended autonomous run at Sam's instruction ("keep working"). Four waves; every
 **Open for next cycle:** wire sub-family reachability into a FUTURE discovery run only when new dated objects exist (brick still awaits its Humboldt date); build PGP adapter→prototype family when Sam rules on `documentary`; dynastic-attribution place tier for Cleveland; richer JSON-LD if record pages earn it; deployment remains two commands away.
 
 **Do not redo:** any of today's measurements, the carry-forward tooling, the wall-panel exclusion rationale, or the Meiri defer.
+
+### 2026-08-24 — Scholarship defense pass on all 13 approvals (ox-alpha, scholarship defender)
+
+Adversarial pre-deployment review of every approved pairing, both directions (counter-evidence AND
+missed support), open-access only. Scope held to: review JSON (append-only `defense_review` fields +
+source additions + 2 citation corrections), dated §10 paragraph in the review report,
+`docs/research/defense-pass-findings.md`, and this handoff. No code, no site, no decision changes.
+
+**Outcome: zero revocation recommendations; zero real counter-evidence.** All 13 leads' defense_review
+fields say found=supporting. Two citation defects found and fixed in place: Minov is vol. 13(3) 2022
+(was cited 12/2021); the CAIS Dēn essay is Gnoli 1993 quoting Bivar (was mis-cited to Bivar as author;
+datum unchanged). Shaked/Ford/Bhayro quotes re-verified verbatim against live archive.org text;
+Kossowska-Janik and Ehsani-Chombeli re-fetched live and match; all 12 Met objects re-verified live via
+API (no withdrawal/re-attribution). Four genuinely new verified sources added (Chaves Yates 2018 Ctesiphon
+essay ×11 leads; Met records for roundel O.1404 and lamp O.1528; Connan et al. 1999). Missed support for
+Eruvin 76b:7 — the Met itself calls the roundel a wheel-shaped window. Two honest nuances recorded, not
+revocations: naphtha attested in Persis too (Herodotus 6.119) vs "distinctively Babylonian fuel" framing;
+partage means some Met Ctesiphon pieces may be German-first-season finds (findspot unaffected).
+
+**Verification status:** everything above was fetched live this session except Bohak/Naveh & Shaked
+(print-supplied, not re-checkable online) and Brunner's concordance pages (Met PDF endpoint bot-blocks
+agents; refs stand from earlier rendered reads, flagged as such in the JSON). 333 pipeline tests pass
+after edits; report-consistency tests unaffected (no derived numbers touched). Backup:
+`babylonian-talmud-review-pre-defense-pass-archived.json`.
+
+**Do not redo:** the searches in defense-pass-findings.md (including the honest nulls: no OA source ties
+Shabbat 46a:7 to Babylonian-specific fuel; Gignoux & Gyselen 1989 still unobtainable), or the citation
+re-fetches. **Next agent:** if Sam rules on the two nuances, they are wording-level, not approval-level.
+
+### 2026-08-24 — Place-evidence tier, world-aware scope labels, report de-hardcoding (ox-alpha, data engineer)
+
+Landed the three defects/next-steps from the Rambam census audit. TDD throughout: every new test written and seen failing first.
+
+**1. World-aware scope labels.** `HistoricalWorld.place_scope_label` (new field, default `bavli_region`) loaded from an optional config key `in_perimeter_scope_label`. `assess_place`, `_representative`, and the payload sample-sort all use the world's label instead of the hardcoded string. `rambam.json` declares `"in_perimeter"` (also updated its boundary_of_claims tooling note, which described the old hardcode). `world_discovery._scored_scope` maps a world's own perimeter label back onto FINDSPOT_SCORES' canonical key, so a renamed perimeter can't silently score 0 in a future discovery run.
+
+**2. Dynastic-attribution evidence tier.** New `culture_derived_place` scope (confidence low) in `world_inventory._culture_derived_place`: fires ONLY when every normalized place field is empty; requires exactly one explicit country word (small gazetteer) AND a recognized post-antique Islamic dynasty (11-entry table: Fatimid→Cairo, Ayyubid→Egypt+Syria noted, Almohad/Almoravid→Maghreb, Abbasid→Baghdad, Mamluk/Tulunid/Ikhshidid→Egypt, Umayyad→Iberia+Syria noted, Zangid/Zengid→N. Mesopotamia/Syria). An "or" between countries blocks ("Egypt or Syria"); an "or" between caliph names does NOT ("Caliphate of al-Musta'li or al-Amir" derives — refinement made after measuring against real Cleveland strings). Sasanian/ancient dynasties are absent from the table and can never derive; recorded findspots always win; the tier never equals any world's perimeter scope and scores 0 in discovery until calibrated.
+
+**3. Report de-hardcoding.** `render_report` takes the culture term from `world['culture_terms'][0]`: Bavli renders "`culture: Sasanian`" (byte-identical), Rambam "`culture: Fatimid`". Known limit: the sentence's "Babylonian findspot" and interpretation-boundary's "the Bavli" remain template-fixed (no byte-preserving way to parameterize; see Gotcha).
+
+**Small:** documented (docstring only) that `cmd_world_discover` rewrites `site/src/data/world-pilots.json`.
+
+**Regeneration (both offline, exceptions carried forward):**
+- **Bavli: delta ZERO — byte-identical JSON and report** (regenerated with met:322960 rights-exclusion + met:327528 refresh-failure carried forward, generated_at pinned; verified by `diff` against archived copy AND pinned permanently by `pipeline/tests/test_inventory_byte_stability.py`). Archived pre-change copies: `-inventory-v3-pre-placetier-archived.{json,md}`.
+- **Rambam: 99 groups moved unknown→culture_derived_place** (87 weak-Egypt, 8 Syria, 2 Spain, 2 Iraq); unknown 270→171; all other scopes unchanged; 140 relabeled bavli_region→in_perimeter; group keys identical; the ONLY changed fields across all objects are place.scope/confidence/evidence (+ stats.place_scopes). The four refresh failures carried forward. Pre-change copies archived as `rambam-inventory-v1-pre-placetier-archived.{json,md}` — the archived report preserves the full 2026-08-23 Editor's audit verbatim (regen replaced the file); a dated addendum listing what closed was appended to the live report.
+- Note on the audit's "~97": that figure counted ALL empty-place Cleveland groups whose culture mentions Egypt; 87 of them carry country+dynasty and derive, 10 honestly stay unknown (no dynasty / ambiguous / forgery / pharaonic). Exact numbers above supersede the estimate.
+
+**Verification status:** 343 tests pass (was 333; 10 added, each failing first). Full suite green after every step. Bavli byte-stability verified twice (after initial impl and after the or-refinement). Rambam JSON diff audited field-by-field (only place.* + stats.place_scopes). NOT verified: any live API call (all regens offline by design); no site rebuild (site doesn't read these artifacts yet).
+
+**Untouched by me (pre-existing uncommitted edits seen in git status):** review JSON/report, sitemap.mjs, about.astro, global.css — from earlier sessions; do not mistake them for this work.
+
+**Do not redo:** the culture-string census that calibrated the rules (run before implementation), the or-refinement measurement, the archive/carry-forward dance. **Do not** add dynasties to the table casually — each entry must name where the dynasty ruled, and Sasanian stays out forever.

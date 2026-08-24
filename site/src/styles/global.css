@@ -222,6 +222,9 @@ h3 { font-size: 1.5rem; }
 .evidence-key dt { display: flex; align-items: center; gap: .7rem; }
 .evidence-key dd { margin: .4rem 0 0 1.25rem; color: var(--muted); }
 .source-note { padding-top: 6rem; padding-bottom: 8rem; color: var(--muted); max-width: 55rem; margin-left: max(0rem, calc((100vw - var(--max)) / 2)); }
+.status-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: .95rem; }
+.status-table th, .status-table td { text-align: left; vertical-align: top; padding: .9rem .5rem .9rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.status-table th { display: flex; align-items: center; gap: .7rem; white-space: nowrap; color: var(--ink); }
 
 .passage-links { display: inline-flex; align-items: center; gap: 1rem; }
 .passage-links a:last-child { color: var(--faint); font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; }

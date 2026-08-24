@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/base.js';
+---
+<BaseLayout
+  title="Not found"
+  description="This room doesn't exist. Material Midrash pairs Jewish texts with open-access museum objects through reviewed evidence."
+>
+  <meta name="robots" content="noindex" slot="head" />
+  <header class="page-intro">
+    <p class="eyebrow">Room not found</p>
+    <h1>This room doesn't exist.</h1>
+    <p>The address may have changed, or it may never have been built. Nothing here is hidden — the museum's open galleries are all reached from the doors below.</p>
+    <div class="hero-actions">
+      <a class="primary-action" href={withBase('/')}>Enter the museum</a>
+      <a class="text-action" href={withBase('/worlds/')}>Worlds</a>
+      <a class="text-action" href={withBase('/explore/')}>Explore</a>
+    </div>
+  </header>
+  <section class="source-note">
+    <p>If you followed a broken link into this room, the project would genuinely like to know — every public URL is meant to be stable.</p>
+  </section>
+</BaseLayout>

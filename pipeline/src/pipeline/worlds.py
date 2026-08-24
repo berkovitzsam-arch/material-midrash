@@ -53,6 +53,15 @@ class HistoricalWorld:
     corpus_filters: tuple[str, ...]
     families: tuple[ObjectFamily, ...]
     target_place_terms: tuple[str, ...] = ()
+    # Label assess_place gives records inside this world's target perimeter.
+    # Defaults to 'bavli_region' so every stored Bavli artifact stays valid;
+    # worlds that declare in_perimeter_scope_label in their config get their
+    # own label ('in_perimeter' for the Rambam). Read place.evidence rather
+    # than trusting the label's wording.
+    place_scope_label: str = "bavli_region"
+
+
+DEFAULT_PERIMETER_SCOPE_LABEL = "bavli_region"
 
 
 def load(path: Path | str) -> HistoricalWorld:
@@ -83,6 +92,9 @@ def load(path: Path | str) -> HistoricalWorld:
         corpus_filters=tuple(raw["corpus_filters"]),
         families=families,
         target_place_terms=tuple(raw.get("target_place_terms", ())),
+        place_scope_label=(
+            raw.get("in_perimeter_scope_label") or DEFAULT_PERIMETER_SCOPE_LABEL
+        ),
     )
 
 
@@ -98,6 +110,8 @@ def validate(world: HistoricalWorld) -> list[str]:
         problems.append("at least one corpus filter is required")
     if not world.families:
         problems.append("at least one object family is required")
+    if not world.place_scope_label.strip():
+        problems.append("place_scope_label must not be empty")
 
     family_slugs = [family.slug for family in world.families]
     if len(family_slugs) != len(set(family_slugs)):

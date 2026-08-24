@@ -16,13 +16,14 @@ This pass reversed the discovery direction. It harvested every museum record in 
 
 ## Geography is evidence, not culture
 
-`culture: Sasanian` defines the broad harvest but does not establish a Babylonian findspot. Only normalized museum place fields determine the scopes below.
+`culture: Fatimid` defines the broad harvest but does not establish a Babylonian findspot. Only normalized museum place fields determine the scopes below.
 
-- **bavli region:** 140
+- **culture derived place:** 99
 - **elsewhere:** 2
+- **in perimeter:** 140
 - **iranian plateau:** 29
 - **other recorded place:** 8
-- **unknown:** 270
+- **unknown:** 171
 
 ## Collection-derived material families
 
@@ -91,19 +92,19 @@ Sub-family refinement names objects within a family from museum metadata; 156 of
 - [Water Filter with Calligraphic Design](https://www.artic.edu/artworks/15999) — Fatimid dynasty (969–1171), 11th/12th century · Earthenware with pierced and incised decoration · Old Cairo
 - [Bifolium from the Andalusian Pink Qur'an](https://www.metmuseum.org/art/collection/search/751641) — ca. 13th century · Ink, gold, silver, and opaque watercolor on paper · Spain
 - [Bone Object](https://clevelandart.org/art/1962.147) — 700s - 900s · bone, incised · No findspot or place recorded
-- [Embroidered cotton tiraz](https://clevelandart.org/art/1974.188) — 991–1031 · plain weave: cotton; embroidery, chain and self-couching stitches: silk · No findspot or place recorded
+- [Embroidered cotton tiraz](https://clevelandart.org/art/1974.188) — 991–1031 · plain weave: cotton; embroidery, chain and self-couching stitches: silk · Culture-derived place (weak evidence; not a recorded findspot): "Iraq, Baghdad, Abbasid period, reign of al-Qadir 991–1031" — country Iraq; dynastic attribution: Abbasid (ruled from Baghdad)
 
 ### Images, sculpture, and decoration
 
-- [Column Base](https://clevelandart.org/art/2021.5) — c. 960–76 · Marble · No findspot or place recorded
+- [Column Base](https://clevelandart.org/art/2021.5) — c. 960–76 · Marble · Culture-derived place (weak evidence; not a recorded findspot): "Spain, Cordoba, Spanish Umayyad period (756–1031)" — country Spain; dynastic attribution: Umayyad (ruled both Iberia and Syria)
 - [Decorated Amphora with Ibex Head](https://clevelandart.org/art/1920.1997) — before 1920    this is common era, not BCE · marl clay ware · No findspot or place recorded
-- [Fragmentary roundel with eagle in gold ground](https://clevelandart.org/art/1946.258) — 1000s · linen, silk, and gold filé: plain weave with inwoven tapestry weave · No findspot or place recorded
-- [Column Capital](https://clevelandart.org/art/2021.4) — c. 960–76 · Marble · No findspot or place recorded
+- [Fragmentary roundel with eagle in gold ground](https://clevelandart.org/art/1946.258) — 1000s · linen, silk, and gold filé: plain weave with inwoven tapestry weave · Culture-derived place (weak evidence; not a recorded findspot): "Egypt, Fatimid period" — country Egypt; dynastic attribution: Fatimid (ruled from Cairo)
+- [Column Capital](https://clevelandart.org/art/2021.4) — c. 960–76 · Marble · Culture-derived place (weak evidence; not a recorded findspot): "Spain, Cordoba, Madinat al-Zahra, Spanish Umayyad period (756–1031)" — country Spain; dynastic attribution: Umayyad (ruled both Iberia and Syria)
 - [Figurine](https://clevelandart.org/art/1961.378) — 700s - 900s · bone, incised · No findspot or place recorded
 
 ### Jewelry and personal adornment
 
-- [Fragmentary Roundel, Ornament from a Large Cloth](https://clevelandart.org/art/1950.517) — 800s - 900s · tabby weave with inwoven tapestry ornament, linen and wool · No findspot or place recorded
+- [Fragmentary Roundel, Ornament from a Large Cloth](https://clevelandart.org/art/1950.517) — 800s - 900s · tabby weave with inwoven tapestry ornament, linen and wool · Culture-derived place (weak evidence; not a recorded findspot): "Egypt, Al-Bahnasá, Late Tulunid or Second Abbasid period, 9th - 10th century" — country Egypt; dynastic attribution: Tulunid (ruled from Egypt)
 - [Glass bracelet](https://www.metmuseum.org/art/collection/search/249577) — ca. 7th–15th century CE · Glass · No findspot or place recorded
 - [Pin](https://www.metmuseum.org/art/collection/search/322940) — ca. 9th–10th century CE · Bronze · Iran Qasr-i Abu Nasr
 - [Ring](https://clevelandart.org/art/1961.375) — 700s - 900s · bone · No findspot or place recorded
@@ -125,47 +126,14 @@ Sub-family refinement names objects within a family from museum metadata; 156 of
 ## Interpretation boundary
 
 These are museum inventory categories, not historical claims and not object–text pairings. The next discovery stage may search the Bavli for these newly exposed object types, but provenance, lexical sense, textual layer, and scholarly support still require review before publication.
-## Editor's audit
+## Editor's audit — 2026-08-24 addendum: the dynastic-attribution tier landed
 
-*Appended 2026-08-23 by ox-alpha after the live run. The generated census above is untouched; every claim below is checked against `rambam-inventory.json` and live museum APIs on this date.*
+*Appended 2026-08-24 by ox-alpha after an offline regeneration carrying the four documented refresh-failure exceptions (`met:448635`, `met:467447`, `met:468062`, `met:698574`) forward. The full 2026-08-23 audit (live run) is preserved verbatim in `rambam-inventory-report-v1-pre-placetier-archived.md`; pre-change JSON archived alongside.*
 
-**Run mode: LIVE.** 473 records harvested, 469 live-refreshed, 4 refresh failures (`met:448635`, `met:467447`, `met:468062`, `met:698574`), 0 rights removals. No `--offline` fallback was needed despite the Met's documented degradation this week — its API answered for all but those four records.
+Three of the four tooling gaps named above are now closed:
 
-### What the census actually is
+1. **Perimeter scope label is world-configured.** This config declares `in_perimeter_scope_label: "in_perimeter"`, so this file's 140 in-perimeter groups now read **in perimeter** instead of the misleading `bavli_region`. The Bavli declares nothing and keeps its label; its inventory regenerated **byte-identical** (test-pinned in `pipeline/tests/test_inventory_byte_stability.py`).
+2. **Dynastic-attribution evidence tier exists** (`culture_derived_place`, confidence low). Rules are conservative: fires only when every place field is empty, requires an explicit country word AND a recognized post-antique Islamic dynasty, exactly one country word, never Sasanian or ancient dynasties, and never any world's perimeter scope. Result here: **99 groups moved unknown → culture_derived_place — 87 weak-Egypt, 8 Syria, 2 Spain, 2 Iraq.** Of the audit's "97 Cleveland records saying Egypt", 87 derive; the other 10 honestly stay unknown ("Egypt, 10th century" has no dynasty; "Egypt or Syria" attributes nothing; "Modern forgery (?)" and pharaonic "Dynasty 12" are not evidence of Fatimid Egypt). Unknown drops 270 → 171.
+3. **Report preamble parameterized**: it now reads "`culture: Fatimid`" from this config rather than hardcoded "`culture: Sasanian`". (The sentence's "Babylonian findspot" wording remains template-fixed; changing it would break Bavli byte-stability until a per-world report name exists.)
 
-- **449 catalog groups**, all 473 source records at **public-domain tier** (Met/Cleveland/AIC only). **445/449 have a publishable noncommercial image.**
-- Place scopes (the report's table): bavli_region **140** (= *inside the Rambam perimeter* — see the scope-name caveat below) · iranian_plateau 29 · other_recorded_place 8 · elsewhere 2 · unknown 270.
-- **The in-perimeter 140 are 140/140 Egypt** (133 country-level "Egypt", 4 "Old Cairo", 2 Deir el-Ballas, 1 Tinnis). Zero Maghreb and zero al-Andalus objects exist in our three sources — that whole side of the world's geography currently rests on nothing local. Honest collection gap, not a harvest defect.
-- **105 of the 140 are Met glass coin weights** — the dossier's headline class, recovered by the config's title-proxy terms because the Met leaves `culture` empty on all of them. Without the proxies this census would have been 35 Egypt objects and mostly textiles.
-- **132 of the 263 Cleveland groups are incised-bone spindle whorls** — verified genuine (titles/object names/classification all read "Spindle Whorl"), i.e. a real Fatimid-era textile-industry assemblage, not a matcher artifact.
-
-### Surprise audit (culture strings vs findspots)
-
-The Bavli's "culture is not findspot" failure mode did not recur, but three related findings:
-
-1. **Iranian material entered via the `inkwell` title proxy and was correctly scoped OUT.** Nishapur/Kashan inkwells and pen boxes (8 groups) plus Qasr-i Abu Nasr jars/spoons/pins (18 groups) sit at iranian_plateau. One ambiguous record: `met:443174` Pen Box, "Northern Iraq or Western Iran" → counted iranian_plateau via 'iran'; arguably out-of-perimeter either way.
-2. **Iraqi tiraz (4 groups, incl. one naming Amir 'Abdullah ibn al-Hasan Pars) landed in other_recorded_place** — correct: Abbasid Iraq is not Maimonides' world, though these are exactly the comparative pieces for Fatimid tiraz style.
-3. **THE BIG ONE — all 263 Cleveland groups score `unknown` place.** Cleveland puts its Egypt evidence inside the culture string ("Egypt, Fatimid period, Caliphate of al-Mustansir, 1000s") and leaves every normalized place field empty. `assess_place` reads place fields only — correctly, per the culture-is-not-findspot invariant — so **97 Cleveland records whose own metadata says "Egypt, Fatimid period" are counted as no-place-recorded.** The geography table therefore UNDER-counts the Egyptian core by ~97 groups; true in-perimeter is plausibly ~237/449, not 140. Do not "fix" this by matching culture strings — fix it by scoring dated-and-cultured dynastic attributions as their own evidence tier (the document-side analog the dossier §4 already recommends).
-
-### Spot checks (5/5 pass, verified against live APIs 2026-08-23)
-
-| Group | Our census | Live museum API | Verdict |
-|---|---|---|---|
-| met:442875 Coin Weight | 1000–1099, Egypt, in-perimeter | "Coin Weight", 11th c., country: Egypt, public domain | ✓ |
-| cleveland:1929.932 Fragment of a Tiraz | 1058–1060, al-Mustansir | same dates, same caliphate string, CC0 | ✓ |
-| met:751641 Andalusian Pink Qur'an bifolium | other_recorded_place / Spain, 1175–1325 | ca. 13th c., Spain, public domain | ✓ |
-| met:452622 Inkwell | iranian_plateau / Kashan Iran, 1200–1299 | 13th c., Kashan, Iran | ✓ (exclusion correct) |
-| aic:61996 Bottle | other_recorded_place / Syria, 701–1000 | 8th–10th c., Syria, public domain | ✓ |
-
-Museum web pages bot-block plain curl (Met 429, AIC 403); verification ran through the same open APIs the pipeline ingests from, which is also where the census rows came from.
-
-### Tooling gaps found (reported, NOT hacked around)
-
-1. `assess_place` hardcodes the in-scope label **`bavli_region`** for any world. In this file it means "inside the Rambam perimeter." A generic label (e.g. `target_region`) or a per-world name would prevent misreadings downstream — especially if site components ever render scope names verbatim.
-2. `_IRAN_TERMS`/`_ELSEWHERE_TERMS` are Bavli-shaped constants; this world inherits them. They happened to do useful work here (excluding Qasr-i Abu Nasr and Nishapur), but "elsewhere" does not know about Anatolia, Yemen, or the Maghreb.
-3. No evidence tier exists for dynastic culture attribution as place evidence (finding 3 above) — the single highest-value inventory-side change for this world.
-4. The report template hardcodes "`culture: Sasanian`" in its geography preamble (visible above); harmless here, wrong-looking in any future non-Sasanian world.
-
-### Status boundary
-
-This census is museum-side research inventory only. Every lexeme in `data/worlds/rambam.json` is an unmeasured proposal; no Sefaria search has run against the Mishneh Torah filters beyond verifying that the fifteen corpus paths resolve; Geniza documents are not yet ingestable; nothing is paired, approved, or publishable.
+Still open: `_IRAN_TERMS`/`_ELSEWHERE_TERMS` remain Bavli-shaped constants. Note well: culture_derived_place does NOT join the in-perimeter count — read both scopes together (140 recorded + 99 culture-derived = the honest Egyptian core picture), and remember discovery scores the tier at 0 until deliberately calibrated.

@@ -1,28 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Method" description="How Material Midrash reconstructs textual worlds from Sefaria corpora and open-access museum collections without confusing resemblance with evidence.">
+<BaseLayout title="Method" description="How Material Midrash builds bounded historical worlds, inventories their surviving objects, tests corpus lexemes, and publishes only reviewed connections — labeling every unreviewed question as exactly that.">
   <header class="page-intro about-intro">
     <p class="eyebrow">The method</p>
     <h1>Objects do not illustrate texts. They rebuild their surroundings.</h1>
-    <p>Material Midrash organizes its research around textual worlds: a corpus joined to a time, a place, and the surviving things that made ordinary life possible there. Only after building that material field do we return to the texts to test possible connections.</p>
+    <p>Material Midrash is organized around textual worlds. Each world begins with a corpus joined to a time, a place, and a bounded inventory of the objects that survive from it — only then do we return to the texts and test whether any connection holds.</p>
   </header>
   <section class="method-grid">
-    <div><p class="eyebrow">01 · World</p><h2>Choose a coherent historical frame.</h2><p>A world begins with a corpus, geography, date range, languages, and explicit cautions about texts that travel across all four.</p></div>
-    <div><p class="eyebrow">02 · Museum field</p><h2>Inventory objects before choosing passages.</h2><p>Collections are searched by place, period, culture, material, and type. Images are shown only when their reuse rights and required credit are explicit; noncommercial images are gated to this project’s declared noncommercial build.</p></div>
-    <div><p class="eyebrow">03 · Corpus</p><h2>Return to the original language.</h2><p>Object names, uses, and actions become Hebrew, Aramaic, or Judeo-Arabic search vocabularies tested against the selected texts.</p></div>
-    <div><p class="eyebrow">04 · Judgment</p><h2>A human review gate is load-bearing.</h2><p>A keyword is a lead, not a finding. Every public pairing needs linguistic sense, historical fit, and a precise evidence label.</p></div>
+    <div><p class="eyebrow">01 · World</p><h2>Choose a coherent historical frame.</h2><p>A world fixes its corpus, geography, date range, languages, and explicit cautions up front — texts that travel across all four are flagged before any pairing exists.</p></div>
+    <div><p class="eyebrow">02 · Perimeter</p><h2>Inventory the objects before choosing passages.</h2><p>Collections are searched by place, period, culture, material, and type within that boundary. Where a record was made matters more than what it was called: findspot is scored above culture labels. Images appear only when reuse rights and required credit are explicit.</p></div>
+    <div><p class="eyebrow">03 · Corpus</p><h2>Turn object words into corpus lexemes.</h2><p>Object names, uses, and actions become Hebrew, Aramaic, or Judeo-Arabic search terms tested against the world's texts by exact match. Homographs that would silently corrupt results are identified and set aside rather than paired.</p></div>
+    <div><p class="eyebrow">04 · Review</p><h2>A human review gate is load-bearing.</h2><p>A keyword hit is a lead, not a finding. Every proposed connection needs linguistic sense, historical fit, and one of the evidence labels below — with the scholarship cited at the level the claim requires.</p></div>
+    <div><p class="eyebrow">05 · Decision</p><h2>An editorial decision closes each lead.</h2><p>Reviewed leads are approved, retained as research questions, held, or rejected. Approved pairings are compiled into the public pages through a build that re-checks image rights and required credits first — nothing renders without passing that gate.</p></div>
   </section>
   <section class="evidence-key">
-    <div><p class="eyebrow">How to read a connection</p><h2>Three labels, three different claims.</h2></div>
+    <div><p class="eyebrow">How to read a connection</p><h2>Every claim carries a label.</h2></div>
     <dl>
-      <div><dt><span class="evidence-dot"></span>Visual parallel</dt><dd>The object and text are placed together for comparison. Nobody has claimed a scholarly link.</dd></div>
-      <div><dt><span class="evidence-dot context"></span>Scholarly context</dt><dd>A named scholar connects the passage to this kind of object, material, place, or practice.</dd></div>
-      <div><dt><span class="evidence-dot direct"></span>Direct scholarly link</dt><dd>A named scholar discusses the passage and the specific object or object group.</dd></div>
+      <div><dt><span class="evidence-dot"></span>Visual parallel</dt><dd>The object and text are placed together for comparison. No scholar has claimed a link between them. Cited by passage reference and museum record alone.</dd></div>
+      <div><dt><span class="evidence-dot context"></span>Scholarly context</dt><dd>A named scholar connects the passage to this kind of object, material, place, or practice. Requires a page-level citation to that work.</dd></div>
+      <div><dt><span class="evidence-dot direct"></span>Direct scholarly link</dt><dd>A named scholar discusses the passage and the specific object, or a clearly defined group containing it. The rarest label; it requires citations covering both halves of the claim.</dd></div>
     </dl>
   </section>
-  <section class="source-note">
-    <p>Current collection partners represented in the curated museum include The Metropolitan Museum of Art, Cleveland Museum of Art, and Europeana. The underlying research pipeline also searches the Art Institute of Chicago and can ingest British Museum collection exports with their required noncommercial image attribution.</p>
+  <section class="source-note status-note">
+    <p class="eyebrow">The full ledger</p>
+    <p>Beyond the three public evidence labels, the project recognizes two internal states you may encounter on research pages:</p>
+    <table class="status-table">
+      <tbody>
+        <tr><th scope="row"><span class="evidence-dot"></span>Parallel</th><td>Side-by-side comparison only; no scholarly link claimed. Passage and object citations only.</td></tr>
+        <tr><th scope="row"><span class="evidence-dot context"></span>Contextual</th><td>A named scholar ties the passage to this type of thing. Page-level citation required.</td></tr>
+        <tr><th scope="row"><span class="evidence-dot direct"></span>Direct</th><td>A named scholar treats this passage and this specific object together. Both citations required; rarest.</td></tr>
+        <tr><th scope="row">Documentary</th><td>Evidence from documents themselves (the Cairo Geniza above all). A planned evidence class — not yet wired into the pipeline.</td></tr>
+        <tr><th scope="row">Research question / hold</th><td>An unreviewed lead. Published as a question, labelled as such, never counted as a pairing or collection record.</td></tr>
+      </tbody>
+    </table>
+    <p>This ordering is deliberate: unreviewed questions publish <em>as questions</em>. The research notebooks on each world's page show leads, gaps, and holds in their raw state — they are not curated pairings, and they never mix into Explore or the collection records. A documentary track, beginning with Geniza material, is the planned next evidence class; nothing from it is wired in yet.</p>
+    <p>Current collection partners represented in the public museum include The Metropolitan Museum of Art, Cleveland Museum of Art, and Europeana. The underlying research pipeline also searches the Art Institute of Chicago and can ingest British Museum collection exports with their required noncommercial image attribution.</p>
     <p>Material Midrash is a non-commercial project. Sefaria text licenses are shown with each passage.</p>
   </section>
 </BaseLayout>

@@ -416,9 +416,14 @@
           "supports": "This is the source that discusses THE SUGYA ITSELF, which no previously consulted work did. (1) p. 370: 'The Mishnah's ruling is that one may not carry an amulet outdoors on the Sabbath, \"unless it is (min ha-) mumḥe.\" This last expression may be translated either as \"unless it is made by an approved person,\" or as \"unless it is approved,\" and both meanings are analyzed in the talmudic discussions of this ruling.' That ambiguity is precisely what Shabbat 61a:14-16 and Rav Pappa's combinatorics at 61b:4-5 resolve. (2) p. 371: the rabbis' guideline is that 'an \"approved\" amulet is one that healed three times' - the baraita of this candidate - and the rabbis 'do not try to monopolize the production of amulets', deferring to professional physicians, so the question 'is not a religious question but a medical one'. (3) p. 372, connecting the ruling to the physical object: an approved amulet's 'contents, subversive as they might be, remained unknown, rolled up or folded and tucked neatly in a tube or a pouch', and there is 'no evidence in rabbinic literature for the unfolding or unrolling of a \"suspicious\" amulet to examine its contents'. (4) p. 373: rabbinic literature discusses 'different types of amulets (\"amulets of roots,\" \"amulets of herbs,\" \"amulets of writing\" ...)' and 'the different materials of their containers' - naming the written/herbal distinction this baraita draws. (5) p. 370: the rabbis treated amulets as 'a standard constituent of a person's daily garments', which is why the Shabbat-carrying question arises at all."
         },
         {
-          "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+          "citation": "Minov, Sergey. 2022. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 13(3), Article 9873. DOI 10.46586/er.13.2022.9873. Open access: er.ceres.rub.de. Read in full. [Citation corrected 2026-08-24: previously mis-cited as 2021, vol. 12.]",
           "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873",
           "supports": "Independent corroboration of the Mesopotamian-form counter-fact, from the Mesopotamian side: bowls comprise the majority of magical artefacts produced by Jews of Babylonia, while evidence for worn metal amulets there is 'primarily literary' (citing Bohak 2019). EXPLICIT LIMIT: Minov never mentions Shabbat 61a-b or min ha-mumḥe, so this source cannot upgrade the lead past contextual."
+        },
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
         }
       ],
       "unresolved": [
@@ -433,7 +438,17 @@
       "lexeme": "כשפים",
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Shaked/Ford/Bhayro quotes re-verified VERBATIM against the live archive.org text ('normally executed by a professional'; qmyʼ root 'binding an amulet to the arm'). Live Met API confirms Aramaic bowl, subregion Ctesiphon, Rogers Fund 1932. No counter-evidence located anywhere open.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -1079,9 +1094,14 @@
           "supports": "This is the source that discusses THE SUGYA ITSELF, which no previously consulted work did. (1) p. 370: 'The Mishnah's ruling is that one may not carry an amulet outdoors on the Sabbath, \"unless it is (min ha-) mumḥe.\" This last expression may be translated either as \"unless it is made by an approved person,\" or as \"unless it is approved,\" and both meanings are analyzed in the talmudic discussions of this ruling.' That ambiguity is precisely what Shabbat 61a:14-16 and Rav Pappa's combinatorics at 61b:4-5 resolve. (2) p. 371: the rabbis' guideline is that 'an \"approved\" amulet is one that healed three times' - the baraita of this candidate - and the rabbis 'do not try to monopolize the production of amulets', deferring to professional physicians, so the question 'is not a religious question but a medical one'. (3) p. 372, connecting the ruling to the physical object: an approved amulet's 'contents, subversive as they might be, remained unknown, rolled up or folded and tucked neatly in a tube or a pouch', and there is 'no evidence in rabbinic literature for the unfolding or unrolling of a \"suspicious\" amulet to examine its contents'. (4) p. 373: rabbinic literature discusses 'different types of amulets (\"amulets of roots,\" \"amulets of herbs,\" \"amulets of writing\" ...)' and 'the different materials of their containers' - naming the written/herbal distinction this baraita draws. (5) p. 370: the rabbis treated amulets as 'a standard constituent of a person's daily garments', which is why the Shabbat-carrying question arises at all."
         },
         {
-          "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+          "citation": "Minov, Sergey. 2022. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 13(3), Article 9873. DOI 10.46586/er.13.2022.9873. Open access: er.ceres.rub.de. Read in full. [Citation corrected 2026-08-24: previously mis-cited as 2021, vol. 12.]",
           "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873",
           "supports": "Independent corroboration of the Mesopotamian-form counter-fact, from the Mesopotamian side: bowls comprise the majority of magical artefacts produced by Jews of Babylonia, while evidence for worn metal amulets there is 'primarily literary' (citing Bohak 2019). EXPLICIT LIMIT: Minov never mentions Shabbat 61a-b or min ha-mumḥe, so this source cannot upgrade the lead past contextual."
+        },
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
         }
       ],
       "unresolved": [
@@ -1095,7 +1115,17 @@
       "lexeme": "קמיע",
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Same re-verifications as its sibling lead: SFB verbatim live; Met record live and unchanged. Minov's citation corrected (2022, vol. 13(3)). No counter-evidence found; nothing contradicts the bowl's Aramaic attribution or Ctesiphon provenance.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "shortlist",
@@ -1139,14 +1169,22 @@
           "supports": "That Babylonian Aramaic magical objects SELF-DESIGNATE with the same word the Bavli uses, and that the amulet was a written object produced by a professional. Read and quoted: 'The object on which the incantation is written, i.e. the bowl, is referred to internally, in the language of the incantations, in several ways. It is sometimes called qmyʼ \"amulet\", a word which seems etymologically derived from a root that denotes the practice of binding an amulet to the arm' (p. 8); and 'The spells on amulets or bowls were written individually according to need and in answer to a specific order placed by a client and normally executed by a professional' (p. 7)."
         },
         {
-          "citation": "Minov, Sergey. 2021. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 12, Article 9. Open access: er.ceres.rub.de. Read in full.",
+          "citation": "Minov, Sergey. 2022. 'Christians, Jews, and Magic in the Sasanian Realm: Between Confrontation and Cooperation.' Entangled Religions 13(3), Article 9873. DOI 10.46586/er.13.2022.9873. Open access: er.ceres.rub.de. Read in full. [Citation corrected 2026-08-24: previously mis-cited as 2021, vol. 12.]",
           "url": "https://er.ceres.rub.de/index.php/ER/article/view/9873",
           "supports": "Independent corroboration of the Mesopotamian-form counter-fact, from the Mesopotamian side: bowls comprise the majority of magical artefacts produced by Jews of Babylonia, while evidence for worn metal amulets there is 'primarily literary' (citing Bohak 2019). EXPLICIT LIMIT: Minov never mentions Shabbat 61a-b or min ha-mumḥe, so this source cannot upgrade the lead past contextual."
         }
       ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Bohak and Naveh & Shaked are print-supplied and not re-checkable online; their page references stand as previously read against the physical volumes. Minov citation corrected. Live API confirms case record unchanged. No counter-evidence located.",
+        "recommend": "none",
+        "new_sources": []
+      }
     },
     {
       "decision": "reject",
@@ -2448,7 +2486,18 @@
         "No scholarship was consulted on Sasanian window fittings or on domestic window dimensions at Ctesiphon.",
         "The handbreadth has no single agreed modern equivalent; the comparison above uses roughly 8 cm."
       ],
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        },
+        {
+          "citation": "The Metropolitan Museum of Art, collection record for Window roundel, 32.150.1 (objectID 322628). Live web record verified 2026-08-24.",
+          "url": "https://www.metmuseum.org/art/collection/search/322628",
+          "supports": "The Met itself identifies this object as a WHEEL-SHAPED WINDOW: found in pieces at Ma'aridh II ('it fell from a height'), decorated on one side, compared to round windows at contemporary Syrian monuments. Excavation Number O.1404. This is direct museum-side confirmation of the pairing's premise that the roundel is a window closure."
+        }
+      ],
       "candidate_id": "babylonian-talmud::architecture-building::met:322628::Eruvin 76b:7::חלון",
       "family": "architecture-building",
       "object_key": "met:322628",
@@ -2456,7 +2505,18 @@
       "lexeme": "חלון",
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "MISSED SUPPORT FOUND: the Met's own record identifies this roundel as a wheel-shaped WINDOW from Ma'aridh II (exc. O.1404), fallen from height; Yates describes stucco wheels as window fittings. The pairing's premise is now museum-documented. Parallel class unchanged; no scholarship on Eruvin 76b itself was found.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin",
+          "The Metropolitan Museum of Art, collection record for Window roundel, 32"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -6061,10 +6121,26 @@
       "object_key": "met:322780",
       "text_ref": "Shabbat 63b:6",
       "lexeme": "אצעדה",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Live API confirms bracelet 32.150.204, Ctesiphon/Rogers 1932; Yates lists it among jewelry from the Ma'aridh houses. Caveat recorded: partage sent Met pieces through Berlin's half, and the divided finds span both campaigns — findspot (Ctesiphon) unaffected, but 'the museum's own expedition' phrasing should be read as the joint campaign's division of finds.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -6614,7 +6690,7 @@
       "historical_analysis": "The strongest historical case in the queue. Naphtha is a distinctively MESOPOTAMIAN fuel - the bitumen and naphtha seeps of southern Iraq - so Rav Yehuda's distinction is a fact about lamps in Babylonia specifically, not a generic Sasanian one. The speakers are Pumbeditan (Rav Yehuda, Rabba, Rav Yosef), and the lamp was excavated at Ctesiphon in Mesopotamia by the Met's own 1931-32 expedition. Text and object share region, period and material culture.",
       "reason": "The best candidate the reversed method has produced. It is also a direct vindication of the adjacency fix: Shabbat 46a:7 sits one segment past a retrieved hit and was invisible to the previous two discovery runs. Kept at parallel only because no scholarship was consulted this session - the naphtha-fuel point is very likely to be supportable at contextual level by someone who reads the literature on Mesopotamian bitumen.",
       "suggested_link_type": "parallel",
-      "suggested_assertion": "Rav Yehuda distinguishes an oil lamp from a naphtha lamp: the naphtha one may not be carried on Shabbat because it stinks and therefore serves no purpose but light. Naphtha is a Mesopotamian fuel, from the bitumen seeps of southern Iraq, so this is a distinction about lamps in Babylonia rather than in the Sasanian world at large. This ceramic lamp was excavated at Ctesiphon. Which fuel it burned is not recorded, and nothing links it to a Jewish household.",
+      "suggested_assertion": "Rav Yehuda distinguishes an oil lamp from a naphtha lamp: the naphtha one may not be carried on Shabbat because it stinks and therefore serves no purpose but light. Naphtha is attested as a Mesopotamian fuel - the bitumen seeps of southern Iraq were famous in antiquity, though Herodotus (6.119) notes seeps in Persia too - so Rav Yehuda's distinction belongs to the fuel economy of the Talmud's own region. This ceramic lamp was excavated at Ctesiphon. Which fuel it burned is not recorded, and nothing links it to a Jewish household.",
       "unresolved": [
         "Whether any residue or fuel analysis has been done on Ctesiphon lamps that could show naphtha use. Not investigated this session.",
         "No scholarship was consulted on naphtha as a lamp fuel in Sasanian Mesopotamia; this is the single most promising avenue for upgrading a candidate in this queue to contextual."
@@ -6624,10 +6700,38 @@
       "object_key": "met:322742",
       "text_ref": "Shabbat 46a:7",
       "lexeme": "שרגא",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Connan, Jacques, et al. 1999. 'Use and trade of bitumen in antiquity and prehistory: molecular archaeology reveals secrets of past civilizations.' Philosophical Transactions of the Royal Society B 354: 33-50. Open access via PubMed Central (PMC1692448). Abstract and open excerpts consulted; full text not read line-by-line this pass.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1692448/",
+          "supports": "That natural petroleum/bitumen deposits and seeps are widespread in the Middle East and were exploited in Mesopotamia from remote antiquity (Hit in Iraq is a named source). LIMIT: it does not discuss lamps, naphtha as lamp fuel, or any Talmudic passage; it supports only the background antiquity of Mesopotamian petroleum exploitation."
+        },
+        {
+          "citation": "The Metropolitan Museum of Art, collection record for Lamp, 32.150.163 (objectID 322742). Live API + web record verified 2026-08-24.",
+          "url": "https://www.metmuseum.org/art/collection/search/322742",
+          "supports": "That this specific lamp was excavated from a house at Ma'aridh II in the Ctesiphon area (Excavation Number O.1528), with a very similar example from Taq-i Kisra (32.150.170). Sharpens 'Ctesiphon' to a named excavated house."
+        },
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Counter-NUANCE, not counter-evidence: naphtha seeps are attested in Persia too (Herodotus 6.119), so 'distinctively Babylonian fuel' mildly overstates; Hit-on-Euphrates remains the classic Babylonian source. Connan et al. 1999 (OA) documents Mesopotamian petroleum exploitation but does not treat lamps or this passage. Lamp confirmed excavated at Ma'aridh II house (O.1528). Fuel question stays open; approval untouched.",
+        "recommend": "none",
+        "new_sources": [
+          "Connan, Jacques, et al",
+          "The Metropolitan Museum of Art, collection record for Lamp, 32",
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -10000,7 +10104,15 @@
       "lexeme": "חותם",
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Azarpay p. 26 quote independently corroborated by near-verbatim reuse in secondary literature; the escholarship copy is live but agent-blocked this pass. Brunner concordance (cat. 204 = 32.150.194) previously verified against rendered scan pages; the PDF endpoint now bot-blocks agents, so NOT independently re-checked today — no counter-evidence surfaced anywhere else.",
+        "recommend": "none",
+        "new_sources": []
+      }
     },
     {
       "decision": "reject",
@@ -10559,14 +10671,22 @@
           "supports": "Verifies the Middle Persian identification behind this family: MP/Parthian *gushpanqā, from *anguštpānak ('finger-ring finger'), meaning signet ring, a word of official/legal weight, with the Aramaic final -ק for MP -g, citing occurrences at Berakhot 6a, Gittin 57a, 58a and Shabbat 66b. This is a published scholarly verification of the loanword itself; it does not discuss Shabbat 60a or seals as material evidence, so it does not by itself raise scholarly_support above 2."
         },
         {
-          "citation": "Bivar, A. D. H. 'A Sassanian Iconography of the Dēn.' CAIS archive (cais-soas.com), open access reprint. Read in full.",
+          "citation": "Gnoli, Gherardo. 1993. 'A Sassanian Iconography of the Dēn.' CAIS archive (cais-soas.com) open-access reprint of the 1993 article. Read in full. [Attribution corrected 2026-08-24: the essay is GNOLI's, quoting Bivar's British Museum catalogue; it was previously mis-cited to Bivar as author.]",
           "url": "https://www.cais-soas.com/CAIS/Art/iconography_den.htm",
-          "supports": "Partial open-access substitute for the unread Gignoux & Gyselen 1989: observes that the standing-female-with-flower seal motif appears on seals owned by BOTH men and women, distinguishing those from seals bearing female names owned by women. A quotable datum that women owned and used seals in their own names - consistent with the counterpoint already recorded against Rava's gendered split."
+          "supports": "Gnoli quotes Bivar's observation (BM Catalogue, p. 25) that of seals showing the standing-female-with-flower motif, at least two bear female owners' names, and adds that the motif appears on seals belonging to both men and women. Partial open-access substitute for the unread Gignoux & Gyselen 1989: observes that the standing-female-with-flower seal motif appears on seals owned by BOTH men and women, distinguishing those from seals bearing female names owned by women. A quotable datum that women owned and used seals in their own names - consistent with the counterpoint already recorded against Rava's gendered split."
         }
       ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "ATTRIBUTION CORRECTED: the CAIS Dēn essay is Gherardo Gnoli's (1993), quoting Bivar's BM catalogue (p. 25: two seals of this motif owned by women) — previously mis-cited to Bivar as author. The datum stands and still counters Rava's gendered split. Brunner cat. 224 (= 25.80) not re-checkable openly this pass (scanned PDF bot-blocked).",
+        "recommend": "none",
+        "new_sources": []
+      }
     },
     {
       "decision": "reject",
@@ -10840,10 +10960,26 @@
       "object_key": "met:322676",
       "text_ref": "Avodah Zarah 65a:9",
       "lexeme": "חבית",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Live API confirms jar 32.150.49, subregion Ctesiphon, Rogers Fund 1932. No scholarship either way found beyond the new open documentation of the excavation/partage chain. No counter-evidence.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -11517,10 +11653,26 @@
       "object_key": "met:322402",
       "text_ref": "Chullin 107a:9",
       "lexeme": "כוזא",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Live API confirms jug 32.150.87, subregion Ctesiphon, Rogers Fund 1932. Provenance chain now openly documented. No counter-evidence; no passage-specific scholarship found.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -11810,10 +11962,26 @@
       "object_key": "met:322716",
       "text_ref": "Shabbat 78b:1",
       "lexeme": "צלוחית",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Live API confirms bottle 32.150.111, subregion Ctesiphon, Rogers Fund 1932. Provenance chain now openly documented. No counter-evidence; no OA source on pilyoton or Sasanian perfume flasks located.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -12583,10 +12751,26 @@
       "object_key": "met:322406",
       "text_ref": "Shabbat 43a:1",
       "lexeme": "קערה",
-      "sources": [],
+      "sources": [
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
+        }
+      ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Live API confirms bowl 32.150.91, subregion Ctesiphon, Rogers Fund 1932. Dimension-based fit (14.6 cm rim over the 10.6 cm Ma'aridh lamp) stands. No counter-evidence; no OA source on Sasanian domestic fire safety located.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",
@@ -13279,11 +13463,26 @@
           "citation": "Kossowska-Janik, D. 2016. 'Cotton and Wool: Textile Economy in the Serakhs Oasis during the Late Sasanian Period, the Case of Spindle Whorls from Gurukly Depe (Turkmenistan).' Ethnobiology Letters 7. Open access. Read in full.",
           "url": "https://ojs.ethnobiology.org/index.php/ebl/article/view/682",
           "supports": "The first real open-access scholarly treatment of Sasanian spindle whorls AS A CLASS: 102 Late-Sasanian whorls with weight analysis arguing cotton spinning. LIMIT: Turkmenistan (Serakhs oasis), not Mesopotamia, so it supports the object class and its gendered domestic economy, not the Babylonian setting specifically."
+        },
+        {
+          "citation": "Chaves Yates, Caitlin. 2018. 'The Metropolitan Museum's Excavations at Ctesiphon.' Heilbrunn Timeline of Art History. New York: The Metropolitan Museum of Art. Open access: metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon. Read in full.",
+          "url": "https://www.metmuseum.org/essays/the-metropolitan-museums-excavations-at-ctesiphon",
+          "supports": "Documents the provenance chain behind every Ctesiphon object in these approvals: Second Ctesiphon Expedition Nov 4 1931 - Feb 15 1932, joint with the Staatliche Museen, Berlin; finds divided by partage via Berlin, from whose half Dimand selected 466 objects for the Met; the divided material includes finds from BOTH expeditions (1928-29 German, 1931-32 joint). Also states that the large stucco wheels were used as windows to admit air and filtered light."
         }
       ],
       "in_current_queue": true,
       "editorial_decision": "approved",
-      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+      "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)",
+      "defense_review": {
+        "date": "2026-08-24",
+        "checked_by": "ox-alpha (scholarship-defender pass)",
+        "found": "supporting",
+        "note": "Kossowska-Janik 2016 re-fetched live: claims match the citation exactly (102 Late-Sasanian whorls, cotton-spinning proposal, Turkmenistan limit correctly stated). Whorl-vs-bead uncertainty already recorded in unresolved. Live API confirms whorl 32.150.207, Ctesiphon, Rogers Fund 1932. No counter-evidence.",
+        "recommend": "none",
+        "new_sources": [
+          "Chaves Yates, Caitlin"
+        ]
+      }
     },
     {
       "decision": "reject",

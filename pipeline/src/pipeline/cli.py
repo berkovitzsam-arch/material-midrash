@@ -252,6 +252,12 @@ def _load_reviewed(world_slug: str) -> tuple[frozenset, frozenset]:
 
 
 def cmd_world_discover(args) -> int:
+    """Run a world's discovery queue.
+
+    Known side effect (documented, deliberate): a run rewrites
+    site/src/data/world-pilots.json for the world it processes. Do not treat
+    that file as review output; the review JSON is the record of record.
+    """
     world_path = Path(args.world)
     if not world_path.is_absolute():
         world_path = REPO_ROOT / world_path

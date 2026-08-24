@@ -10,6 +10,11 @@
 // nothing. Documented choice: skip, not empty-with-comment.
 //
 // Also appends a "Sitemap:" line to dist/robots.txt when one is emitted.
+//
+// The 404 page (dist/404.html) is deliberately NOT listed: it carries
+// <meta name="robots" content="noindex"> and sitemap convention excludes error
+// pages. This walk only picks up */index.html, which already skips it — keep it
+// that way if the walk ever changes.
 import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';

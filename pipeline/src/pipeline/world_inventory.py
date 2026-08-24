@@ -335,6 +335,79 @@ def canonical_object_type(obj: MuseumObject) -> str:
 _SPECIFIC_PLACE_FIELDS = ("city", "subregion", "locale", "locus", "excavation")
 
 
+# --- Dynastic-attribution evidence (the weakest place tier) -----------------
+#
+# Cleveland records Egypt provenance ONLY inside culture strings ("Egypt,
+# Fatimid period, Caliphate of al-Mustansir") with every geography field empty,
+# so those records scored `unknown` despite carrying real period-place
+# evidence. The rules are deliberately conservative, because the standing
+# invariant is that CULTURE IS NOT A FINDSPOT (`culture: Sasanian` must never
+# imply Mesopotamia):
+#   * fires ONLY when no normalized place field exists at all - a recorded
+#     findspot always wins;
+#   * requires an explicit country word AND a recognized post-antique Islamic
+#     dynasty from the table below;
+#   * exactly one country word must occur - "Egypt or Syria" attributes
+#     nothing - but an "or" between caliph names or periods ("Caliphate of
+#     al-Musta'li or al-Amir") does not block, because the country is stated
+#     once and unambiguously;
+#   * Sasanian and other pre-Islamic/ancient dynasties are NOT in the table and
+#     can never derive a place;
+#   * the result is its own scope (`culture_derived_place`, confidence low) -
+#     it is never any world's perimeter scope and scores 0 in discovery until
+#     deliberately calibrated there.
+
+_COUNTRY_TERMS = (
+    ("egypt", "Egypt"),
+    ("syria", "Syria"),
+    ("iraq", "Iraq"),
+    ("iran", "Iran"),
+    ("spain", "Spain"),
+    ("morocco", "Morocco"),
+    ("tunisia", "Tunisia"),
+    ("yemen", "Yemen"),
+)
+
+_DYNASTY_NOTES = (
+    ("fatimid", "Fatimid (ruled from Cairo)"),
+    ("ayyubid", "Ayyubid (ruled both Egypt and Syria)"),
+    ("tulunid", "Tulunid (ruled from Egypt)"),
+    ("ikhshidid", "Ikhshidid (ruled from Egypt)"),
+    ("mamluk", "Mamluk (ruled from Cairo)"),
+    ("abbasid", "Abbasid (ruled from Baghdad)"),
+    ("umayyad", "Umayyad (ruled both Iberia and Syria)"),
+    ("almohad", "Almohad (Maghreb)"),
+    ("almoravid", "Almoravid (Maghreb)"),
+    ("zangid", "Zangid (northern Mesopotamia/Syria)"),
+    ("zengid", "Zengid (northern Mesopotamia/Syria)"),
+)
+
+
+def _culture_derived_place(obj: MuseumObject) -> PlaceAssessment | None:
+    """Derive a WEAK place from 'Country, Dynasty period' culture strings."""
+    culture = _normal(obj.culture)
+    if not culture:
+        return None
+    country_hits = [
+        label for token, label in _COUNTRY_TERMS if _contains_term(culture, token)
+    ]
+    if len(country_hits) != 1:  # "Egypt or Syria" attributes nothing
+        return None
+    country = country_hits[0]
+    dynasty = next(
+        (note for token, note in _DYNASTY_NOTES if _contains_term(culture, token)),
+        None,
+    )
+    if not dynasty:
+        return None
+    return PlaceAssessment(
+        "culture_derived_place",
+        "low",
+        f'Culture-derived place (weak evidence; not a recorded findspot): '
+        f'"{obj.culture}" — country {country}; dynastic attribution: {dynasty}',
+    )
+
+
 def _specificity(obj: MuseumObject, matched_terms: list[str]) -> str:
     for field in _SPECIFIC_PLACE_FIELDS:
         value = _normal(getattr(obj, field, ""))
@@ -346,6 +419,9 @@ def _specificity(obj: MuseumObject, matched_terms: list[str]) -> str:
 def assess_place(world: HistoricalWorld, obj: MuseumObject) -> PlaceAssessment:
     blob = _normal(obj.place_blob)
     if not blob:
+        derived = _culture_derived_place(obj)
+        if derived is not None:
+            return derived
         return PlaceAssessment("unknown", "none", "No findspot or place recorded")
     target_hits = [term for term in world.target_place_terms if _contains_term(blob, term)]
     iran_hits = [term for term in _IRAN_TERMS if _contains_term(blob, term)]
@@ -359,7 +435,7 @@ def assess_place(world: HistoricalWorld, obj: MuseumObject) -> PlaceAssessment:
             or _contains_term(_normal(obj.locale), term)
             for term in world.target_place_terms
         ) else "medium"
-        return PlaceAssessment("bavli_region", confidence, obj.place_blob)
+        return PlaceAssessment(world.place_scope_label, confidence, obj.place_blob)
     if iran_hits:
         return PlaceAssessment(
             "iranian_plateau", _specificity(obj, iran_hits), obj.place_blob
@@ -420,7 +496,7 @@ def enrich_inventory(
 
 def _representative(group: list[MuseumObject], world: HistoricalWorld) -> MuseumObject:
     return sorted(group, key=lambda obj: (
-        assess_place(world, obj).scope != "bavli_region",
+        assess_place(world, obj).scope != world.place_scope_label,
         bool(_FRAGMENT_TERMS.search(obj.title or "")),
         bool(re.search(r"\.[a-z]$", (obj.page_url or "").rstrip("/"), re.I)),
         not bool(obj.image_url),
@@ -523,7 +599,7 @@ def build_payload(
             continue
         samples = [item for item in payload_objects if item["family"] == family.slug]
         samples.sort(key=lambda item: (
-            item["place"]["scope"] != "bavli_region",
+            item["place"]["scope"] != world.place_scope_label,
             item["is_fragment"],
             not bool(item["image_url"]),
             item["title"].casefold(),
@@ -639,7 +715,8 @@ def render_report(payload: dict) -> str:
         "",
         "## Geography is evidence, not culture",
         "",
-        "`culture: Sasanian` defines the broad harvest but does not establish a Babylonian findspot. "
+        f"`culture: {world['culture_terms'][0]}` defines the broad harvest but does not "
+        "establish a Babylonian findspot. "
         "Only normalized museum place fields determine the scopes below.",
         "",
     ]

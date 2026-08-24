@@ -255,6 +255,19 @@ def findspot_score(scope: str, confidence: str) -> int:
     return FINDSPOT_SCORES.get((scope, None), 0)
 
 
+def _scored_scope(world: HistoricalWorld, scope: str) -> str:
+    """Map a world's own perimeter label onto the scoring table's canonical key.
+
+    A world may rename its in-perimeter scope ('in_perimeter' for the Rambam);
+    without this mapping every such object would silently score 0. Scopes
+    outside the table - including 'culture_derived_place', the weak
+    dynastic-attribution tier - deliberately score 0 until calibrated.
+    """
+    if scope == getattr(world, "place_scope_label", "bavli_region"):
+        return "bavli_region"
+    return scope
+
+
 def score_catalog_object(
     world: HistoricalWorld,
     family: ObjectFamily,
@@ -293,7 +306,9 @@ def score_catalog_object(
         reasons.append("museum metadata matches the world perimeter")
 
     place = assess_place(world, obj)
-    place_points = findspot_score(place.scope, place.confidence)
+    place_points = findspot_score(
+        _scored_scope(world, place.scope), place.confidence
+    )
     score += place_points
     if place.scope == "unknown":
         reasons.append("no findspot recorded; geography unverified")

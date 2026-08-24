@@ -263,6 +263,138 @@ def test_payload_reports_subfamily_under_intact_parent_family():
     assert payload["stats"]["sub_typed_groups"] == 2
 
 
+def _rambam_style_world():
+    return worlds.HistoricalWorld(
+        "rambam", "The Physical World of the Rambam",
+        "Mishneh Torah and Iggerot HaRambam", 969, 1250,
+        ("Fatimid", "Ayyubid"), ("Halakhah/Mishneh Torah/Sefer Madda",), (),
+        ("Egypt", "Cairo", "Fustat"),
+        place_scope_label="in_perimeter",
+    )
+
+
+def test_perimeter_scope_label_comes_from_world_config():
+    """assess_place must not hardcode bavli_region for every world.
+
+    In rambam-inventory.json the scope label 'bavli_region' meant 'inside the
+    Rambam perimeter', which forced every reader to know a per-world secret.
+    The label now derives from the world config; worlds that declare nothing
+    keep 'bavli_region' so every stored Bavli artifact stays valid.
+    """
+    egypt = obj(source="cleveland", source_id="1", region="Egypt")
+    assert world_inventory.assess_place(_rambam_style_world(), egypt).scope == "in_perimeter"
+    assert world_inventory.assess_place(world(), obj(region="Mesopotamia")).scope == "bavli_region"
+    assert world_inventory.assess_place(
+        _rambam_style_world(), obj(culture="Sasanian")
+    ).scope == "unknown"
+
+
+def test_fatimid_culture_string_derives_weak_egypt_place():
+    """Cleveland records Egypt provenance ONLY in culture strings.
+
+    'Egypt, Fatimid period, Caliphate of al-Mustansir' carries a real country
+    and a real dynasty while every geography field is empty, so ~97 Rambam
+    groups scored unknown despite carrying period-place evidence. They now get
+    an explicit WEAK tier that quotes its evidence and never claims a findspot.
+    """
+    assessment = world_inventory.assess_place(_rambam_style_world(), obj(
+        source="cleveland", source_id="127885",
+        title="Textile with tiraz inscription",
+        culture="Egypt, Fatimid period, Caliphate of al-Mustansir, 1000s",
+    ))
+    assert assessment.scope == "culture_derived_place"
+    assert assessment.confidence == "low"
+    assert "Egypt, Fatimid period" in assessment.evidence
+    assert "not a recorded findspot" in assessment.evidence
+
+
+def test_caliph_name_alternatives_do_not_block_derivation():
+    """The 'or' guard is about ambiguous COUNTRIES, not disjunctive caliphs.
+
+    Cleveland's real strings read 'Egypt, Fatimid period, Caliphate of
+    al-Musta'li or al-Amir' — the country is stated once and unambiguously.
+    """
+    assessment = world_inventory.assess_place(_rambam_style_world(), obj(
+        culture="Egypt, Fatimid period, Caliphate of al-Musta'li or al-Amir",
+    ))
+    assert assessment.scope == "culture_derived_place"
+
+
+def test_culture_derivation_is_conservative():
+    """Only explicit country + recognized post-antique dynasty derives a place."""
+    stays_unknown = [
+        # A dynasty alone is not a country, and Sasanian is never a findspot:
+        obj(culture="Sasanian"),
+        obj(culture="Iran, Sasanian Empire"),
+        # 'Islamic' is a period, not a dynasty (145 Cleveland iranian groups):
+        obj(culture="Iran, early Islamic period"),
+        # Alternatives are not attributions:
+        obj(culture="Egypt or Syria"),
+        obj(culture="Egypt or Iran, Ayyubid period, 1100s"),
+        # Pharaonic 'Dynasty 12' is not in the dynastic table:
+        obj(culture="Egypt, Middle Kingdom (2040–1648 BCE), Dynasty 12"),
+        # An honest non-attribution:
+        obj(culture="Egypt, Modern forgery (?)"),
+        obj(culture="Islamic, probably from Syria/Palestine"),
+        # Country word with no dynastic period:
+        obj(culture="Egypt, 10th century"),
+    ]
+    for case in stays_unknown:
+        assert world_inventory.assess_place(world(), case).scope == "unknown", case.culture
+
+
+def test_culture_derived_place_never_counts_as_a_perimeter_scope():
+    """Weak culture evidence must not become bavli_region OR in_perimeter."""
+    textile = obj(culture="Egypt, Fatimid period")
+    assert world_inventory.assess_place(_rambam_style_world(), textile).scope \
+        != _rambam_style_world().place_scope_label
+    assert world_inventory.assess_place(world(), textile).scope != "bavli_region"
+
+
+def test_recorded_findspot_wins_over_culture_derivation():
+    """Never overrides recorded place fields — the invariant is asymmetric."""
+    excavated = world_inventory.assess_place(world(), obj(
+        region="Mesopotamia", subregion="Ctesiphon",
+        culture="Egypt, Fatimid period",
+    ))
+    assert excavated.scope == "bavli_region"
+    assert excavated.confidence == "high"
+    other = world_inventory.assess_place(_rambam_style_world(), obj(
+        source="cleveland", source_id="2", region="Iran",
+        culture="Egypt, Fatimid period",
+    ))
+    assert other.scope == "iranian_plateau"
+
+
+def test_payload_reports_the_culture_derived_tier_in_place_scopes():
+    payload = world_inventory.build_payload(
+        _rambam_style_world(),
+        [obj(source="cleveland", source_id="3", title="Textile",
+             culture="Egypt, Fatimid period")],
+        generated_at="2026-08-24T00:00:00+00:00",
+    )
+    assert payload["stats"]["place_scopes"] == {"culture_derived_place": 1}
+    assert payload["objects"][0]["place"]["scope"] == "culture_derived_place"
+
+
+def test_report_geography_preamble_parameterizes_the_culture_term():
+    """The template hardcoded '`culture: Sasanian`' for every world."""
+    bavli_payload = world_inventory.build_payload(
+        world(), [obj()], generated_at="2026-08-24T00:00:00+00:00",
+    )
+    assert "`culture: Sasanian` defines the broad harvest" in (
+        world_inventory.render_report(bavli_payload)
+    )
+    rambam_payload = world_inventory.build_payload(
+        _rambam_style_world(),
+        [obj(culture="Fatimid")],
+        generated_at="2026-08-24T00:00:00+00:00",
+    )
+    assert "`culture: Fatimid` defines the broad harvest" in (
+        world_inventory.render_report(rambam_payload)
+    )
+
+
 def test_place_confidence_reflects_how_specific_the_record_is():
     """A country name is weaker evidence than a named excavation.
 

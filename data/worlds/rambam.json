@@ -46,6 +46,7 @@
     "Maghreb",
     "North Africa"
   ],
+  "in_perimeter_scope_label": "in_perimeter",
   "corpus_filters": [
     "Halakhah/Mishneh Torah/Sefer Madda",
     "Halakhah/Mishneh Torah/Sefer Ahavah",
@@ -538,7 +539,7 @@
     "COPTIC MATERIAL IS DELIBERATELY OUT OF PERIMETER: same geography and period, different religious culture. Defensible either way; decided out. Revisit only as an explicit editorial decision, never by adding 'coptic' casually.",
     "PALESTINE/SYRIA (the 1165 passage) AND THE INDIAN-OCEAN TRADE HORIZON (Aden, India Book letters) ARE PHASE-2 EXTENSIONS: documented parts of his biography orbit, deliberately not in the bounded perimeter, mirroring how the Bavli band exceeded its redaction window rather than swallowing everything adjacent.",
     "DATE BAND SEMANTICS: start/end years are the MATERIAL BAND 969 (Fatimid conquest of Egypt) to 1250 (end of Ayyubid rule), not his biography (1138-1204) — same method as the Bavli's 224-651 band around 200-500 redaction.",
-    "TOOLING CAVEAT RECORDED, NOT HACKED AROUND: world_inventory.assess_place hardcodes the in-perimeter scope label as 'bavli_region'. In THIS world's outputs that label means 'inside the Rambam perimeter (Egypt/Maghreb/al-Andalus)', not Babylonia. Read place.evidence, never the scope name alone."
+    "TOOLING NOTE, FORMERLY A CAVEAT: world_inventory.assess_place used to hardcode the in-perimeter scope label as 'bavli_region'. Fixed 2026-08-24: this config declares in_perimeter_scope_label='in_perimeter', so this world's outputs label its perimeter honestly. Read place.evidence, never the scope name alone."
   ],
   "lexeme_provenance": "Every lexeme in this file was measured 2026-08-23 against exactly the corpus filters above (fourteen Sefer paths + Iggerot HaRambam) with pipeline.sefaria.search_corpus, field: exact, Hebrew/Aramaic only, deduped by ref — 62 forms searched including inflections and spelling variants — and classified by reading matched forms in context. Full tables, evidence passages, and the do-not-redo list: docs/research/rambam-lexical-scoping.md. Verdicts as of that date: 21 strong · 17 usable · 3 weak · 2 review-only · 6 reject-homograph · 8 zero-with-variants-tried. Terms carried pairable:false are measured homographs, unit-of-account terms, or review-only senses kept visible for lexical research, following the Bavli precedent (כד). Counts are version-counted raw totals per the standing Sefaria-dedup gotcha. Pre-measurement state archived at rambam.json.pre-measured-lexemes."
 }

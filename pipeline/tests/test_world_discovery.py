@@ -462,6 +462,30 @@ def test_bactrian_object_is_penalised_below_one_with_no_recorded_place():
     assert unknown.place_scope == "unknown"
 
 
+def test_perimeter_label_scoring_follows_the_world_config():
+    """A world that renames its perimeter scope must still score its findspots.
+
+    The Rambam config labels its in-perimeter scope 'in_perimeter'; without
+    this normalization the FINDSPOT_SCORES table (keyed on 'bavli_region')
+    would silently score every in-perimeter Rambam object at 0.
+    """
+    target = worlds.HistoricalWorld(
+        "rambam", "Physical World of the Rambam", "Mishneh Torah", 969, 1250,
+        ("Fatimid",), ("Halakhah/Mishneh Torah/Sefer Madda",), world().families,
+        target_place_terms=("Egypt", "Cairo", "Fustat"),
+        place_scope_label="in_perimeter",
+    )
+    family = target.families[0]
+    placed = world_discovery.score_catalog_object(target, family, obj(
+        source_id="egypt", title="Lamp", country="Egypt", city="Fustat",
+    ))
+    assert placed.place_scope == "in_perimeter"
+    unknown = world_discovery.score_catalog_object(target, family, obj(
+        source_id="unknown", title="Lamp",
+    ))
+    assert placed.score >= unknown.score + 4
+
+
 def test_findspot_outweighs_the_sasanian_culture_bonus():
     """`score findspot above culture` - the review's recommendation 3.
 
