@@ -1,0 +1,453 @@
+{
+  "slug": "rambam",
+  "title": "The Physical World of the Rambam",
+  "corpus": "Mishneh Torah and Iggerot HaRambam (Guide for the Perplexed excluded pending its Hebrew-path resolution — see boundary_of_claims)",
+  "start_year": 969,
+  "end_year": 1250,
+  "culture_terms": [
+    "Fatimid",
+    "Ayyubid",
+    "Almoravid",
+    "Almohad",
+    "Umayyad",
+    "Islamic",
+    "Egypt",
+    "Egyptian",
+    "Cairo",
+    "Fustat",
+    "Córdoba",
+    "Cordoba",
+    "Andalusian",
+    "al-Andalus",
+    "Maghreb",
+    "Morocco",
+    "Fez",
+    "Coin Weight",
+    "tiraz",
+    "inkwell",
+    "pen box",
+    "pen case"
+  ],
+  "target_place_terms": [
+    "Egypt",
+    "Cairo",
+    "Fustat",
+    "Alexandria",
+    "Córdoba",
+    "Cordoba",
+    "al-Andalus",
+    "Andalusia",
+    "Almeria",
+    "Granada",
+    "Seville",
+    "Lucena",
+    "Fez",
+    "Morocco",
+    "Maghreb",
+    "North Africa"
+  ],
+  "corpus_filters": [
+    "Halakhah/Mishneh Torah/Sefer Madda",
+    "Halakhah/Mishneh Torah/Sefer Ahavah",
+    "Halakhah/Mishneh Torah/Sefer Zemanim",
+    "Halakhah/Mishneh Torah/Sefer Nashim",
+    "Halakhah/Mishneh Torah/Sefer Kedushah",
+    "Halakhah/Mishneh Torah/Sefer Haflaah",
+    "Halakhah/Mishneh Torah/Sefer Zeraim",
+    "Halakhah/Mishneh Torah/Sefer Avodah",
+    "Halakhah/Mishneh Torah/Sefer Korbanot",
+    "Halakhah/Mishneh Torah/Sefer Taharah",
+    "Halakhah/Mishneh Torah/Sefer Nezikim",
+    "Halakhah/Mishneh Torah/Sefer Kinyan",
+    "Halakhah/Mishneh Torah/Sefer Mishpatim",
+    "Halakhah/Mishneh Torah/Sefer Shoftim",
+    "Responsa/Rishonim/Rambam/Iggerot HaRambam"
+  ],
+  "families": [
+    {
+      "slug": "weights-scales-measures",
+      "display": "Weights, scales, and measures",
+      "lexemes": [
+        {
+          "term": "מאזנים",
+          "gloss": "scales / balance",
+          "museum_terms": [
+            "weighing scale",
+            "balance",
+            "scale beam"
+          ],
+          "note": "UNMEASURED PROPOSAL. Scoping dossier raw count 80 hits, measured WITH commentary contamination and NOT classified by reading forms in context. MT legislates honest scales (Hilkhot Geneivah va-Avedah / Mekhirah); the Met's glass-coin-weight drawer is the object side."
+        },
+        {
+          "term": "משקל",
+          "gloss": "weight",
+          "museum_terms": [
+            "glass coin weight",
+            "coin weight",
+            "commercial weight",
+            "balance weight"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 239 with contamination. Generic-term trap applies on the museum side: bare 'weight' has harvested loom weights before; only specific weight terms are configured here."
+        }
+      ],
+      "exclude_terms": [
+        "Roman"
+      ]
+    },
+    {
+      "slug": "money-coinage",
+      "display": "Money and valuation",
+      "lexemes": [
+        {
+          "term": "דינר",
+          "gloss": "dinar",
+          "museum_terms": [
+            "dinar",
+            "gold dinar",
+            "coin"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 516 with commentary contamination. Bavli lesson carries: coin words are mostly units of account; the win condition is passages about physical coins (e.g. Hilkhot Sheqel Dues ch. 1–3, which genuinely defines coinage)."
+        },
+        {
+          "term": "פרוטה",
+          "gloss": "prutah, the smallest coin",
+          "museum_terms": [
+            "coin",
+            "fals",
+            "dirham"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 796, contaminated — biggest raw number in the dossier and the highest unit-of-account risk, exactly like the Bavli's markets-money family (76 candidates, zero shortlists)."
+        },
+        {
+          "term": "דרהם",
+          "gloss": "dirham",
+          "museum_terms": [
+            "dirham"
+          ],
+          "pairable": false,
+          "note": "MEASURED ZERO (dossier, exact search, contaminated filter): Maimonides legislates in Talmudic coinage, not contemporary dirhams. Kept visible as a finding about the corpus, not a dead term to be quietly dropped."
+        },
+        {
+          "term": "שקל",
+          "gloss": "shekel of the Talmudic standard",
+          "museum_terms": [
+            "coin"
+          ],
+          "note": "UNMEASURED PROPOSAL, not even a raw count: reasoned from Hilkhot Sheqel Dues' definitions of Talmudic-era coin values. Untested even at the contaminated level."
+        }
+      ]
+    },
+    {
+      "slug": "kitchen-ceramics",
+      "display": "Kitchen and ceramics",
+      "lexemes": [
+        {
+          "term": "תנור",
+          "gloss": "oven",
+          "museum_terms": [
+            "oven",
+            "tabun",
+            "brazier"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 484 with contamination. Everyday kashrut law on real kitchen equipment."
+        },
+        {
+          "term": "כלי חרס",
+          "gloss": "earthenware vessel",
+          "museum_terms": [
+            "ceramic",
+            "earthenware",
+            "fritware"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 474 with contamination. The phrase-form is deliberately used over bare חרש because of the Bavli's חרש homograph."
+        },
+        {
+          "term": "קערה",
+          "gloss": "bowl",
+          "museum_terms": [
+            "bowl",
+            "basin"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 90 with contamination."
+        },
+        {
+          "term": "כוס",
+          "gloss": "cup or goblet",
+          "museum_terms": [
+            "cup",
+            "goblet"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 353, but the probe that produced it returned commentary refs first — treat as ceiling, not measurement."
+        },
+        {
+          "term": "כירים",
+          "gloss": "stove or brazier",
+          "museum_terms": [
+            "brazier",
+            "stove"
+          ],
+          "note": "UNMEASURED PROPOSAL. Dossier raw count 3 — thin exactly as קוביא was thin before its inflected form was tested. Try כורים and singular forms before concluding absence (the זוז/זוזא lesson)."
+        }
+      ]
+    },
+    {
+      "slug": "lighting",
+      "display": "Lamps and domestic light",
+      "lexemes": [
+        {
+          "term": "נר",
+          "gloss": "lamp or light",
+          "museum_terms": [
+            "lamp",
+            "lantern"
+          ],
+          "pairable": false,
+          "note": "UNMEASURED for Mishneh Torah; dossier raw count 466 with contamination. The Bavli's homograph audit (נָר 'he ploughed', Menachot 85b) transfers verbatim — keep review-only until MT senses are classified by reading matched forms.",
+          "search_field": "exact"
+        },
+        {
+          "term": "פתילה",
+          "gloss": "wick",
+          "museum_terms": [
+            "lamp"
+          ],
+          "note": "UNMEASURED PROPOSAL, no raw count. Reasoned from Hilkhot Shabbat's lamp-lighting legislation; untested."
+        }
+      ],
+      "exclude_terms": []
+    },
+    {
+      "slug": "scribal-book-culture",
+      "display": "Scribal and book culture",
+      "lexemes": [
+        {
+          "term": "דיו",
+          "gloss": "ink",
+          "museum_terms": [
+            "inkwell",
+            "ink",
+            "pen box"
+          ],
+          "note": "UNMEASURED for MT; dossier raw count 296 with contamination. The scribal family anchor: Met holds ~57 inkwell/pen-box/writing-set records, Cleveland ~25 (dossier §2), most with EMPTY culture fields — recovered into this census by title-proxy terms, see culture_terms note."
+        },
+        {
+          "term": "תיק",
+          "gloss": "scroll case or satchel",
+          "museum_terms": [
+            "writing set",
+            "scribe's kit",
+            "case"
+          ],
+          "note": "UNMEASURED for MT; dossier raw count 40 with contamination. Beware other senses of תיק (bag, file) before pairing."
+        },
+        {
+          "term": "תפילין",
+          "gloss": "tefillin",
+          "museum_terms": [
+            "reed pen",
+            "pen case",
+            "inkwell"
+          ],
+          "note": "UNMEASURED PROPOSAL. Unique strength of this world: Hilkhot Tefillin u-Mezuzah ve-Sefer Torah describes writing equipment legislated by someone performing these mitzvot contemporaneously in Fustat. The museum terms reach the scribe's tools around the ritual object itself, which does not survive."
+        },
+        {
+          "term": "ספר תורה",
+          "gloss": "Torah scroll",
+          "museum_terms": [
+            "reed pen",
+            "pen box",
+            "inkwell"
+          ],
+          "note": "UNMEASURED PROPOSAL, same rationale as תפילין: pairs the scroll's LEGISLATED production tools against surviving Geniza-period scribal implements."
+        },
+        {
+          "term": "קנקנת",
+          "gloss": "inkwell",
+          "museum_terms": [
+            "inkwell"
+          ],
+          "pairable": false,
+          "note": "MEASURED ZERO in the dossier's probe (exact search, contaminated filter) — probably a spelling artefact, per the מרצופין/קסת precedent. Kept review-only until inflected and variant spellings are tried."
+        }
+      ]
+    },
+    {
+      "slug": "dress-tiraz",
+      "display": "Dress and tiraz textiles",
+      "lexemes": [
+        {
+          "term": "טלית",
+          "gloss": "tallit / mantle",
+          "museum_terms": [
+            "tiraz",
+            "textile",
+            "linen"
+          ],
+          "note": "UNMEASURED for MT; dossier raw count 285 with contamination. A genuinely 12th-century everyday object — and Cleveland's 91 tiraz textiles name individual Fatimid caliphs (al-Mustansir, al-Amir, al-Zahir, al-Hafiz), datable to specific reigns inside his world."
+        },
+        {
+          "term": "ציצית",
+          "gloss": "tzitzit fringes",
+          "museum_terms": [
+            "textile",
+            "garment",
+            "tunic"
+          ],
+          "note": "UNMEASURED PROPOSAL, no raw count. Reasoned from Hilkhot Tzitzit; untested."
+        },
+        {
+          "term": "חלוק",
+          "gloss": "robe",
+          "museum_terms": [
+            "tunic",
+            "garment"
+          ],
+          "note": "UNMEASURED PROPOSAL, uncertain lexeme: the dossier flagged it with a question mark (אטבע/חלוק?). Homograph risk with חלוק 'division/distribution' must be checked before any use."
+        }
+      ],
+      "exclude_terms": []
+    },
+    {
+      "slug": "rings-seals",
+      "display": "Rings and seals",
+      "lexemes": [
+        {
+          "term": "טבעת",
+          "gloss": "ring",
+          "museum_terms": [
+            "finger ring",
+            "signet ring",
+            "bezel"
+          ],
+          "pairable": false,
+          "note": "UNMEASURED for MT; dossier raw count 141 with contamination. The Bavli's trap list transfers: פי טבעת and the Temple's slaughtering rings crowd the ordinary sense. Review-only until MT contexts are read.",
+          "search_field": "exact"
+        },
+        {
+          "term": "חותם",
+          "gloss": "seal or signet",
+          "museum_terms": [
+            "seal",
+            "stamp seal",
+            "sealing",
+            "signet ring"
+          ],
+          "note": "UNMEASURED for MT; dossier raw count 203 with contamination. Carried-over method from the Bavli seals family, where this term class worked well."
+        }
+      ]
+    },
+    {
+      "slug": "house-fittings",
+      "display": "House and fittings",
+      "lexemes": [
+        {
+          "term": "מפתח",
+          "gloss": "key",
+          "museum_terms": [
+            "key"
+          ],
+          "note": "UNMEASURED PROPOSAL, no raw count. Keys are a real excavated object class in Islamic Egypt."
+        },
+        {
+          "term": "חלון",
+          "gloss": "window",
+          "museum_terms": [
+            "window grille",
+            "window screen",
+            "architectural element"
+          ],
+          "note": "UNMEASURED PROPOSAL, no raw count. Dream objects are 12th-century Cairo architectural woodwork (Benaki pattern) — currently a manual-acquisition gap, not an inventory fact."
+        },
+        {
+          "term": "דלת",
+          "gloss": "door",
+          "museum_terms": [
+            "door",
+            "architectural element",
+            "wood panel"
+          ],
+          "note": "UNMEASURED PROPOSAL, no raw count."
+        }
+      ]
+    },
+    {
+      "slug": "medicine-vessels",
+      "display": "Medicine and vessels of the physician",
+      "lexemes": [
+        {
+          "term": "רופא",
+          "gloss": "physician",
+          "museum_terms": [
+            "medicine dropper",
+            "medical instrument",
+            "phial"
+          ],
+          "note": "UNMEASURED for MT, no raw count. Maimonides was a practicing physician; the object side (droppers, phials, drug jars) exists but is thin locally. In the Bavli this term scored 61 usable hits — plausible but untested here."
+        },
+        {
+          "term": "מרקחת",
+          "gloss": "remedy / confection",
+          "museum_terms": [
+            "drug jar",
+            "medicine vessel",
+            "phial"
+          ],
+          "note": "UNMEASURED PROPOSAL, speculative. Test before trusting; spelling variants likely."
+        }
+      ]
+    },
+    {
+      "slug": "furniture-household",
+      "display": "Furniture and household equipment",
+      "lexemes": [
+        {
+          "term": "כסא",
+          "gloss": "chair or seat",
+          "museum_terms": [
+            "chair",
+            "seat"
+          ],
+          "pairable": false,
+          "note": "UNMEASURED for MT; dossier raw count 174 with contamination, throne/seat split expected (same split the Bavli measured). Wooden furniture survivals from Fatimid/Ayyubid Egypt are near-zero outside the Benaki — an honest gap, recorded not filled.",
+          "search_field": "exact"
+        },
+        {
+          "term": "שלחן",
+          "gloss": "table",
+          "museum_terms": [
+            "table",
+            "tray"
+          ],
+          "note": "UNMEASURED for MT, no raw count. Same wooden-survival gap."
+        },
+        {
+          "term": "מיטה",
+          "gloss": "bed",
+          "museum_terms": [
+            "bed",
+            "couch"
+          ],
+          "pairable": false,
+          "note": "UNMEASURED for MT. The defective spelling מטה is the tribe/staff homograph in the Bavli (415 polluted hits); assume the same trap here until measured. Full-spelling searches only.",
+          "search_field": "exact"
+        }
+      ]
+    }
+  ],
+  "culture_terms_note": "The harvest query matches every culture term against LOWER(culture) AND LOWER(title). Four entries here ('Coin Weight', 'tiraz', 'inkwell', 'pen box', 'pen case') are TITLE PROXIES, not cultures: measured 2026-08-23 against data/objects.db, the Met's Fatimid glass coin weights (107 titled 'Coin Weight' overlapping 969-1250), its 24 tiraz textiles, and its inkwells carry EMPTY culture fields, so a pure culture-term perimeter silently excludes the dossier's single best object class. These proxies are all specific object titles (never generic terms) and were noise-checked: they add almost exclusively uncultured Met records, not European material. If the Met dump ever populates culture for these rows, the proxies become redundant but harmless.",
+  "boundary_of_claims": [
+    "TEMPLE VOCABULARY IS DESCRIPTIVE LAW, NOT HIS MATERIAL WORLD. Post-Temple halakha discusses the מנורה, the Temple שלחן, the כיור, and priestly garments as textual subjects; Sefer Avodah's Temple chapters describe a building that did not exist in 12th-century Egypt. Exactly like the Bavli's מנורה/אבנט gotcha: pairing such a passage with a surviving lamp stand or belt would be close to guaranteed false and, for the menorah, religiously misleading. No Temple-vessel family is configured; אבנט stays out of dress-tiraz.",
+    "The GUIDE FOR THE PERPLEXED IS EXCLUDED FROM corpus_filters pending resolution of a measured defect: exact-search for Hebrew terms inside the Guide returned 0 in two probes (dossier §3.1) — the Ibn Tibbon Hebrew version either sits under a path not yet found or is indexed as a translation the Hebrew-only filter excludes. Do not configure Guide lexemes until resolved; an English-only Guide would be a language mismatch the pipeline has never handled.",
+    "COMMENTARY CONTAMINATION IS DESIGNED AROUND, NOT SOLVED: filtering on bare 'Halakhah/Mishneh Torah' pulls the whole commentary apparatus (Kessef Mishneh, Lechem Mishneh, Even Ha'azel, Steinsaltz...). corpus_filters therefore enumerate the fourteen Sefer paths individually — all fourteen verified live 2026-08-23 through the pipeline's own search_corpus (note the correct spelling is 'Sefer Nezikim'), plus Responsa/Rishonim/Rambam/Iggerot HaRambam, also verified live (צדקה = 12 hits).",
+    "EVERY LEXEME IN THIS FILE IS AN UNMEASURED PROPOSAL unless its note says otherwise. Raw counts quoted from docs/research/rambam-world-scoping.md were measured with commentary contamination and were NEVER classified by reading matched forms in context — the standard the Bavli's lexical inventory set. Nothing here may drive discovery or pairing until re-measured clean and sense-classified.",
+    "THE ZERO THAT IS A FINDING: דרהם returns 0 — Maimonides legislates valuation in Talmudic coinage, not contemporary dirhams. Recorded as pairable:false evidence about the corpus.",
+    "GENIZA DOCUMENTS ARE OUT OF SCOPE FOR THIS CENSUS BY NECESSITY, NOT DESIGN: the Princeton Geniza Project CSVs are open, but no document-ingest adapter exists yet, and the proposed 'documentary' link-type awaits Sam's editorial decision (dossier §4). This file inventories the MUSEUM side only.",
+    "CAMBRIDGE GENIZA IMAGES ARE RESEARCH-ONLY. The famous Maimonides autographs are CUL shelfmarks; they can be read and cited but cannot ship to the public site without contacting genizah@lib.cam.cambridge.ac.uk terms process (genizah@lib.cam.ac.uk). JTS-via-Figgy (CC0) supplies the publishable mass.",
+    "CHRISTIAN SPAIN IS EXPECTED NOISE, DELIBERATELY UNSCORED AS TARGET: broad terms pull Castile/Leon and 'Spanish (?)' records dated in-band. They are outside Maimonides' al-Andalus after the family's 1148 flight. target_place_terms therefore name Andalusian cities specifically (Córdoba, Almeria, Granada, Seville, Lucena), never bare 'Spain'; expect such records to land in other_recorded_place and stay there.",
+    "COPTIC MATERIAL IS DELIBERATELY OUT OF PERIMETER: same geography and period, different religious culture. Defensible either way; decided out. Revisit only as an explicit editorial decision, never by adding 'coptic' casually.",
+    "PALESTINE/SYRIA (the 1165 passage) AND THE INDIAN-OCEAN TRADE HORIZON (Aden, India Book letters) ARE PHASE-2 EXTENSIONS: documented parts of his biography orbit, deliberately not in the bounded perimeter, mirroring how the Bavli band exceeded its redaction window rather than swallowing everything adjacent.",
+    "DATE BAND SEMANTICS: start/end years are the MATERIAL BAND 969 (Fatimid conquest of Egypt) to 1250 (end of Ayyubid rule), not his biography (1138-1204) — same method as the Bavli's 224-651 band around 200-500 redaction.",
+    "TOOLING CAVEAT RECORDED, NOT HACKED AROUND: world_inventory.assess_place hardcodes the in-perimeter scope label as 'bavli_region'. In THIS world's outputs that label means 'inside the Rambam perimeter (Egypt/Maghreb/al-Andalus)', not Babylonia. Read place.evidence, never the scope name alone."
+  ],
+  "lexeme_provenance": "No Rambam-world lexeme has been measured to the Bavli lexical-inventory standard. Counts quoted in notes come from the scoping dossier's first pass (docs/research/rambam-world-scoping.md §3.2): exact field, Hebrew-only, bare Halakhah/Mishneh Torah filter — which includes commentary contamination — and WITHOUT classification by reading matched forms in context. Terms marked UNMEASURED PROPOSAL have no count at all. The fourteen Sefer corpus filters and the Iggerot path were verified live through pipeline.sefaria.search_corpus on 2026-08-23; nothing else in this file has been verified beyond the dossier's measurements."
+}

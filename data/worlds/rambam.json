@@ -76,7 +76,7 @@
             "balance",
             "scale beam"
           ],
-          "note": "UNMEASURED PROPOSAL. Scoping dossier raw count 80 hits, measured WITH commentary contamination and NOT classified by reading forms in context. MT legislates honest scales (Hilkhot Geneivah va-Avedah / Mekhirah); the Met's glass-coin-weight drawer is the object side."
+          "note": "measured 2026-08-23: 49 hits, strong. Theft 8:10 fixes the DIMENSIONS of a shopkeeper's balance (cord a tefach, pans a tefach off the ground); Rest on a Holiday 4:20 bans weighing on yom tov because one watches the pans. Noise: מזל מאזניים = Libra (Kiddush HaChodesh 19:3)."
         },
         {
           "term": "משקל",
@@ -87,7 +87,26 @@
             "commercial weight",
             "balance weight"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 239 with contamination. Generic-term trap applies on the museum side: bare 'weight' has harvested loom weights before; only specific weight terms are configured here."
+          "note": "measured 2026-08-23: 76 hits, usable. Mostly unit-of-account ('משקל שבעה עשר דינרין', Eruvin 1:12); the physical-object sense lives in משקלות below. Generic-term trap applies on the museum side: bare 'weight' has harvested loom weights before; only specific weight terms are configured here."
+        },
+        {
+          "term": "משקלות",
+          "gloss": "scale weights (physical objects)",
+          "museum_terms": [
+            "glass coin weight",
+            "coin weight",
+            "commercial weight"
+          ],
+          "note": "measured 2026-08-23: 6 hits, strong. NEW. Theft 8:4: 'one may not make weights of iron or of lead or of other metals... because they rust and diminish'; Vessels 9:9: broken weights stay pure. Among the most valuable terms in this file — the exact legal hook for the Met's Fatimid GLASS coin weights (107 in-band)."
+        },
+        {
+          "term": "מדה",
+          "gloss": "measure",
+          "museum_terms": [
+            "measuring vessel",
+            "measure"
+          ],
+          "note": "measured 2026-08-23: 45 hits, usable. NEW. Sabbath 23:13 forbids measuring on Shabbat; Theft 7:10 lists מדה/משקל/מנין together; Sales 28 rope-measuring. Real metrology with some abstract usage."
         }
       ],
       "exclude_terms": [
@@ -106,7 +125,7 @@
             "gold dinar",
             "coin"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 516 with commentary contamination. Bavli lesson carries: coin words are mostly units of account; the win condition is passages about physical coins (e.g. Hilkhot Sheqel Dues ch. 1–3, which genuinely defines coinage)."
+          "note": "measured 2026-08-23: 155 hits, usable. Unit-of-account dominant, as the dossier warned; Sales 12:9 (remelting gold dinars) and the Eruvin 1:12 metrology chapter are the physical exceptions."
         },
         {
           "term": "פרוטה",
@@ -116,7 +135,8 @@
             "fals",
             "dirham"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 796, contaminated — biggest raw number in the dossier and the highest unit-of-account risk, exactly like the Bavli's markets-money family (76 candidates, zero shortlists)."
+          "pairable": false,
+          "note": "measured 2026-08-23: 191 hits, weak — confirmed unit-of-account; nearly every hit is שוה פרוטה valuation thresholds. Biggest raw number in the run and among the least useful (the Bavli markets-money lesson transfers verbatim). Kept visible but held out of pairing configuration."
         },
         {
           "term": "דרהם",
@@ -124,8 +144,7 @@
           "museum_terms": [
             "dirham"
           ],
-          "pairable": false,
-          "note": "MEASURED ZERO (dossier, exact search, contaminated filter): Maimonides legislates in Talmudic coinage, not contemporary dirhams. Kept visible as a finding about the corpus, not a dead term to be quietly dropped."
+          "note": "measured 2026-08-23: exactly 1 hit, weak — and this OVERTURNS the config's recorded zero. CORRECTION: the note here previously said 'MEASURED ZERO... Maimonides legislates in Talmudic coinage, not contemporary dirhams'; that zero was a contaminated-filter artifact. With the clean Sefer-path filters the single hit is Iggerot HaRambam, Khiddushei HaRambam 37, where Maimonides cites his father Maimon on the dirham as an EGYPTIAN WEIGHT-MEASURE for challah and korban Pesach dough — precisely a contemporary-Egyptian-metrology passage. Kept as a flagged single-passage lead."
         },
         {
           "term": "שקל",
@@ -133,7 +152,15 @@
           "museum_terms": [
             "coin"
           ],
-          "note": "UNMEASURED PROPOSAL, not even a raw count: reasoned from Hilkhot Sheqel Dues' definitions of Talmudic-era coin values. Untested even at the contaminated level."
+          "note": "measured 2026-08-23: 51 hits, usable. Hilkhot Sheqel Dues ch. 3 is genuine coin-handling law (the שלחני weighs the half-shekel; the קלבון surcharge). Temple-era subject matter, but the weighing practice is physical."
+        },
+        {
+          "term": "מטבע",
+          "gloss": "minted coin (the physical object)",
+          "museum_terms": [
+            "coin"
+          ],
+          "note": "measured 2026-08-23: 35 hits, strong. NEW — the physical-coin win condition money-coinage was missing. Robbery & Lost Property 2:11 (stolen silver melted into a coin can be re-melted back — the coin as an OBJECT with form-value); 14:8 (finding a coin); Appraisals 2:9 defines מטבע כסף/נחשת minimums; Sheqel Dues 1:5 contrasts 'the coinage of that time' with the sacred shekel."
         }
       ]
     },
@@ -149,7 +176,7 @@
             "tabun",
             "brazier"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 484 with contamination. Everyday kashrut law on real kitchen equipment."
+          "note": "measured 2026-08-23: 133 hits, usable. Construction law is physical (Vessels 16; Neighbors 9:11: no oven in an upper room without four cubits of flooring — a real building-code detail), but much sits inside purity casuistry."
         },
         {
           "term": "כלי חרס",
@@ -159,7 +186,7 @@
             "earthenware",
             "fritware"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 474 with contamination. The phrase-form is deliberately used over bare חרש because of the Bavli's חרש homograph."
+          "note": "measured 2026-08-23: 153 hits, strong. The generic pottery word of Keilim chs. 13–15 (air of a clay vessel, tzamid patil rescue, shard sharpness at 18:15); unambiguous object sense throughout. Bare חרס (263 hits) was measured redundant over the phrase — the phrase stays configured, not the bare form."
         },
         {
           "term": "קערה",
@@ -168,7 +195,7 @@
             "bowl",
             "basin"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 90 with contamination."
+          "note": "measured 2026-08-23: 20 hits (קערות 16), usable. Salting bowls (Forbidden Foods 6:21 'נבלע הדם בחרסיה'), the Chanukah oil bowl (Esther 4:4), Temple candelabrum calyx simile. Real object, smaller yield."
         },
         {
           "term": "כוס",
@@ -177,16 +204,16 @@
             "cup",
             "goblet"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 353, but the probe that produced it returned commentary refs first — treat as ceiling, not measurement."
+          "note": "measured 2026-08-23: 73 hits (כוסות 49), strong. Four cups of Passover, kiddush cups, cups of the Yom Kippur service, mourners' cups (Mourning 13:6 washes קערות וכוסות וקיתונות וצלוחיות); Khiddushei HaRambam 194 defines כוס as 'a vessel made for holding drink'."
         },
         {
-          "term": "כירים",
+          "term": "כירה",
           "gloss": "stove or brazier",
           "museum_terms": [
             "brazier",
             "stove"
           ],
-          "note": "UNMEASURED PROPOSAL. Dossier raw count 3 — thin exactly as קוביא was thin before its inflected form was tested. Try כורים and singular forms before concluding absence (the זוז/זוזא lesson)."
+          "note": "measured 2026-08-23: 35 hits, strong. REPLACES כירים — CORRECTION of this config's own proposal: the plural-as-headword guess returned raw 2 (effectively absent); measuring found MT writes the singular כירה exclusively. Vessels 15:13–19 (stoves of stone, metal, clay joined with mud), Sabbath 3:10 (gerufa u-ksuma). Note also: כור in MT is overwhelmingly the kor DRY-MEASURE (reject-homograph), not a furnace — the brazier term is כירה alone. By-product worth citing: Khiddushei HaRambam 173 glosses פי כור as the smelter's bellows-nozzle."
         }
       ]
     },
@@ -201,9 +228,17 @@
             "lamp",
             "lantern"
           ],
-          "pairable": false,
-          "note": "UNMEASURED for Mishneh Torah; dossier raw count 466 with contamination. The Bavli's homograph audit (נָר 'he ploughed', Menachot 85b) transfers verbatim — keep review-only until MT senses are classified by reading matched forms.",
+          "note": "measured 2026-08-23: 102 hits, strong — graduates from pairable:false. Homograph audit performed: NO ploughing sense found in any sampled hit; the Bavli's נִיר trap (Menachot 85b:3) does not occur in this corpus. Ner chanukah legislation (Esther 4:1–14) is domestic and concrete; some Temple-lamp noise (Daily Offerings 3:13).",
           "search_field": "exact"
+        },
+        {
+          "term": "נרות",
+          "gloss": "lamps (plural)",
+          "museum_terms": [
+            "lamp",
+            "lantern"
+          ],
+          "note": "measured 2026-08-23: 32 hits, strong. NEW. Esther 4:2 counts eighty lamps by night eight; Rest on a Holiday 4:7 a wick strung between two lamps."
         },
         {
           "term": "פתילה",
@@ -211,7 +246,8 @@
           "museum_terms": [
             "lamp"
           ],
-          "note": "UNMEASURED PROPOSAL, no raw count. Reasoned from Hilkhot Shabbat's lamp-lighting legislation; untested."
+          "note": "measured 2026-08-23: 10 hits, strong. Sabbath 5:5 legislates WICK MATERIALS (wool, hair, cedar-flax...) — a materials list for a consumable object class. Measured warning: bare פתיל (76 hits) is a reject-homograph here, dominated by צמיד פתיל, the sealed lid-binding of purity law (a different פתיל: cord) — never configure it; use פתילה only.",
+          "search_field": "exact"
         }
       ],
       "exclude_terms": []
@@ -228,7 +264,7 @@
             "ink",
             "pen box"
           ],
-          "note": "UNMEASURED for MT; dossier raw count 296 with contamination. The scribal family anchor: Met holds ~57 inkwell/pen-box/writing-set records, Cleveland ~25 (dossier §2), most with EMPTY culture fields — recovered into this census by title-proxy terms, see culture_terms note."
+          "note": "measured 2026-08-23: 66 hits, usable. Sabbath 11:16 (carrying ink over sikra — writing as physical chemistry); Khiddushei HaRambam 170 again (pen, ink, and inkwell measured against each other). Split sense: דיו = 'enough' appears (Iggeret Kana'ut 126 colophon) — per-ref check applies."
         },
         {
           "term": "תיק",
@@ -238,7 +274,7 @@
             "scribe's kit",
             "case"
           ],
-          "note": "UNMEASURED for MT; dossier raw count 40 with contamination. Beware other senses of תיק (bag, file) before pairing."
+          "note": "measured 2026-08-23: 10 hits, strong. Prayer 11:14 (a tik for a Sefer Torah bought with its sale-price); Sabbath 23:28 (rescuing a tik tefillin with its contents on Shabbat); Vessels 4:1 the barber's tik. Exactly the object this config hoped for."
         },
         {
           "term": "תפילין",
@@ -248,7 +284,7 @@
             "pen case",
             "inkwell"
           ],
-          "note": "UNMEASURED PROPOSAL. Unique strength of this world: Hilkhot Tefillin u-Mezuzah ve-Sefer Torah describes writing equipment legislated by someone performing these mitzvot contemporaneously in Fustat. The museum terms reach the scribe's tools around the ritual object itself, which does not survive."
+          "note": "measured 2026-08-23: 79 hits, strong. Current mitzvah object, legislated by a daily wearer in Fustat (Tefillin chs. 1–4). The museum terms reach the scribe's tools around the ritual object itself, which does not survive."
         },
         {
           "term": "ספר תורה",
@@ -258,7 +294,18 @@
             "pen box",
             "inkwell"
           ],
-          "note": "UNMEASURED PROPOSAL, same rationale as תפילין: pairs the scroll's LEGISLATED production tools against surviving Geniza-period scribal implements."
+          "note": "measured 2026-08-23: 158 hits, strong. Production law is physical: skins, sewn seams, rollers, the tik and mantle (Tefillin 1:14, 10:2–4). Pairs the scroll's LEGISLATED production tools against surviving Geniza-period scribal implements."
+        },
+        {
+          "term": "קולמוס",
+          "gloss": "reed pen",
+          "museum_terms": [
+            "reed pen",
+            "pen case",
+            "pen box",
+            "inkwell"
+          ],
+          "note": "measured 2026-08-23: 5 hits, strong. NEW — best find of the run. Sabbath 18:4 (carrying a reed to make a pen reaching to his fingertips); Divorce 3:4 (a get rewritten with a passed quill); Mikhtav HaMeyokhas la-Rambam 13 — 'take a kolmus of refined silver... make ink of rose-water and saffron'; Khiddushei 170 (pen, ink, and inkwell measured against each other). Five hits, every one about the scribe's physical tool. Pairs directly with the census's 7 inkwell/pen-box groups and the Geniza-scribe frame."
         },
         {
           "term": "קנקנת",
@@ -267,7 +314,8 @@
             "inkwell"
           ],
           "pairable": false,
-          "note": "MEASURED ZERO in the dossier's probe (exact search, contaminated filter) — probably a spelling artefact, per the מרצופין/קסת precedent. Kept review-only until inflected and variant spellings are tried."
+          "note": "measured 2026-08-23: zero-with-variants-tried — 0 across base, singular (קנקן) and Biblical forms, and likewise דיותא 0 and קסת 0. One retrieval anomaly keeps 'MT has no inkwell word' unproven-but-likely: the prefixed form בקסתו demonstrably exists inside Khiddushei HaRambam 170 ('היה בקסת כדי אות') and exact search does not reliably reach prefixed rare forms. Honest statement is 'no unprefixed attestation found', NOT absence. The inkwell enters discovery through דיו and קולמוס contexts instead.",
+          "search_field": "exact"
         }
       ]
     },
@@ -283,7 +331,7 @@
             "textile",
             "linen"
           ],
-          "note": "UNMEASURED for MT; dossier raw count 285 with contamination. A genuinely 12th-century everyday object — and Cleveland's 91 tiraz textiles name individual Fatimid caliphs (al-Mustansir, al-Amir, al-Zahir, al-Hafiz), datable to specific reigns inside his world."
+          "note": "measured 2026-08-23: 59 hits, strong. Fringes 2:7: 'one who buys a tzitzit-ed tallit in the market — from an Israelite it retains its presumption; from a gentile merchant it is kosher' — a retail purchase scene in a mixed medieval economy. Also ordinary property in theft/appraisal law. Cleveland's 91 tiraz textiles name individual Fatimid caliphs (al-Mustansir, al-Amir, al-Zahir, al-Hafiz), datable to specific reigns inside his world."
         },
         {
           "term": "ציצית",
@@ -293,7 +341,7 @@
             "garment",
             "tunic"
           ],
-          "note": "UNMEASURED PROPOSAL, no raw count. Reasoned from Hilkhot Tzitzit; untested."
+          "note": "measured 2026-08-23: 60 hits, strong. Fringes chs. 1–3: attachment, materials, purchase — a current garment."
         },
         {
           "term": "חלוק",
@@ -302,7 +350,9 @@
             "tunic",
             "garment"
           ],
-          "note": "UNMEASURED PROPOSAL, uncertain lexeme: the dossier flagged it with a question mark (אטבע/חלוק?). Homograph risk with חלוק 'division/distribution' must be checked before any use."
+          "pairable": false,
+          "note": "measured 2026-08-23: 45 hits, review-only. Three senses interleaved: חילוק 'division' (Rest on a Holiday 1:3); חָלוּק garment in mourning-tearing law (Mourning 8:6: 'who has no chaluk to tear...'); and a sieve-like drinking strainer called chaluk (Vessels 22:9). Needs disambiguation before pairing.",
+          "search_field": "exact"
         }
       ],
       "exclude_terms": []
@@ -319,8 +369,7 @@
             "signet ring",
             "bezel"
           ],
-          "pairable": false,
-          "note": "UNMEASURED for MT; dossier raw count 141 with contamination. The Bavli's trap list transfers: פי טבעת and the Temple's slaughtering rings crowd the ordinary sense. Review-only until MT contexts are read.",
+          "note": "measured 2026-08-23: 34 hits, usable — graduates from pairable:false, but salvageable only with a per-ref check. Temple rings (slaughter-ring posts) and vessel rings pollute; Sabbath 19:3 is the gem — 'a ring bearing a seal is a man's ornament, not a woman's; without a seal, a woman's' — gendered signet law in one halakha.",
           "search_field": "exact"
         },
         {
@@ -332,7 +381,7 @@
             "sealing",
             "signet ring"
           ],
-          "note": "UNMEASURED for MT; dossier raw count 203 with contamination. Carried-over method from the Bavli seals family, where this term class worked well."
+          "note": "measured 2026-08-23: 77 hits, usable. Split: sealing barrels (Forbidden Foods 13:8 'חותם בתוך חותם'), signet rings (Sabbath 19:3), and the blessing-closing verb — per-ref check. Highlight: Iggeret Kana'ut 109 ends 'בכאן חותם הנשיא ותחת החותם כתב זה' — the Nagid's OWN seal attested in Maimonides' letter corpus. A seal-word whose author used seals."
         }
       ]
     },
@@ -346,7 +395,7 @@
           "museum_terms": [
             "key"
           ],
-          "note": "UNMEASURED PROPOSAL, no raw count. Keys are a real excavated object class in Islamic Egypt."
+          "note": "measured 2026-08-23: 62 hits, usable. Key sense present and physical (Vessels 11:18 a bent key; Those Who Defile Bed 12:3 handing one's house key to a gentile), but the search also pulls מִפֶּתַח 'from the entrance' (Temple gates) — per-ref check."
         },
         {
           "term": "חלון",
@@ -356,7 +405,7 @@
             "window screen",
             "architectural element"
           ],
-          "note": "UNMEASURED PROPOSAL, no raw count. Dream objects are 12th-century Cairo architectural woodwork (Benaki pattern) — currently a manual-acquisition gap, not an inventory fact."
+          "note": "measured 2026-08-23: 43 hits, strong. Neighbors 5:6–7:5 is a whole architecture-of-privacy code (opening a window into a neighbour's courtyard, window opposite window); Defilement by a Corpse 14:5 sizes a window 'made only for light'. FAMILY VERDICT measured: corpus-strong, object-ZERO — no architectural woodwork, grilles, keys, or doors exist in the census; this is the world's Benaki-pattern acquisition target. Do not build pairings here until objects are acquired."
         },
         {
           "term": "דלת",
@@ -366,7 +415,7 @@
             "architectural element",
             "wood panel"
           ],
-          "note": "UNMEASURED PROPOSAL, no raw count."
+          "note": "measured 2026-08-23: 46 hits, strong. Sabbath 16:19 (a door-frame must hold 'even a straw door'); Sabbath 10:14 (returning a cellar door); Neighbors 5:2 (courtmates compelled to contribute door, bolt, and lock — דלת ונגר ומנעול). Same family verdict as חלון: text-rich, object-zero until acquisition."
         }
       ]
     },
@@ -382,7 +431,16 @@
             "medical instrument",
             "phial"
           ],
-          "note": "UNMEASURED for MT, no raw count. Maimonides was a practicing physician; the object side (droppers, phials, drug jars) exists but is thin locally. In the Bavli this term scored 61 usable hits — plausible but untested here."
+          "note": "measured 2026-08-23: 35 hits, usable. Injurer 2:18 (the injured party gets a paid professional physician — professionalization in law); Tithes 10:13 (a doctor feeding a patient demai); bloodletting blessings. FAMILY VERDICT measured: objects bind — the census holds ONE dropper against a working physician's vocabulary; acquisition target."
+        },
+        {
+          "term": "רופאים",
+          "gloss": "physicians (plural)",
+          "museum_terms": [
+            "medical instrument",
+            "medicine vessel"
+          ],
+          "note": "measured 2026-08-23: 10 hits, usable. NEW, configured for its by-product gem: Vessels 10:8 — 'that of the physicians' receives impurity 'because they place in it the sponge and hang on it the tweezers' — a named PHYSICIANS' CONTAINER; plus 11:12 the barbers'/physicians'/glassworkers' kalbia. The closest MT comes to naming medical apparatus."
         },
         {
           "term": "מרקחת",
@@ -392,7 +450,7 @@
             "medicine vessel",
             "phial"
           ],
-          "note": "UNMEASURED PROPOSAL, speculative. Test before trusting; spelling variants likely."
+          "note": "measured 2026-08-23: exactly 2 hits, usable (tiny but high value). Both in Iggerot, both in the physician's own voice: Ma'amar Kiddush HaShem 5 — Maimonides himself gathering drugs to compound a collyrium for eye disease — and a responsum poem 'רוקח מרקחת'."
         }
       ]
     },
@@ -407,8 +465,7 @@
             "chair",
             "seat"
           ],
-          "pairable": false,
-          "note": "UNMEASURED for MT; dossier raw count 174 with contamination, throne/seat split expected (same split the Bavli measured). Wooden furniture survivals from Fatimid/Ayyubid Egypt are near-zero outside the Benaki — an honest gap, recorded not filled.",
+          "note": "measured 2026-08-23: 45 hits, usable — graduates from pairable:false. Seat sense dominant and physical: the iron toilet chair (Vessels 25:3), the bride's chair (26:3), visiting-the-sick seating ban listing מטה, כסא, ספסל (Mourning 14:6); throne noise far lighter than the Bavli's (כסאות plural: 1 hit, Divine Throne only). FAMILY VERDICT measured: dead on BOTH sides — near-zero survivals AND abstract legal treatment; record and move on, do not curate.",
           "search_field": "exact"
         },
         {
@@ -418,20 +475,54 @@
             "table",
             "tray"
           ],
-          "note": "UNMEASURED for MT, no raw count. Same wooden-survival gap."
+          "note": "measured 2026-08-23: 41 hits, usable. Mostly domestic (Eruvin 4 shared-table eruv law; 'עולה על שלחן מלכים' idiom), some Temple Table noise; object side ~zero wooden survivals — same dead-family verdict as כסא.",
+          "search_field": "exact"
         },
         {
-          "term": "מיטה",
-          "gloss": "bed",
+          "term": "מטה",
+          "gloss": "bed (defective spelling)",
           "museum_terms": [
             "bed",
             "couch"
           ],
           "pairable": false,
-          "note": "UNMEASURED for MT. The defective spelling מטה is the tribe/staff homograph in the Bavli (415 polluted hits); assume the same trap here until measured. Full-spelling searches only.",
+          "note": "measured 2026-08-23: 105 hits defective, review-only — and this OVERTURNS this config's own instruction. CORRECTION: the entry was מיטה with 'full-spelling searches only', fearing the מטה homograph; measuring found the plene spelling DOES NOT EXIST in the corpus at all (מיטה 0, מיטות 0) — MT writes the bed exclusively defective מטה, so that instruction would have silently produced a zero-yield term. The homograph is real but manageable: bed (Vessels 26:10, 26:14 — dismembered-bed impurity law describing legs and frame; Gifts to the Poor 7:4 'they rent him a room and lay out a מטה and all its furnishings'), staff (Robbery 16:7 'מטה מטה' in buried treasure), vine trellis (Diverse Species 8:1). Review-only, seeded at Gifts to the Poor 7:4 and Vessels 26.",
           "search_field": "exact"
         }
       ]
+    },
+    {
+      "slug": "ritual-objects",
+      "display": "Ritual objects current in his Egypt",
+      "lexemes": [
+        {
+          "term": "שופר",
+          "gloss": "shofar",
+          "museum_terms": [
+            "shofar"
+          ],
+          "note": "measured 2026-08-23: 54 hits, strong. NEW FAMILY (dossier family 10, unconfigured until today). Shofar ch. 1 legislates the object itself: a shofar owned by a gentile, a stolen shofar, a shofar of an idolatrous city, blowing into a pit or large barrel — a current mitzvah object of his community."
+        },
+        {
+          "term": "לולב",
+          "gloss": "palm branch",
+          "museum_terms": [
+            "palm branch",
+            "lulav"
+          ],
+          "note": "measured 2026-08-23: 55 hits, strong. Includes market law: buying a lulav from an am ha-aretz in the sabbatical year, etrog given as a gift (Sabbatical Year 8:11); binding the species (Shofar 7:6)."
+        },
+        {
+          "term": "אתרוג",
+          "gloss": "citron",
+          "museum_terms": [
+            "etrog",
+            "citron"
+          ],
+          "note": "measured 2026-08-23: 47 hits, strong. Trespass 7:4 prices an etrog at TWO PRUTOT — a market quotation for the very fruit; disqualification law by species and grafting (8:2)."
+        }
+      ],
+      "exclude_terms": []
     }
   ],
   "culture_terms_note": "The harvest query matches every culture term against LOWER(culture) AND LOWER(title). Four entries here ('Coin Weight', 'tiraz', 'inkwell', 'pen box', 'pen case') are TITLE PROXIES, not cultures: measured 2026-08-23 against data/objects.db, the Met's Fatimid glass coin weights (107 titled 'Coin Weight' overlapping 969-1250), its 24 tiraz textiles, and its inkwells carry EMPTY culture fields, so a pure culture-term perimeter silently excludes the dossier's single best object class. These proxies are all specific object titles (never generic terms) and were noise-checked: they add almost exclusively uncultured Met records, not European material. If the Met dump ever populates culture for these rows, the proxies become redundant but harmless.",
@@ -439,8 +530,8 @@
     "TEMPLE VOCABULARY IS DESCRIPTIVE LAW, NOT HIS MATERIAL WORLD. Post-Temple halakha discusses the מנורה, the Temple שלחן, the כיור, and priestly garments as textual subjects; Sefer Avodah's Temple chapters describe a building that did not exist in 12th-century Egypt. Exactly like the Bavli's מנורה/אבנט gotcha: pairing such a passage with a surviving lamp stand or belt would be close to guaranteed false and, for the menorah, religiously misleading. No Temple-vessel family is configured; אבנט stays out of dress-tiraz.",
     "The GUIDE FOR THE PERPLEXED IS EXCLUDED FROM corpus_filters pending resolution of a measured defect: exact-search for Hebrew terms inside the Guide returned 0 in two probes (dossier §3.1) — the Ibn Tibbon Hebrew version either sits under a path not yet found or is indexed as a translation the Hebrew-only filter excludes. Do not configure Guide lexemes until resolved; an English-only Guide would be a language mismatch the pipeline has never handled.",
     "COMMENTARY CONTAMINATION IS DESIGNED AROUND, NOT SOLVED: filtering on bare 'Halakhah/Mishneh Torah' pulls the whole commentary apparatus (Kessef Mishneh, Lechem Mishneh, Even Ha'azel, Steinsaltz...). corpus_filters therefore enumerate the fourteen Sefer paths individually — all fourteen verified live 2026-08-23 through the pipeline's own search_corpus (note the correct spelling is 'Sefer Nezikim'), plus Responsa/Rishonim/Rambam/Iggerot HaRambam, also verified live (צדקה = 12 hits).",
-    "EVERY LEXEME IN THIS FILE IS AN UNMEASURED PROPOSAL unless its note says otherwise. Raw counts quoted from docs/research/rambam-world-scoping.md were measured with commentary contamination and were NEVER classified by reading matched forms in context — the standard the Bavli's lexical inventory set. Nothing here may drive discovery or pairing until re-measured clean and sense-classified.",
-    "THE ZERO THAT IS A FINDING: דרהם returns 0 — Maimonides legislates valuation in Talmudic coinage, not contemporary dirhams. Recorded as pairable:false evidence about the corpus.",
+    "LEXEMES WERE MEASURED 2026-08-23 to the Bavli standard (read in context, 62 forms — docs/research/rambam-lexical-scoping.md) and their notes carry verdicts. The museum census is still unpaired: nothing here drives discovery or pairing until a review pass runs.",
+    "דרהם was reported zero under contaminated filters; clean filters return exactly 1 hit (Khiddushei HaRambam 37, dirham as Egyptian weight-measure). The correction is itself the lesson: a zero is a hypothesis about filters before it is a fact about the corpus.",
     "GENIZA DOCUMENTS ARE OUT OF SCOPE FOR THIS CENSUS BY NECESSITY, NOT DESIGN: the Princeton Geniza Project CSVs are open, but no document-ingest adapter exists yet, and the proposed 'documentary' link-type awaits Sam's editorial decision (dossier §4). This file inventories the MUSEUM side only.",
     "CAMBRIDGE GENIZA IMAGES ARE RESEARCH-ONLY. The famous Maimonides autographs are CUL shelfmarks; they can be read and cited but cannot ship to the public site without contacting genizah@lib.cam.cambridge.ac.uk terms process (genizah@lib.cam.ac.uk). JTS-via-Figgy (CC0) supplies the publishable mass.",
     "CHRISTIAN SPAIN IS EXPECTED NOISE, DELIBERATELY UNSCORED AS TARGET: broad terms pull Castile/Leon and 'Spanish (?)' records dated in-band. They are outside Maimonides' al-Andalus after the family's 1148 flight. target_place_terms therefore name Andalusian cities specifically (Córdoba, Almeria, Granada, Seville, Lucena), never bare 'Spain'; expect such records to land in other_recorded_place and stay there.",
@@ -449,5 +540,5 @@
     "DATE BAND SEMANTICS: start/end years are the MATERIAL BAND 969 (Fatimid conquest of Egypt) to 1250 (end of Ayyubid rule), not his biography (1138-1204) — same method as the Bavli's 224-651 band around 200-500 redaction.",
     "TOOLING CAVEAT RECORDED, NOT HACKED AROUND: world_inventory.assess_place hardcodes the in-perimeter scope label as 'bavli_region'. In THIS world's outputs that label means 'inside the Rambam perimeter (Egypt/Maghreb/al-Andalus)', not Babylonia. Read place.evidence, never the scope name alone."
   ],
-  "lexeme_provenance": "No Rambam-world lexeme has been measured to the Bavli lexical-inventory standard. Counts quoted in notes come from the scoping dossier's first pass (docs/research/rambam-world-scoping.md §3.2): exact field, Hebrew-only, bare Halakhah/Mishneh Torah filter — which includes commentary contamination — and WITHOUT classification by reading matched forms in context. Terms marked UNMEASURED PROPOSAL have no count at all. The fourteen Sefer corpus filters and the Iggerot path were verified live through pipeline.sefaria.search_corpus on 2026-08-23; nothing else in this file has been verified beyond the dossier's measurements."
+  "lexeme_provenance": "Every lexeme in this file was measured 2026-08-23 against exactly the corpus filters above (fourteen Sefer paths + Iggerot HaRambam) with pipeline.sefaria.search_corpus, field: exact, Hebrew/Aramaic only, deduped by ref — 62 forms searched including inflections and spelling variants — and classified by reading matched forms in context. Full tables, evidence passages, and the do-not-redo list: docs/research/rambam-lexical-scoping.md. Verdicts as of that date: 21 strong · 17 usable · 3 weak · 2 review-only · 6 reject-homograph · 8 zero-with-variants-tried. Terms carried pairable:false are measured homographs, unit-of-account terms, or review-only senses kept visible for lexical research, following the Bavli precedent (כד). Counts are version-counted raw totals per the standing Sefaria-dedup gotcha. Pre-measurement state archived at rambam.json.pre-measured-lexemes."
 }

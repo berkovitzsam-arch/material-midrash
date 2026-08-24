@@ -2,7 +2,7 @@
 
 **Reviewer:** Claude Opus 5 (curator pass, docs/prompts/2026-08-01-bavli-pilot-reviewer.md)  
 **Queue:** v5 (findspot-scored, date-repaired, sticky-reviewed), data/worlds/babylonian-talmud-pilot.json  
-**Coverage:** 438/438 candidates adjudicated — **20 shortlisted · 2 held · 416 rejected**
+**Coverage:** 430/430 candidates adjudicated — **21 shortlisted · 2 held · 407 rejected**
 
 > Shortlisting is not approval. Nothing here has been added to `data/approvals.json`, `data/claims.json`, or `site/src/data/pairings.json`. Every recommendation is `parallel`; there is no `contextual` and no `direct`. See §9.
 
@@ -140,6 +140,7 @@ Ranked by how precisely the corpus specifies what is missing. Each is an acquisi
 - **A plain undyed cloth.** The qinyan sudar material at Bava Metzia 46a:2, where the case supposes a man who does not own one. Both textiles in the inventory are decorated fragments found in Egypt.
 - **Reed or papyrus matting.** Sukkah 16a:4-5 and Shabbat 125a:2 discuss mats and even their shed shreds in physical detail. Organic matting does not survive; this gap may be irrecoverable.
 - **A plain sun-dried mudbrick.** Bava Metzia 118b:2 regulates moulding לְבֵנִים in the street. The inventory's only brick is a glazed architectural facing brick.
+- **A water pipe (צינור) with a Mesopotamian findspot.** Bava Batra 59a:4 litigates a roof pipe draining into a neighbour's courtyard; Ketubot 60a:12 clears a blocked drain on Shabbat; the mikveh baraita (Bava Kamma 67a / Bava Batra 65b) turns on how a duct is made fast to a building. The census holds exactly one pipe - a Sasanian ceramic segment from Qasr-i Abu Nasr in Fars - so the new shortlist rests on it with the geography stated plainly. A Ctesiphon or otherwise Babylonian example would upgrade this lead immediately.
 
 ## 8. Pipeline improvements, ranked by expected value
 
@@ -162,6 +163,8 @@ Ranked by how precisely the corpus specifies what is missing. Each is an acquisi
 8. **Do not run discovery again before acting on 1-4. The v2-to-v3 re-run changed 18 of 73 objects; a re-run without these fixes will reproduce the same three prefix false positives and the same coin-picture matches.** *(Expected value: process.)*
 
 **Generic museum terms purged 2026-08-03**, after this review named them. Bare `stand` removed from שולחן (it had matched a 42 cm bronze lamp stand, a plain stand and a ceramic bread stand as *tables*), bare `clay` from טיט (it had matched a 1.8 cm clay *sealing* as building mortar), and `pin` from מחט (a pin has no eye, and Shabbat 123a:12 turns on exactly that). The queue fell from 457 to 438 candidates and five objects left families they never belonged to. **All 22 adjudicated verdicts survived the re-run, because reviewed pairings are now sticky** — the first time in this project's history that a discovery re-run cost no review work. One generic term is left standing and is worth watching: `tool or implement` on מחט, a normalized type string that has not yet matched anything.
+
+**v8 delta adjudicated 2026-08-23 (ox-alpha).** Adding `wall panel` to the architecture family's exclude terms killed met:322640 (*Wall panel with a bird in roundel*) — decoration ON a wall, the same depicted-decoration class as its v7-rejected predecessors — and freed two fan-out slots that the cap filled with two Qasr-i Abu Nasr objects under **צינור**, both re-fetched live from the Met API (healthy, not degraded) with images verified HTTP 200. Both were adjudicated honestly rather than excluded. **met:323229, Drain pipe (36.30.38): shortlisted × Bava Batra 59a:4 at `parallel`** — the passages are unambiguous water-conduit law (roof drainage, purging channels, the mikveh duct baraita), the object is literally the named thing and the only pipe in the entire census, so it is retained per precedent as a named collection-gap research question with the Fars findspot stated plainly; it joins §7's acquisition list. Its other four refs are rejected as redundant within the lexeme. **met:322421, Spout in Shape of Figure (34.107.102): rejected on all five refs** — a 5 cm figural VESSEL spout is not installed conduit infrastructure; `spout` under צינור is the generic-museum-term trap again and is worth removing if it misfires once more. The seven displaced wall-panel rejects are marked superseded (`in_current_queue` false); all 22 prior non-reject verdicts survive. Queue 430 candidates; coverage reconciled to 21/2/407.
 
 ## 9. What must not be published yet
 

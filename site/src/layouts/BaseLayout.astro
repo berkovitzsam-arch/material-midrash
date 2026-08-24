@@ -25,6 +25,25 @@ if (!canonicalPath.endsWith('/')) canonicalPath = `${canonicalPath}/`;
 const siteOrigin = Astro.site ? new URL(Astro.site).origin : null;
 const canonical = siteOrigin ? new URL(canonicalPath, siteOrigin) : null;
 const socialImage = siteOrigin ? new URL(withBase('/og.png'), siteOrigin) : withBase('/og.png');
+
+// Structured data: WebSite (site identity) + one honest, minimal WebPage per page.
+// Derived only from metadata already on the page; no fabricated schema types.
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Material Midrash',
+  description,
+};
+if (siteOrigin) websiteLd.url = new URL(canonicalPath, siteOrigin).href;
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: siteTitle,
+  description,
+  url: canonical?.href,
+  image: siteOrigin ? socialImage : undefined,
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -49,6 +68,8 @@ const socialImage = siteOrigin ? new URL(withBase('/og.png'), siteOrigin) : with
     <meta property="og:image:alt" content="Material Midrash — an ancient glass oil lamp beside the title and the words: A museum of Jewish texts and their physical worlds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageLd)} />
     <slot name="head" />
   </head>
   <body class={pageClass}>

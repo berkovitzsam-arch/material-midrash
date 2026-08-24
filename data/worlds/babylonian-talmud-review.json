@@ -2,14 +2,14 @@
   "world": "babylonian-talmud",
   "reviewed_at": "2026-08-02T00:00:00+00:00",
   "reviewer": "Claude Opus 5 (curator pass, docs/prompts/2026-08-01-bavli-pilot-reviewer.md)",
-  "queue_reviewed": "v7 (generic museum terms purged), data/worlds/babylonian-talmud-pilot.json",
+  "queue_reviewed": "v8 (wall-panel exclusion + carry-forward), data/worlds/babylonian-talmud-pilot.json",
   "supersedes": "babylonian-talmud-review-v1-archived.json, which adjudicated the 108-candidate v1 queue",
   "coverage": {
-    "input_candidates": 438,
-    "reviewed_candidates": 438,
-    "shortlisted": 20,
+    "input_candidates": 430,
+    "reviewed_candidates": 430,
+    "shortlisted": 21,
     "held": 2,
-    "rejected": 416
+    "rejected": 407
   },
   "decisions": [
     {
@@ -2016,7 +2016,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2042,7 +2042,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2068,7 +2068,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2094,7 +2094,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2120,7 +2120,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2146,7 +2146,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2508,7 +2508,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2534,7 +2534,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2560,7 +2560,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -2586,7 +2586,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -3042,7 +3042,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -3068,7 +3068,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -3094,7 +3094,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -3120,7 +3120,7 @@
       "suggested_link_type": null,
       "suggested_assertion": "",
       "sources": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -6843,7 +6843,7 @@
       "suggested_assertion": "",
       "sources": [],
       "unresolved": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -8743,7 +8743,7 @@
       "suggested_assertion": "",
       "sources": [],
       "unresolved": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -9487,7 +9487,7 @@
       "suggested_assertion": "",
       "sources": [],
       "unresolved": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -9511,7 +9511,7 @@
       "suggested_assertion": "",
       "sources": [],
       "unresolved": [],
-      "in_current_queue": true
+      "in_current_queue": false
     },
     {
       "decision": "reject",
@@ -14734,6 +14734,250 @@
       "in_current_queue": true,
       "editorial_decision": "research_question",
       "editorial_decision_by": "Claude (delegated editorial authority, Sam's instruction 2026-08-23)"
+    },
+    {
+      "decision": "shortlist",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 3,
+        "historical_fit": 2,
+        "functional_fit": 2,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 36.30.38 is literally the named thing: a fired-clay drain-pipe segment, max. diam. 7.9 cm x L. ca. 23.5 cm, culture and period Sasanian, excavated at Qasr-i Abu Nasr in Fars. Record re-fetched live from the Met API this session (API healthy, not degraded); public domain; primary image returns HTTP 200. It documents that such conduits were assembled from small ceramic segments, which makes concrete both the sealable fixture of Bava Batra 59a and the weed-catchment implied by Ketubot 60a. The mikveh baraita's 'hollowed' duct could equally be wood, so the passages do not settle the material.",
+      "historical_analysis": "Qasr-i Abu Nasr is in Fars, roughly a thousand km from the Bavli's heartland; the findspot outranks the Sasanian culture label and is stated plainly. The architecture family does hold four Ctesiphon objects, so better-local architectural material exists - but not for this class: this is the ONLY pipe in the entire 1042-group census. Per project precedent (die, palette, armour, buckle) an exact type-match with an informative passage is retained as a named collection-gap research question rather than geography-rejected.",
+      "reason": "SHORTLISTED as the collection-gap research question for this lexeme: an exact object-type match to a drainage scenario set by BABYLONIAN amoraim, where the surviving segment materially clarifies the fixture being litigated. Retained despite the Fars findspot because no Mesopotamian pipe exists anywhere in the census; geography stated plainly.",
+      "suggested_link_type": "parallel",
+      "suggested_assertion": "A Sasanian ceramic drain-pipe segment (diam. 7.9 cm, length ca. 23 cm) excavated at Qasr-i Abu Nasr in FARS - not Babylonia - beside Rav Yehuda citing Shmuel on a roof pipe that drains rainwater into a neighbour's courtyard and may not be sealed (Bava Batra 59a). A labelled comparison only: the object shows such conduits could be built from small fired-clay segments, making concrete the fixture whose sealing the sugya arbitrates, but it cannot show what a Babylonian roof pipe looked like. The census contains no Mesopotamian pipe.",
+      "sources": [],
+      "unresolved": [
+        "Whether Babylonian conduits were ceramic-segment or hollowed-wood construction; the mikveh baraita (Bava Kamma 67a / Bava Batra 65b) speaks of a duct one hollows out, which suits wood",
+        "This is the only pipe in the bounded census and its findspot is Fars; a Mesopotamian example is a named acquisition target",
+        "The excavation context of 36.30.38 within Qasr-i Abu Nasr is unpublished"
+      ],
+      "candidate_id": "babylonian-talmud::architecture-building::met:323229::Bava Batra 59a:4::צינור",
+      "family": "architecture-building",
+      "object_key": "met:323229",
+      "text_ref": "Bava Batra 59a:4",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 3,
+        "historical_fit": 2,
+        "functional_fit": 2,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 36.30.38 is literally the named thing: a fired-clay drain-pipe segment, max. diam. 7.9 cm x L. ca. 23.5 cm, culture and period Sasanian, excavated at Qasr-i Abu Nasr in Fars. Record re-fetched live from the Met API this session (API healthy, not degraded); public domain; primary image returns HTTP 200. It documents that such conduits were assembled from small ceramic segments, which makes concrete both the sealable fixture of Bava Batra 59a and the weed-catchment implied by Ketubot 60a. The mikveh baraita's 'hollowed' duct could equally be wood, so the passages do not settle the material.",
+      "historical_analysis": "Qasr-i Abu Nasr is in Fars, roughly a thousand km from the Bavli's heartland; the findspot outranks the Sasanian culture label and is stated plainly. The architecture family does hold four Ctesiphon objects, so better-local architectural material exists - but not for this class: this is the ONLY pipe in the entire 1042-group census. Per project precedent (die, palette, armour, buckle) an exact type-match with an informative passage is retained as a named collection-gap research question rather than geography-rejected.",
+      "reason": "Rejected as redundant with the shortlisted Bava Batra 59a:4 pairing: the object would contribute the same single fact (clay-segment construction), and the weed-blocking detail is legible without a museum partner.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:323229::Ketubot 60a:12::צינור",
+      "family": "architecture-building",
+      "object_key": "met:323229",
+      "text_ref": "Ketubot 60a:12",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 3,
+        "historical_fit": 2,
+        "functional_fit": 2,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 36.30.38 is literally the named thing: a fired-clay drain-pipe segment, max. diam. 7.9 cm x L. ca. 23.5 cm, culture and period Sasanian, excavated at Qasr-i Abu Nasr in Fars. Record re-fetched live from the Met API this session (API healthy, not degraded); public domain; primary image returns HTTP 200. It documents that such conduits were assembled from small ceramic segments, which makes concrete both the sealable fixture of Bava Batra 59a and the weed-catchment implied by Ketubot 60a. The mikveh baraita's 'hollowed' duct could equally be wood, so the passages do not settle the material.",
+      "historical_analysis": "Qasr-i Abu Nasr is in Fars, roughly a thousand km from the Bavli's heartland; the findspot outranks the Sasanian culture label and is stated plainly. The architecture family does hold four Ctesiphon objects, so better-local architectural material exists - but not for this class: this is the ONLY pipe in the entire 1042-group census. Per project precedent (die, palette, armour, buckle) an exact type-match with an informative passage is retained as a named collection-gap research question rather than geography-rejected.",
+      "reason": "Rejected as redundant with the shortlisted Bava Batra 59a:4 pairing: here the pipe figures only as a source of running water for purging, which the pairing already illustrates.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:323229::Avodah Zarah 75a:8::צינור",
+      "family": "architecture-building",
+      "object_key": "met:323229",
+      "text_ref": "Avodah Zarah 75a:8",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 3,
+        "historical_fit": 2,
+        "functional_fit": 2,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 36.30.38 is literally the named thing: a fired-clay drain-pipe segment, max. diam. 7.9 cm x L. ca. 23.5 cm, culture and period Sasanian, excavated at Qasr-i Abu Nasr in Fars. Record re-fetched live from the Met API this session (API healthy, not degraded); public domain; primary image returns HTTP 200. It documents that such conduits were assembled from small ceramic segments, which makes concrete both the sealable fixture of Bava Batra 59a and the weed-catchment implied by Ketubot 60a. The mikveh baraita's 'hollowed' duct could equally be wood, so the passages do not settle the material.",
+      "historical_analysis": "Qasr-i Abu Nasr is in Fars, roughly a thousand km from the Bavli's heartland; the findspot outranks the Sasanian culture label and is stated plainly. The architecture family does hold four Ctesiphon objects, so better-local architectural material exists - but not for this class: this is the ONLY pipe in the entire 1042-group census. Per project precedent (die, palette, armour, buckle) an exact type-match with an informative passage is retained as a named collection-gap research question rather than geography-rejected.",
+      "reason": "Rejected: the baraita is duplicated verbatim at Bava Batra 65b:6, and its point - a hollowed duct later affixed - arguably implies wood rather than ceramic segments, weakening the type match.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:323229::Bava Kamma 67a:3::צינור",
+      "family": "architecture-building",
+      "object_key": "met:323229",
+      "text_ref": "Bava Kamma 67a:3",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 3,
+        "historical_fit": 2,
+        "functional_fit": 2,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 36.30.38 is literally the named thing: a fired-clay drain-pipe segment, max. diam. 7.9 cm x L. ca. 23.5 cm, culture and period Sasanian, excavated at Qasr-i Abu Nasr in Fars. Record re-fetched live from the Met API this session (API healthy, not degraded); public domain; primary image returns HTTP 200. It documents that such conduits were assembled from small ceramic segments, which makes concrete both the sealable fixture of Bava Batra 59a and the weed-catchment implied by Ketubot 60a. The mikveh baraita's 'hollowed' duct could equally be wood, so the passages do not settle the material.",
+      "historical_analysis": "Qasr-i Abu Nasr is in Fars, roughly a thousand km from the Bavli's heartland; the findspot outranks the Sasanian culture label and is stated plainly. The architecture family does hold four Ctesiphon objects, so better-local architectural material exists - but not for this class: this is the ONLY pipe in the entire 1042-group census. Per project precedent (die, palette, armour, buckle) an exact type-match with an informative passage is retained as a named collection-gap research question rather than geography-rejected.",
+      "reason": "Rejected: same baraita as Bava Kamma 67a:3; one physical pairing covers it, and the hollowed-duct language weakens the ceramic identification.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:323229::Bava Batra 65b:6::צינור",
+      "family": "architecture-building",
+      "object_key": "met:323229",
+      "text_ref": "Bava Batra 65b:6",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 1,
+        "historical_fit": 1,
+        "functional_fit": 0,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 34.107.102 is a figural VESSEL spout barely 5 cm long (museum object_name 'Spout'), classified sculpture-or-relief and filed in food-storage-vessels; it reached this family only through the museum term 'spout'. A vessel's pouring spout conveys liquid OUT of a container; it is not the installed drainage/conduit infrastructure every one of these passages legislates.",
+      "historical_analysis": "Qasr-i Abu Nasr in Fars, outside the Bavli region, and a decorative miniature besides. Nothing in it clarifies drainage law; wrong object and wrong place together.",
+      "reason": "Rejected on the object: a figural vessel spout is not the installed roof-drainage conduit this sugya litigates. 'Spout' under צינור repeats the generic-term trap.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:322421::Bava Batra 59a:4::צינור",
+      "family": "architecture-building",
+      "object_key": "met:322421",
+      "text_ref": "Bava Batra 59a:4",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 1,
+        "historical_fit": 1,
+        "functional_fit": 0,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 34.107.102 is a figural VESSEL spout barely 5 cm long (museum object_name 'Spout'), classified sculpture-or-relief and filed in food-storage-vessels; it reached this family only through the museum term 'spout'. A vessel's pouring spout conveys liquid OUT of a container; it is not the installed drainage/conduit infrastructure every one of these passages legislates.",
+      "historical_analysis": "Qasr-i Abu Nasr in Fars, outside the Bavli region, and a decorative miniature besides. Nothing in it clarifies drainage law; wrong object and wrong place together.",
+      "reason": "Rejected on the object: the passage concerns a duct affixed to the ground; a loose vessel spout is not that thing, whatever the shared word 'spout'.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:322421::Bava Kamma 67a:3::צינור",
+      "family": "architecture-building",
+      "object_key": "met:322421",
+      "text_ref": "Bava Kamma 67a:3",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 1,
+        "historical_fit": 1,
+        "functional_fit": 0,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 34.107.102 is a figural VESSEL spout barely 5 cm long (museum object_name 'Spout'), classified sculpture-or-relief and filed in food-storage-vessels; it reached this family only through the museum term 'spout'. A vessel's pouring spout conveys liquid OUT of a container; it is not the installed drainage/conduit infrastructure every one of these passages legislates.",
+      "historical_analysis": "Qasr-i Abu Nasr in Fars, outside the Bavli region, and a decorative miniature besides. Nothing in it clarifies drainage law; wrong object and wrong place together.",
+      "reason": "Rejected on the object: same baraita as Bava Kamma 67a:3, and the same wrong-class object.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:322421::Bava Batra 65b:6::צינור",
+      "family": "architecture-building",
+      "object_key": "met:322421",
+      "text_ref": "Bava Batra 65b:6",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 1,
+        "historical_fit": 1,
+        "functional_fit": 0,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 34.107.102 is a figural VESSEL spout barely 5 cm long (museum object_name 'Spout'), classified sculpture-or-relief and filed in food-storage-vessels; it reached this family only through the museum term 'spout'. A vessel's pouring spout conveys liquid OUT of a container; it is not the installed drainage/conduit infrastructure every one of these passages legislates.",
+      "historical_analysis": "Qasr-i Abu Nasr in Fars, outside the Bavli region, and a decorative miniature besides. Nothing in it clarifies drainage law; wrong object and wrong place together.",
+      "reason": "Rejected on the object: the pipe here is fixed water infrastructure for purging presses; a 5 cm vessel spout illuminates none of it.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:322421::Avodah Zarah 75a:8::צינור",
+      "family": "architecture-building",
+      "object_key": "met:322421",
+      "text_ref": "Avodah Zarah 75a:8",
+      "lexeme": "צינור",
+      "in_current_queue": true
+    },
+    {
+      "decision": "reject",
+      "scores": {
+        "lexical_confidence": 3,
+        "object_type_fit": 1,
+        "historical_fit": 1,
+        "functional_fit": 0,
+        "scholarly_support": 0
+      },
+      "lexical_analysis": "In all five refs צִנּוֹר / צִינוֹרָא is unambiguously a water conduit, never a homograph. Avodah Zarah 75a:8 purges a winepress by placing vessels under a pipe 'whose water flows'; Bava Kamma 67a:3 takes the duct as its classic case of a permanent name-change - initially a קְצִיצְתָּא (cut piece), now a צִינוֹרָא - and quotes the baraita about a duct hollowed out and THEN AFFIXED invalidating a mikveh; Bava Batra 65b:6 is that same baraita; Bava Batra 59a:4 is Rav Yehuda citing Shmuel on a roof pipe draining rainwater into a neighbour's courtyard; Ketubot 60a:12 lets one clear weeds blocking a drain on Shabbat. Matched forms are exact in three refs and lemmatizer variants of the same noun in two.",
+      "object_analysis": "Met 34.107.102 is a figural VESSEL spout barely 5 cm long (museum object_name 'Spout'), classified sculpture-or-relief and filed in food-storage-vessels; it reached this family only through the museum term 'spout'. A vessel's pouring spout conveys liquid OUT of a container; it is not the installed drainage/conduit infrastructure every one of these passages legislates.",
+      "historical_analysis": "Qasr-i Abu Nasr in Fars, outside the Bavli region, and a decorative miniature besides. Nothing in it clarifies drainage law; wrong object and wrong place together.",
+      "reason": "Rejected on the object: a weed-blocked drain is infrastructure; a figural vessel spout is tableware. Wrong class, and Fars besides.",
+      "suggested_link_type": null,
+      "suggested_assertion": "",
+      "sources": [],
+      "unresolved": [],
+      "candidate_id": "babylonian-talmud::architecture-building::met:322421::Ketubot 60a:12::צינור",
+      "family": "architecture-building",
+      "object_key": "met:322421",
+      "text_ref": "Ketubot 60a:12",
+      "lexeme": "צינור",
+      "in_current_queue": true
     }
   ],
   "lexical_findings": [

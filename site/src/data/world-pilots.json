@@ -2,17 +2,18 @@
   "babylonian-talmud": {
     "slug": "babylonian-talmud",
     "title": "The Physical World of the Babylonian Talmud",
-    "generated_at": "2026-08-03T23:10:19.325578+00:00",
+    "generated_at": "2026-08-23T23:49:26.262651+00:00",
     "status": "Pilot run complete; lexical and curatorial review underway",
     "stats": {
       "families": 16,
-      "catalog_objects": 66,
+      "catalog_objects": 67,
       "unique_text_refs": 557,
-      "pairing_candidates": 438,
+      "pairing_candidates": 430,
       "place_scopes": {
         "ambiguous": 1,
-        "bavli_region": 38,
-        "iranian_plateau": 19,
+        "bavli_region": 36,
+        "elsewhere": 1,
+        "iranian_plateau": 21,
         "other_recorded_place": 2,
         "unknown": 6
       }

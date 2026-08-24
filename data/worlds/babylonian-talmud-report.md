@@ -2,22 +2,23 @@
 
 **Status:** unreviewed discovery output; not approved for publication
 
-Generated `2026-08-03T23:10:19.325578+00:00` from museum records dated 224–651 and Sefaria's Babylonian Talmud corpus.
+Generated `2026-08-23T23:49:26.262651+00:00` from museum records dated 224–651 and Sefaria's Babylonian Talmud corpus.
 
 ## Pilot totals
 
 - 16 object families
-- 66 distinct museum objects
+- 67 distinct museum objects
 - 557 distinct text references
-- 438 unreviewed object–text candidates
+- 430 unreviewed object–text candidates
 
 ## Findspot of the selected objects
 
 `culture: Sasanian` is the harvest perimeter, not a Babylonian findspot. Place is now a scoring input, so an object dug at Ctesiphon in Mesopotamia outranks the same object type from Fars or Bactria. Counts are distinct objects, not candidates.
 
 - **ambiguous:** 1 (+1 to score)
-- **bavli region:** 38 (+4 to score)
-- **iranian plateau:** 19 (-4 to score)
+- **bavli region:** 36 (+4 to score)
+- **elsewhere:** 1 (-8 to score)
+- **iranian plateau:** 21 (-4 to score)
 - **other recorded place:** 2 (+0 to score)
 - **unknown:** 6 (+0 to score)
 
@@ -65,16 +66,16 @@ Generated `2026-08-03T23:10:19.325578+00:00` from museum records dated 224–651
 
 ## Markets, money, and measurement
 
-6 catalog objects; 76 proposed pairings.
+6 catalog objects; 72 proposed pairings.
 
 ### Objects
 
 - [Drachm: Bust of Hormizd II (obverse); Fire Altar with Bust (reverse)](https://clevelandart.org/art/1964.377) — 302–9 CE · Iran, (minted), Sasanian Empire (224–651 CE), reign of Hormizd II (303–309) · silver · unknown — No findspot or place recorded (score 13)
-- [Loom weight](https://www.metmuseum.org/art/collection/search/322766) — ca. 3rd–7th century CE · Sasanian · Stone · bavli region — Mesopotamia Ctesiphon (score 16)
 - [Drachm: Fire altar with bust, Zoroastrian priest holding sword left, King as priest holding sword right (reverse)](https://clevelandart.org/art/1965.316.b) — 302–309 CE · Iran, Sasanian Empire (224–651 CE), reign of Hormizd II (303–309) · silver · unknown — No findspot or place recorded (score 13)
 - [Drachm: Bust of Hormizd II, r., wearing crown (obverse)](https://clevelandart.org/art/1966.738.a) — 303–9 CE · Iran, (minted), Sasanian Empire (224–651 CE), reign of Hormizd II (303–309) · silver · unknown — No findspot or place recorded (score 13)
 - [Drachm of Bahram IV](https://www.metmuseum.org/art/collection/search/322363) — ca. 388–99 CE · Sasanian · Silver · iranian plateau — Iran (score 11)
 - [Drachm](https://www.metmuseum.org/art/collection/search/322364) — ca. 399–420 CE · Sasanian · Silver · iranian plateau — Iran (score 11)
+- [Drachm (Coin) Portraying King Varahran II](https://www.artic.edu/artworks/36673) — 238-275 · Sasanian; Persian (now Iran) · Silver · elsewhere — Greece (score 7)
 
 ### Corpus terms
 
@@ -151,16 +152,16 @@ Generated `2026-08-03T23:10:19.325578+00:00` from museum records dated 224–651
 
 ## Architecture and the built environment
 
-6 catalog objects; 39 proposed pairings.
+6 catalog objects; 35 proposed pairings.
 
 ### Objects
 
 - [Window roundel](https://www.metmuseum.org/art/collection/search/322628) — ca. 6th century CE · Sasanian · Stucco · bavli region — Mesopotamia Ctesiphon (score 16)
 - [Glazed brick](https://www.metmuseum.org/art/collection/search/322642) — ca. 3rd–7th century CE · Sasanian · Ceramic, glaze · bavli region — Mesopotamia Ctesiphon (score 16)
-- [Wall panel](https://www.metmuseum.org/art/collection/search/322385) — ca. 6th century CE · Sasanian · Stucco · bavli region — Mesopotamia probably from Ctesiphon (score 16)
 - [Grill fragment](https://www.metmuseum.org/art/collection/search/322762) — ca. 3rd–7th century CE · Sasanian · Alabaster · bavli region — Mesopotamia Ctesiphon (score 16)
 - [Colonette](https://www.metmuseum.org/art/collection/search/322787) — ca. 3rd–7th century CE · Sasanian · Ivory · bavli region — Mesopotamia Ctesiphon (score 16)
-- [Wall decoration with geometric design](https://www.metmuseum.org/art/collection/search/322630) — ca. 6th century CE · Sasanian · Stucco · bavli region — Mesopotamia Ctesiphon (score 16)
+- [Drain pipe](https://www.metmuseum.org/art/collection/search/323229) — ca. 3rd–7th century CE · Sasanian · Ceramic · iranian plateau — Iran Qasr-i Abu Nasr (score 11)
+- [Spout in Shape of Figure](https://www.metmuseum.org/art/collection/search/322421) — ca. 3rd–7th century CE · Sasanian · Ceramic · iranian plateau — Iran Qasr-i Abu Nasr (score 6)
 
 ### Corpus terms
 

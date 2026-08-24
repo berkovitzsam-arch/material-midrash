@@ -24,17 +24,18 @@
       "Talmud/Bavli/Seder Tahorot"
     ]
   },
-  "generated_at": "2026-08-03T23:10:19.325578+00:00",
+  "generated_at": "2026-08-23T23:49:26.262651+00:00",
   "status": "unreviewed discovery output; not approved for publication",
   "stats": {
     "families": 16,
-    "catalog_objects": 66,
+    "catalog_objects": 67,
     "unique_text_refs": 557,
-    "pairing_candidates": 438,
+    "pairing_candidates": 430,
     "place_scopes": {
       "ambiguous": 1,
-      "bavli_region": 38,
-      "iranian_plateau": 19,
+      "bavli_region": 36,
+      "elsewhere": 1,
+      "iranian_plateau": 21,
       "other_recorded_place": 2,
       "unknown": 6
     }
@@ -2797,35 +2798,6 @@
           }
         },
         {
-          "key": "met:322766",
-          "source": "met",
-          "source_id": "322766",
-          "title": "Loom weight",
-          "date_display": "ca. 3rd–7th century CE",
-          "culture": "Sasanian",
-          "classification": "Stone-Implements",
-          "medium": "Stone",
-          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-32039-002.jpg",
-          "page_url": "https://www.metmuseum.org/art/collection/search/322766",
-          "score": 16,
-          "matched_terms": [
-            "weight"
-          ],
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'weight'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon"
-          ],
-          "place": {
-            "scope": "bavli_region",
-            "confidence": "high",
-            "evidence": "Mesopotamia Ctesiphon",
-            "findspot_points": 6
-          }
-        },
-        {
           "key": "cleveland:141736",
           "source": "cleveland",
           "source_id": "141736",
@@ -2947,6 +2919,37 @@
             "confidence": "low",
             "evidence": "Iran",
             "findspot_points": -2
+          }
+        },
+        {
+          "key": "aic:36673",
+          "source": "aic",
+          "source_id": "36673",
+          "title": "Drachm (Coin) Portraying King Varahran II",
+          "date_display": "238-275",
+          "culture": "Sasanian; Persian (now Iran)",
+          "classification": "coin",
+          "medium": "Silver",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://www.artic.edu/iiif/2/433cbc17-4f56-a66b-f929-d9fbf3d1b26b/full/843,/0/default.jpg",
+          "page_url": "https://www.artic.edu/artworks/36673",
+          "score": 7,
+          "matched_terms": [
+            "drachm",
+            "coin"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'drachm'",
+            "title contains 'coin'",
+            "museum explicitly identifies Sasanian context",
+            "findspot elsewhere (low confidence): Greece"
+          ],
+          "place": {
+            "scope": "elsewhere",
+            "confidence": "low",
+            "evidence": "Greece",
+            "findspot_points": -8
           }
         }
       ],
@@ -3561,7 +3564,7 @@
             "weight standard",
             "weight"
           ],
-          "note": "measured 2026-08-02: 136 hits.",
+          "note": "measured 2026-08-02: 136 hits. exclude_terms 'loom weight' added 2026-08-23: the generic term 'weight' was harvesting Loom weights - textile-work equipment that belongs to כיתנא/פילכא in tools-crafts - into markets-money. The two plain stone 'Weight' records (Met 36.30.2, 36.30.3) still match.",
           "search_field": "exact",
           "pairable": true,
           "raw_total": 136,
@@ -3610,78 +3613,6 @@
         }
       ],
       "candidates": [
-        {
-          "id": "babylonian-talmud::markets-money::met:322766::Arakhin 19b:2::משקל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'weight'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'משקל' (weight)"
-          ],
-          "lexeme": {
-            "term": "משקל",
-            "gloss": "weight"
-          },
-          "object_key": "met:322766",
-          "text_ref": "Arakhin 19b:2"
-        },
-        {
-          "id": "babylonian-talmud::markets-money::met:322766::Yoma 42a:2::משקל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'weight'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'משקל' (weight)"
-          ],
-          "lexeme": {
-            "term": "משקל",
-            "gloss": "weight"
-          },
-          "object_key": "met:322766",
-          "text_ref": "Yoma 42a:2"
-        },
-        {
-          "id": "babylonian-talmud::markets-money::met:322766::Gittin 56b:16::משקל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'weight'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli lemmatizer matched 'משקל' (weight)"
-          ],
-          "lexeme": {
-            "term": "משקל",
-            "gloss": "weight"
-          },
-          "object_key": "met:322766",
-          "text_ref": "Gittin 56b:16"
-        },
-        {
-          "id": "babylonian-talmud::markets-money::met:322766::Yoma 42a:1::משקל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'weight'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli lemmatizer matched 'משקל' (weight)"
-          ],
-          "lexeme": {
-            "term": "משקל",
-            "gloss": "weight"
-          },
-          "object_key": "met:322766",
-          "text_ref": "Yoma 42a:1"
-        },
         {
           "id": "babylonian-talmud::markets-money::cleveland:140462::Bava Kamma 11a:6::זוזא",
           "score": 17,
@@ -8676,35 +8607,6 @@
           }
         },
         {
-          "key": "met:322385",
-          "source": "met",
-          "source_id": "322385",
-          "title": "Wall panel",
-          "date_display": "ca. 6th century CE",
-          "culture": "Sasanian",
-          "classification": "Stucco-Reliefs",
-          "medium": "Stucco",
-          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-24871-001.jpg",
-          "page_url": "https://www.metmuseum.org/art/collection/search/322385",
-          "score": 16,
-          "matched_terms": [
-            "wall"
-          ],
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon"
-          ],
-          "place": {
-            "scope": "bavli_region",
-            "confidence": "high",
-            "evidence": "Mesopotamia probably from Ctesiphon",
-            "findspot_points": 6
-          }
-        },
-        {
           "key": "met:322762",
           "source": "met",
           "source_id": "322762",
@@ -8763,32 +8665,63 @@
           }
         },
         {
-          "key": "met:322630",
+          "key": "met:323229",
           "source": "met",
-          "source_id": "322630",
-          "title": "Wall decoration with geometric design",
-          "date_display": "ca. 6th century CE",
+          "source_id": "323229",
+          "title": "Drain pipe",
+          "date_display": "ca. 3rd–7th century CE",
           "culture": "Sasanian",
-          "classification": "Stucco-Reliefs",
-          "medium": "Stucco",
+          "classification": "Ceramics",
+          "medium": "Ceramic",
           "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-24870-001.jpg",
-          "page_url": "https://www.metmuseum.org/art/collection/search/322630",
-          "score": 16,
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/vs36_30_38.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/323229",
+          "score": 11,
           "matched_terms": [
-            "wall"
+            "pipe",
+            "drain pipe"
           ],
           "reasons": [
             "date overlaps 224–651",
-            "title contains 'wall'",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
             "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon"
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr"
           ],
           "place": {
-            "scope": "bavli_region",
-            "confidence": "high",
-            "evidence": "Mesopotamia Ctesiphon",
-            "findspot_points": 6
+            "scope": "iranian_plateau",
+            "confidence": "medium",
+            "evidence": "Iran Qasr-i Abu Nasr",
+            "findspot_points": -4
+          }
+        },
+        {
+          "key": "met:322421",
+          "source": "met",
+          "source_id": "322421",
+          "title": "Spout in Shape of Figure",
+          "date_display": "ca. 3rd–7th century CE",
+          "culture": "Sasanian",
+          "classification": "Ceramics-Vessels",
+          "medium": "Ceramic",
+          "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ME34_107_102.jpg",
+          "page_url": "https://www.metmuseum.org/art/collection/search/322421",
+          "score": 6,
+          "matched_terms": [
+            "spout"
+          ],
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr"
+          ],
+          "place": {
+            "scope": "iranian_plateau",
+            "confidence": "medium",
+            "evidence": "Iran Qasr-i Abu Nasr",
+            "findspot_points": -4
           }
         }
       ],
@@ -9028,7 +8961,7 @@
             "wall",
             "architectural element"
           ],
-          "note": "measured 2026-08-02: 161 hits, strong.",
+          "note": "measured 2026-08-02: 161 hits, strong. exclude_terms 'wall decoration' and 'wall painting' added 2026-08-23: the generic term 'wall' was harvesting wall DECORATIONS - stucco/painted surfaces applied to a wall, sub-family-classified as such - as walls themselves. A genuine wall title still matches. exclude_term 'wall panel' added 2026-08-23 (v8): kills met:322640 'Wall panel with a bird in roundel' - same depicted-decoration-vs-object class (decoration ON a wall, not a wall), the grounds v7 used to reject its wall-decoration predecessor.",
           "search_field": "exact",
           "pairable": true,
           "raw_total": 161,
@@ -10000,78 +9933,6 @@
       ],
       "candidates": [
         {
-          "id": "babylonian-talmud::architecture-building::met:322385::Bava Batra 18a:4::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Bava Batra 18a:4"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322385::Bava Batra 22b:1::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Bava Batra 22b:1"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322385::Eruvin 77b:6::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Eruvin 77b:6"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322385::Yoma 52a:5::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Yoma 52a:5"
-        },
-        {
           "id": "babylonian-talmud::architecture-building::met:322628::Eruvin 76b:6::חלון",
           "score": 20,
           "relationship": "unreviewed object-type lead",
@@ -10088,78 +9949,6 @@
           },
           "object_key": "met:322628",
           "text_ref": "Eruvin 76b:6"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Bava Batra 18a:4::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Bava Batra 18a:4"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Bava Batra 22b:1::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Bava Batra 22b:1"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Eruvin 77b:6::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Eruvin 77b:6"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Yoma 52a:5::כותל",
-          "score": 20,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli exactly contains 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Yoma 52a:5"
         },
         {
           "id": "babylonian-talmud::architecture-building::met:322642::Shabbat 141a:18::טיט",
@@ -10396,60 +10185,6 @@
           "text_ref": "Menachot 33b:9"
         },
         {
-          "id": "babylonian-talmud::architecture-building::met:322385::Bava Batra 22b:3::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Bava Batra 22b:3"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322385::Eruvin 77b:7::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Eruvin 77b:7"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322385::Yoma 52a:6::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia probably from Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322385",
-          "text_ref": "Yoma 52a:6"
-        },
-        {
           "id": "babylonian-talmud::architecture-building::met:322628::Bava Batra 59a:7::חלון",
           "score": 18,
           "relationship": "unreviewed object-type lead",
@@ -10520,60 +10255,6 @@
           },
           "object_key": "met:322628",
           "text_ref": "Eruvin 98b:12"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Bava Batra 22b:3::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Bava Batra 22b:3"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Eruvin 77b:7::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Eruvin 77b:7"
-        },
-        {
-          "id": "babylonian-talmud::architecture-building::met:322630::Yoma 52a:6::כותל",
-          "score": 18,
-          "relationship": "unreviewed object-type lead",
-          "reasons": [
-            "date overlaps 224–651",
-            "title contains 'wall'",
-            "museum explicitly identifies Sasanian context",
-            "findspot bavli region (high confidence): Mesopotamia Ctesiphon",
-            "Bavli lemmatizer matched 'כותל' (wall)"
-          ],
-          "lexeme": {
-            "term": "כותל",
-            "gloss": "wall"
-          },
-          "object_key": "met:322630",
-          "text_ref": "Yoma 52a:6"
         },
         {
           "id": "babylonian-talmud::architecture-building::met:322642::Bava Metzia 118b:2::טיט",
@@ -10700,6 +10381,191 @@
           },
           "object_key": "met:322787",
           "text_ref": "Menachot 33b:11"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:323229::Avodah Zarah 75a:8::צינור",
+          "score": 15,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli exactly contains 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:323229",
+          "text_ref": "Avodah Zarah 75a:8"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:323229::Bava Kamma 67a:3::צינור",
+          "score": 15,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli exactly contains 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:323229",
+          "text_ref": "Bava Kamma 67a:3"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:323229::Bava Batra 59a:4::צינור",
+          "score": 13,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:323229",
+          "text_ref": "Bava Batra 59a:4"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:323229::Bava Batra 65b:6::צינור",
+          "score": 13,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:323229",
+          "text_ref": "Bava Batra 65b:6"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:323229::Ketubot 60a:12::צינור",
+          "score": 13,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'pipe'",
+            "title contains 'drain pipe'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:323229",
+          "text_ref": "Ketubot 60a:12"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:322421::Avodah Zarah 75a:8::צינור",
+          "score": 10,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli exactly contains 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:322421",
+          "text_ref": "Avodah Zarah 75a:8"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:322421::Bava Kamma 67a:3::צינור",
+          "score": 10,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli exactly contains 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:322421",
+          "text_ref": "Bava Kamma 67a:3"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:322421::Bava Batra 59a:4::צינור",
+          "score": 8,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:322421",
+          "text_ref": "Bava Batra 59a:4"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:322421::Bava Batra 65b:6::צינור",
+          "score": 8,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:322421",
+          "text_ref": "Bava Batra 65b:6"
+        },
+        {
+          "id": "babylonian-talmud::architecture-building::met:322421::Ketubot 60a:12::צינור",
+          "score": 8,
+          "relationship": "unreviewed object-type lead",
+          "reasons": [
+            "date overlaps 224–651",
+            "title contains 'spout'",
+            "museum explicitly identifies Sasanian context",
+            "findspot iranian plateau (medium confidence): Iran Qasr-i Abu Nasr",
+            "Bavli lemmatizer matched 'צינור' (pipe or conduit)"
+          ],
+          "lexeme": {
+            "term": "צינור",
+            "gloss": "pipe or conduit"
+          },
+          "object_key": "met:322421",
+          "text_ref": "Ketubot 60a:12"
         }
       ]
     },
