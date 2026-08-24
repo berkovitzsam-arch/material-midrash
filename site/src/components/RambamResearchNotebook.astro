@@ -1,0 +1,217 @@
+---
+import { rightsName, rightsUrl } from '../lib/exhibitions.js';
+
+const { research } = Astro.props;
+const { coverage, questions, holds } = research.review;
+const { currentQueue, emptyFamilies, inventory } = research;
+
+const scopeLabels = {
+  in_perimeter: 'Recorded inside the perimeter',
+  culture_derived_place: 'Egypt inferred from culture strings',
+  iranian_plateau: 'Recorded on the Iranian plateau',
+  other_recorded_place: 'Another recorded place',
+  elsewhere: 'Recorded elsewhere',
+  unknown: 'No recorded place',
+};
+
+const gapQuestions = questions.filter((lead) =>
+  (lead.workingAssertion ?? '').includes('collection-gap'));
+---
+
+<section class="inventory-results" aria-labelledby="inventory-heading">
+  <header>
+    <p class="eyebrow">The census, now real</p>
+    <h2 id="inventory-heading">A bounded Fatimid–Ayyubid field.</h2>
+    <p>The reversed census started from every date-and-culture-qualified museum record for the world Maimonides lived in — Egypt above all — and let the collections’ own metadata reveal what survived.</p>
+  </header>
+  <dl>
+    <div><dt>{inventory.stats.catalog_groups}</dt><dd>Catalog groups after structural deduplication</dd></div>
+    <div><dt>{inventory.stats.image_ready}</dt><dd>Groups with an image publishable in this noncommercial build</dd></div>
+    <div><dt>{inventory.families.length}</dt><dd>Material families found object-side</dd></div>
+    <div><dt>{inventory.stats.fragments}</dt><dd>Explicit fragments and sherds retained</dd></div>
+  </dl>
+</section>
+
+<section class="geography-ledger" aria-labelledby="geography-heading">
+  <header>
+    <p class="eyebrow">Geography ledger</p>
+    <h2 id="geography-heading">“Fatimid” is a dynasty, not always a findspot.</h2>
+    <p>Culture terms define the outer harvest perimeter. Recorded place metadata determines what counts as inside it — and where no place field exists at all, one weak tier recovers evidence honestly or not at all.</p>
+  </header>
+  <div class="geography-grid">
+    {Object.entries(inventory.stats.place_scopes).map(([scope, count]) => (
+      <article class:list={[scope === 'in_perimeter' && 'primary']}>
+        <strong>{count}</strong>
+        <h3>{scopeLabels[scope] ?? scope.replaceAll('_', ' ')}</h3>
+        <p>{scope === 'in_perimeter'
+          ? 'The strongest starting field: recorded place data inside the world’s perimeter — all of it Egypt, including Met glass coin weights recovered by exact-title proxy terms.'
+          : scope === 'culture_derived_place'
+            ? 'Weak tier. The museum record has NO place fields; “Egypt” (or another country) is inferred only from an explicit dynastic culture string. Kept visible and scored as weak until calibrated — never treated as a findspot.'
+            : scope === 'iranian_plateau'
+              ? 'Outside this world’s Mediterranean perimeter entirely.'
+              : scope === 'unknown'
+                ? 'Includes records that name Egypt without a dynasty (“Egypt, 10th century” attributes nothing) — kept unknown rather than guessed.'
+                : 'Kept visible so uncertainty is measured rather than erased.'}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="object-field inventory-families" aria-labelledby="families-heading">
+  <header>
+    <p class="eyebrow">Collection-derived taxonomy</p>
+    <h2 id="families-heading">Ten rooms the collection actually fills.</h2>
+    <p>“Missed” means the family existed in the bounded museum inventory but the first corpus pilot never searched for it. It does not mean a connection to Maimonides’ world has been found.</p>
+  </header>
+  <div class="object-family-grid">
+    {inventory.families.map((family, index) => (
+      <article>
+        <div class="family-index-row">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <em class:list={['coverage-chip', family.pilot_coverage]}>{family.pilot_coverage}</em>
+        </div>
+        <h3>{family.display}</h3>
+        <strong class="family-count">{family.count} <small>groups</small></strong>
+        <p>{family.object_types.slice(0, 4).map((item) => `${item.type} (${item.count})`).join(' · ')}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="review-ledger" aria-labelledby="review-heading">
+  <div class="review-ledger-heading">
+    <p class="eyebrow">The completed review</p>
+    <h2 id="review-heading">Rejection is knowledge.</h2>
+    <p>All {coverage.reviewed_candidates} candidates of the first discovery queue were adjudicated—every matched passage read in Hebrew against its museum record re-checked live. A shortlist is a question worth continuing—not an approval, identification, or claim that any object belonged to Maimonides or his community.</p>
+  </div>
+  <dl>
+    <div><dt>{coverage.shortlisted}</dt><dd>Questions worth continuing ({coverage.link_types.contextual} contextual · {coverage.link_types.parallel} parallel)</dd></div>
+    <div><dt>{coverage.held}</dt><dd>Waiting on one decisive museum fact</dd></div>
+    <div><dt>{coverage.rejected}</dt><dd>Wrong object kind, unit-of-account casuistry, Temple vocabulary, or out-of-perimeter geography</dd></div>
+  </dl>
+  <p class="ledger-caveat">
+    The queue held {currentQueue.candidates} candidates across
+    {currentQueue.families} families, drawn from {currentQueue.objects}
+    objects and {currentQueue.distinctRefs ?? 'its'} distinct
+    passages—of which {currentQueue.placeScopes.in_perimeter ?? 0} sit behind objects with recorded
+    place data inside the perimeter rather than merely a dynastic attribution.
+    <strong>Roughly one question per {Math.round(coverage.reviewed_candidates / coverage.shortlisted)} candidates is the honest result:</strong> the queue was dominated by twin objects absorbing duplicated ref-groups, and five families had every queue object outside the perimeter. Two shortlisted leads are published <em>only</em> as named acquisition-gap questions stating that geography plainly.
+  </p>
+</section>
+
+<section class="research-notebook" aria-labelledby="questions-heading">
+  <header>
+    <p class="eyebrow">Open research notebook — unapproved</p>
+    <h2 id="questions-heading">Publish the question. Preserve the doubt.</h2>
+    <p>These are the reviewer’s shortlisted comparisons. Each card states what is being tested and what remains unresolved. Two are labelled <em>contextual</em>: published scholarship—read in full, cited below the card—connects the passage to this kind of object, though no source read discusses the passage itself. Three are <em>parallel</em>: careful comparisons that no scholar has asserted. None of these cards has been approved; no editorial decision exists yet for this world.</p>
+  </header>
+  <div class="research-question-list">
+    {questions.map((lead, index) => (
+      <article class="research-question-card">
+        <div class="research-question-image">
+          {lead.object.imageUrl
+            ? <img src={lead.object.imageUrl} alt={lead.object.title} loading="lazy" />
+            : <div class="image-missing">Live image unavailable</div>}
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {lead.object.creditLine && (
+            <small class="research-image-credit">
+              {lead.object.creditLine} · {rightsUrl(lead.object.rights)
+                ? <a href={rightsUrl(lead.object.rights)} target="_blank" rel="license noopener">{rightsName(lead.object.rights)}</a>
+                : rightsName(lead.object.rights)}
+            </small>
+          )}
+        </div>
+        <div class="research-question-copy">
+          <div class="research-question-kicker">
+            <span>{lead.family.replaceAll('-', ' ')}</span>
+            <span>{gapQuestions.includes(lead)
+              ? 'unapproved acquisition-gap research question'
+              : `unapproved · review suggests ${lead.linkType}`}</span>
+          </div>
+          <h3>{lead.object.title} <i>beside</i> {lead.textRef}</h3>
+          <p class="question-lexeme" lang="he" dir="rtl">{lead.lexeme}</p>
+          <p>{lead.reason}</p>
+          <div class="question-facts">
+            <span>{lead.object.date}</span>
+            <span>{lead.object.medium}</span>
+            <span class:list={['place-fact', lead.object.placeScope]}>{lead.object.place}</span>
+          </div>
+          {lead.workingAssertion && (
+            <details class="question-assertion">
+              <summary>Draft working assertion — a question to test, not a claim</summary>
+              <p>{lead.workingAssertion}</p>
+            </details>
+          )}
+          {lead.unresolved.length > 0 && (
+            <div class="unresolved-list">
+              <strong>Still unresolved</strong>
+              <ul>{lead.unresolved.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          )}
+          <div class="question-actions">
+            {lead.object.pageUrl && <a href={lead.object.pageUrl} target="_blank" rel="noreferrer">Museum record ↗</a>}
+            <a href={lead.textUrl} target="_blank" rel="noreferrer">Read on Sefaria ↗</a>
+          </div>
+          {lead.sources.length > 0 && (
+            <details class="question-sources">
+              <summary>Sources read by the reviewer ({lead.sources.length})</summary>
+              <ol>
+                {lead.sources.map((source) => (
+                  <li>
+                    {source.url
+                      ? <a href={source.url} target="_blank" rel="noreferrer">{source.citation}</a>
+                      : source.citation}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+{holds.length > 0 && (
+  <section class="research-holds" aria-labelledby="holds-heading">
+    <header>
+      <p class="eyebrow">Held, with the reason stated</p>
+      <h2 id="holds-heading">One email from promotion.</h2>
+    </header>
+    <div>
+      {holds.map((lead) => (
+        <article>
+          <h3>{lead.textRef} · <span lang="he" dir="rtl">{lead.lexeme}</span></h3>
+          <p>{lead.reason}</p>
+          {lead.unresolved.map((item) => <small>{item}</small>)}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+{emptyFamilies.length > 0 && (
+  <section class="research-holds" aria-labelledby="gaps-heading">
+    <header>
+      <p class="eyebrow">Named collection gaps</p>
+      <h2 id="gaps-heading">Strong text, empty room.</h2>
+      <p>Each family below carries measured lexemes in the corpus but zero objects in the entire bounded census. That emptiness is a finding: discovery cannot be improved until an object is acquired.</p>
+    </header>
+    <div>
+      {emptyFamilies.map((family) => (
+        <article>
+          <h3>{family.display}</h3>
+          <p class="lexeme-line" lang="he" dir="rtl">
+            {family.lexemes.map((lexeme) => lexeme.term).join(' · ')}
+          </p>
+          <p>{family.lexemes.map((lexeme) => lexeme.gloss).filter(Boolean).join(', ')}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<aside class="research-disclosure">
+  <p class="eyebrow">What this page is—and is not</p>
+  <p>The census is live museum metadata. Every card above is an explicitly unapproved research question: there is no editorial-decision layer for this world yet, so nothing here is a pairing, nothing enters the curated object or text collections, and none of it appears in Explore. Citations are reproduced as the reviewer recorded them; Khamis 2014 establishes the object class and function but does not discuss Mishneh Torah, which is exactly why those leads stop at <em>contextual</em>. No pairing anywhere on this site derives from this page.</p>
+</aside>

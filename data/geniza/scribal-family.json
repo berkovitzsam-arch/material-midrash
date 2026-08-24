@@ -1,0 +1,229 @@
+{
+ "family": "scribal-book-culture",
+ "world": "rambam",
+ "generated_at": "2026-08-24T14:18:06Z",
+ "source_store": "data/geniza/pgp-documents.json (PGP Maimonides-subset, fetched_at 2026-08-23T23:18:34Z)",
+ "selection_method": "geniza.select_documents over the committed store, no network: {\"pgpids\": [900, 32286, 40551, 11114, 11395, 15830], \"library\": \"JTS\", \"has_image\": true}. Candidates surfaced first by word-anchored text queries ('autograph', 'mishneh torah') plus a 1165–1204 date-overlap query; then chosen for topic fit (letter-writing, book production/ink) and JTS-via-Figgy CC0 rights.",
+ "rights_basis": "JTS ENA/MS 8254 material digitized via Princeton Figgy; every listed IIIF manifest fetched LIVE 2026-08-24 returned HTTP 200 with license 'https://creativecommons.org/publicdomain/zero/1.0/' (verbatim). Manifest 'attribution' field is null; the holder line is carried in each manifest's Provenance metadata, quoted verbatim per document. Cambridge (CUL/T-S) material remains research-only and is excluded.",
+ "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes",
+ "gate": "bridge.claims.validate() rejects link_type 'documentary'; the tier opens only if 'documentary' is added to pipeline.geniza.EVIDENCE_TIERS_ENABLED AND a build consumer is wired. Neither has happened. This file is research-only.",
+ "documents": [
+  {
+   "pgpid": 900,
+   "shelfmark": "JTS MS 8254.7",
+   "library": [
+    "JTS"
+   ],
+   "document_type": "Letter",
+   "date_display": "Tammuz 1480",
+   "date_start": 1169,
+   "date_end": 1169,
+   "description_excerpt": "A circular of Maimonides on the ransoming of captives. Dated: Summer (Tammuz) 1169 CE. In the handwriting of Mevorakh b. Natan. With Maimonides' signature.",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/31643781-c3dc-4c5a-94fd-a258b43287fa/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "letter-writing"
+   ],
+   "why_strong": "Maimonides' own circular on ransoming captives (Tammuz 1480 sel. = summer 1169 CE), written by the scribe Mevorakh b. Natan and carrying Maimonides' signature — professional scribal production at the head of the Fustat community, in his lifetime.",
+   "proposed_passage_ref": "Mishneh Torah, Gifts to the Poor 8:10",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "pidyon shevuyim ranked above feeding the poor",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 32286,
+   "shelfmark": "JTS MS 8254.4a + JTS MS 8254.4",
+   "library": [
+    "JTS",
+    "JTS"
+   ],
+   "document_type": "Literary text",
+   "date_display": "",
+   "date_start": null,
+   "date_end": null,
+   "description_excerpt": "Mishneh Torah. Maimonides autograph. There are joins: see FGP.",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/1fbb0d66-3dae-421f-94ad-4d93fede434f/manifest",
+    "https://figgy.princeton.edu/concern/scanned_resources/516c9782-58e7-437f-a54b-9045f15f603f/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "book-production"
+   ],
+   "why_strong": "The Mishneh Torah itself, an autograph manuscript (joins per FGP) — authorial book production in the world's own corpus.",
+   "proposed_passage_ref": "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 7:1",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "the obligation for every Jewish man to write a Torah scroll",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 40551,
+   "shelfmark": "ENA NS 46.12",
+   "library": [
+    "JTS"
+   ],
+   "document_type": "Literary text",
+   "date_display": "",
+   "date_start": null,
+   "date_end": null,
+   "description_excerpt": "Fragment of a title page for a copy of the second volume of Maimonides' Mishneh Torah, Sefer Ahava (per FGP). The verso retains an exquisite rosette design whose sections have been colored yellow, blue, and red. Another fragment is fused to the verso. MCD.",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/b6c8ada4-46e8-445f-962d-00f2d904034c/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "book-production",
+    "ink"
+   ],
+   "why_strong": "Title page for a copy of MT volume 2, Sefer Ahavah, with a polychrome rosette (yellow, blue, red) — professional book decoration, ink craft.",
+   "proposed_passage_ref": "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 7:1",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "self-referential: a decorated copy's front matter beside the laws of writing sacred texts",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 11114,
+   "shelfmark": "ENA 2687.1",
+   "library": [
+    "JTS"
+   ],
+   "document_type": "List or table",
+   "date_display": "",
+   "date_start": null,
+   "date_end": null,
+   "description_excerpt": "Book list. Dating: Probably 13th century, as the latest book mentioned is Sefer ha-Madaʿ (from the Mishneh Torah) by Maimonides. (Information from Allony.)",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/311bc9b1-1f08-4660-a83c-990e2ed31850/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "book-culture",
+    "libraries"
+   ],
+   "why_strong": "A private book list whose latest item is Sefer ha-Madaʿ (per Allony) — evidence of the Mishneh Torah circulating in Egyptian private libraries within decades of composition.",
+   "proposed_passage_ref": "Mishneh Torah, Foundations of the Torah 1",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "opening of Sefer ha-Madaʿ, the very work the list records",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 11395,
+   "shelfmark": "JTS MS 8254.11",
+   "library": [
+    "JTS"
+   ],
+   "document_type": "Legal document",
+   "date_display": "",
+   "date_start": null,
+   "date_end": null,
+   "description_excerpt": "Legal document. Bill of attorney, written by Yosef b. Shemuʾel Halevi and approved by Maimonides, in his own hand. Published: מע\"פ פרידמן, \r ר' משה בן מימון בתעודות משפטיות מן הגניזה, שנתון המשפט העברי, יד-טו (תשמח-תשמט), עמ' 180-181. \r Names mentioned: סלימאן, מוסי, אבו אלמנגא, מחאסן\r Signed by: Sh",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/7c6faebb-bc5d-4c16-a0be-bb7392c4bd91/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "letter-writing",
+    "legal-scribal-practice"
+   ],
+   "why_strong": "Bill of attorney written by the professional scribe Yosef b. Shemuʾel Halevi and approved by Maimonides in his own hand (publ. Friedman) — the scribe-and-authorizer workflow made physical.",
+   "proposed_passage_ref": "Mishneh Torah, Testimony 3:12",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "deed formalities: signatures and authorization on documents",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 15830,
+   "shelfmark": "JTS MS 8254.10",
+   "library": [
+    "JTS"
+   ],
+   "document_type": "Legal query or responsum",
+   "date_display": "",
+   "date_start": null,
+   "date_end": null,
+   "description_excerpt": "A legal query to Maimonides written by Yosef b. Shemuel b. Saʿadya and an autograph reply by Maimonides. Published in Maimonides Responsa (Blau) no. 273. The query is dealing with a circumciser who use to perform circumcision in the villages. He had a quarrel with another person, a physician, who us",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/afdb471d-1bf9-4ed8-8e3f-5051fcc9eceb/manifest"
+   ],
+   "manifest_http_status": 200,
+   "rights": {
+    "license_verbatim": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_field_in_manifest": null,
+    "provenance_metadata_verbatim": "Images provided by the Jewish Theological Seminary Library (JTSL)",
+    "verified_live": "2026-08-24, HTTP 200 on every listed manifest"
+   },
+   "credit_line_proposed": "Courtesy of the Jewish Theological Seminary Library (JTSL)",
+   "topics": [
+    "letter-writing",
+    "dictation"
+   ],
+   "why_strong": "Legal query of Yosef b. Shemuel b. Saʿadya with an autograph reply by Maimonides (Blau no. 273), on a village circumciser — responsum writing as daily scribal output.",
+   "proposed_passage_ref": "Mishneh Torah, Circumcision 2:1",
+   "proposed_passage_ref_verified_live": true,
+   "passage_note": "laws of circumcision, the responsum's subject matter",
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  }
+ ],
+ "also_live_verified_not_selected": [
+  {
+   "pgpid": 10175,
+   "shelfmark": "ENA 3453.7",
+   "reason": "Two autograph signatures of Moshe Maimonides on a piyyut sheet margin (found 2022) — strong but thin content for pairing.",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/6850019e-b6bc-4b3a-8674-aa0495b5a23e/manifest"
+   ],
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  },
+  {
+   "pgpid": 34328,
+   "shelfmark": "ENA 3768.2",
+   "reason": "Hebrew letter dated 1172–1204 mentioning Maimonides — kept as alternate while the six above cover the topics better.",
+   "manifest_urls": [
+    "https://figgy.princeton.edu/concern/scanned_resources/11bc9e7d-f449-43df-9455-32ab053ad1a4/manifest"
+   ],
+   "evidence_tier_status": "documentary tier: NOT ENABLED — nothing here publishes"
+  }
+ ],
+ "honest_gaps": [
+  "The committed store is the Maimonides SUBSET (851 of 36,191). No document about pens/kolmus, inkwells or tefillin-writing as objects exists IN THIS SUBSET; those topics are represented only indirectly (book production, autographs, chancery letters). The full CSV snapshot may hold direct pen/ink orders — re-select after a full-store commit before concluding absence.",
+  "Every selected date except PGPID 900 is derived from internal dating or scholarly identification, not a written year in the fragment; treat date_display accordingly.",
+  "Transcription reuse terms are unverified (scoping dossier §5); nothing here publishes transcription text either."
+ ]
+}

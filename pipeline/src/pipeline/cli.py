@@ -17,6 +17,7 @@ from pipeline import db
 from pipeline import geniza as geniza_mod
 from pipeline.candidates import Candidate
 from pipeline.sources import aic, british_museum, cleveland, europeana, manual, met
+from pipeline import registrar as registrar_mod
 from pipeline import world_build
 from pipeline import world_discovery
 from pipeline import world_inventory
@@ -468,6 +469,20 @@ def cmd_geniza_report(args) -> int:
     return 0
 
 
+def cmd_verify_links(args) -> int:
+    """Check every external URL the project publishes; write the health report."""
+    root = Path(args.repo_root).resolve()
+    output = Path(args.output)
+    report, exit_code = registrar_mod.run_audit(
+        root,
+        delay=args.delay_ms / 1000.0,
+        timeout=args.timeout,
+        output=output,
+    )
+    print(f"\nreport written to {output}")
+    return exit_code
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -570,6 +585,34 @@ def main(argv=None) -> int:
         help="report path (default data/geniza/pgp-report.md)",
     )
     geniza_report_cmd.set_defaults(func=cmd_geniza_report)
+
+    verify_cmd = sub.add_parser(
+        "verify-links",
+        help="check every external URL the project publishes or depends on",
+    )
+    verify_cmd.add_argument(
+        "--output",
+        default="data/link-health/report.json",
+        help="report path (default data/link-health/report.json)",
+    )
+    verify_cmd.add_argument(
+        "--repo-root",
+        default=str(REPO_ROOT),
+        help="repository root containing data/ and site/ (default: this repo)",
+    )
+    verify_cmd.add_argument(
+        "--delay-ms",
+        type=int,
+        default=250,
+        help="politeness delay between sequential requests, milliseconds",
+    )
+    verify_cmd.add_argument(
+        "--timeout",
+        type=float,
+        default=15.0,
+        help="per-request timeout in seconds",
+    )
+    verify_cmd.set_defaults(func=cmd_verify_links)
 
     args = parser.parse_args(argv)
     return args.func(args)

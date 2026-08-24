@@ -1928,3 +1928,40 @@ everything from artifacts at build time.
 Next-cycle menu (CEO's): curate the Rambam 321 (needs its own reviewer prompt variant); Registrar
 role still to stand up as standing link-health CI; Geniza prototype family once Sam rules on
 `documentary`; deployment still two commands away.
+
+### 2026-08-24 — Second org round: Registrar stands up, Rambam world fully reviewed, Geniza prototype verified (ox-alpha)
+
+Four roles deployed; every deliverable verified.
+
+- **REGISTRAR (new standing role).** `pipeline verify-links` audits every external URL the project
+  publishes or depends on — first live run: **2,997 URLs, exactly 2 dead images** (met:322642/32.150.15,
+  the known incident, and met:322640's DP-42021-001.jpg — a second Met file replacement we did not know
+  about). Host-behavior table encodes bot-walls (Met HTML pages 429, Cleveland/artic 403, Incapsula
+  200-challenges) so UNVERIFIABLE ≠ DEAD. Wired into weekly.yml as informational CI with report artifact.
+  **Both dead objects are on no public surface; fixes wait on the Met API (degraded again today) — do not
+  hand-patch unverifiable replacement URLs.** Tests → 369.
+- **RAMBAM CURATOR.** All **321 candidates adjudicated — 5 shortlisted (2 contextual · 3 parallel) ·
+  1 held · 315 rejected**; 162 passages read in Hebrew; all shortlisted/held objects re-verified live.
+  Flagship: **Theft 8:4 × Fatimid glass coin weights, `contextual`** — MT prescribes glass weights because
+  metal "rusts and diminishes"; Khamis 2014 (*'Atiqot* 77) read in full open-access. Collection gaps named:
+  ritual-objects confirmed empty, plus money/seals/lighting/scribal-implements. Pipeline finding #1: cap
+  displacement starved the money family's only real coin while mismatched glass weights absorbed its
+  candidates. Artifacts: rambam-review.json + rambam-review-report.md.
+- **DOCUMENTARY-MECHANISM ENGINEER.** `select_documents` + `validate_documentary_claim` built with named
+  error contract; gate (`EVIDENCE_TIERS_ENABLED`) test-pinned shut — enabling later is one frozenset entry
+  plus a deliberately-unwritten build consumer. Prototype scribal family in data/geniza/scribal-family.json:
+  **six CC0 JTS documents live-verified, two in Maimonides' own hand** (PGPID 15830 autograph reply Blau 273;
+  PGPID 11395 his autograph approval on a bill of attorney), each rights-verbatim from live manifests.
+  Honest gap recorded: the committed 851-doc subset has no kolmus/ink documents — widening selection needs
+  the full-store path. Tests → 389.
+- **PRODUCT ENGINEER.** Rambam world now renders its own research notebook (parallel component; Bavli's left
+  untouched): census headline, place-scope ledger incl. the culture_derived_place tier explained honestly,
+  321/5/1/315 ledger derived at build time, five question cards with assertions and working DOI link for
+  Khamis, hold reason verbatim, collection gaps from pilot families where objects=0. Script-checked HTML
+  matches JSONs exactly; both build modes green.
+
+Final state: **389 tests · 67 pages · 0 broken anchors · clean tree.**
+
+Next-cycle menu: fix the 2 dead images when the Met API stabilizes; curate nothing further until new dated
+objects land (both worlds' queues fully reviewed); Sam's three unlocks unchanged (push to deploy;
+`documentary` tier ruling — machinery now literally one line + a consumer; Humboldt brick date).

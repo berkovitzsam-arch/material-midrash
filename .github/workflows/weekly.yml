@@ -30,6 +30,23 @@ jobs:
       - name: Build site
         run: cd site && npm ci && npm run build
 
+      # Link health audit: runs AFTER the rebuild so it checks exactly what a
+      # fresh build would publish. Informational only for now -- failures are
+      # printed loudly and the report is uploaded as an artifact, but they do
+      # not fail the workflow. DEAD/BROKEN-TLS exit nonzero inside the step;
+      # continue-on-error keeps the run green until Sam decides on enforcement.
+      - name: Verify published links
+        id: link_health
+        continue-on-error: true
+        run: python -m pipeline.cli verify-links --output data/link-health/report.json
+
+      - name: Upload link-health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-health-report
+          path: data/link-health/report.json
+
       - name: Commit refreshed portion
         run: |
           git config user.name "github-actions[bot]"

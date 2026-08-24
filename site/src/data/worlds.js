@@ -70,7 +70,7 @@ export const worlds = [
     titleHe: 'עולמו החומרי של הרמב״ם',
     place: 'From al-Andalus to Fustat',
     period: 'Twelfth–early thirteenth centuries',
-    phase: 'Next world · research prospectus',
+    phase: 'Open world · research notebook, unapproved',
     deck: 'Medicine, manuscripts, trade, dress, food, and domestic life across the Mediterranean world Maimonides moved through.',
     premise: 'The Rambam does not belong to one static place or one kind of writing. This collection follows a life across regions and separates the prescribed world of the Mishneh Torah from the observed worlds of responsa, letters, medicine, and communal documents.',
     corpus: [

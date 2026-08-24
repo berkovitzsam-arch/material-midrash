@@ -538,7 +538,10 @@ h3 { font-size: 1.5rem; }
 .unresolved-list li { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .question-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0; }
 .question-actions a { color: var(--gold); font: 600 .68rem 'Work Sans', sans-serif; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
-.question-sources { border-top: 1px solid var(--line); padding-top: 1rem; }
+.question-assertion { border-top: 1px solid var(--line); padding-top: 1rem; }
+.question-assertion summary { cursor: pointer; color: var(--muted); font: .68rem 'Work Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.question-assertion p { margin: 1.2rem 0 0; color: var(--muted); font-size: .92rem; }
+.question-sources { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
 .question-sources summary { cursor: pointer; color: var(--muted); font: .68rem 'Work Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
 .question-sources ol { padding-left: 1.2rem; }
 .question-sources li { margin-top: 1.3rem; color: var(--muted); font-size: .82rem; }

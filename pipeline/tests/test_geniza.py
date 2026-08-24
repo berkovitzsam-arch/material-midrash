@@ -250,6 +250,173 @@ def test_large_store_commits_the_maimonides_subset_with_counts_intact():
         slim.get("committed_scope", "") == "maimonides-subset"
 
 
+# --- selection ---------------------------------------------------------------
+
+def make_store():
+    docs = [
+        make_doc(1, maimonides=True),
+        make_doc(2),
+        make_doc(3, maimonides=True),
+        make_doc(4),
+    ]
+    docs[0]["description"] = "Letter concerning an inkwell and reed pens"
+    docs[0]["library"] = ["JTS"]
+    docs[0]["iiif_manifests"] = ["https://example.org/m1"]
+    docs[0]["has_image"] = True
+    docs[0]["date_start"] = 1165
+    docs[0]["date_end"] = 1204
+    docs[0]["tags"] = ["scribal", "kolmus"]
+    docs[1]["shelfmark"] = "T-S 16.314"
+    docs[1]["library"] = ["CUL"]
+    docs[1]["date_start"] = 1050
+    docs[1]["date_end"] = 1080
+    docs[2]["tags"] = ["tefillin"]
+    docs[3]["date_display"] = ""
+    return {"documents": docs}
+
+
+def test_select_by_pgpid_list():
+    store = make_store()
+    selected = geniza.select_documents(store, {"pgpids": [3, 1]})
+    assert [doc["pgpid"] for doc in selected] == [1, 3], (
+        "selection must be deterministically ordered by pgpid"
+    )
+
+
+def test_select_unknown_pgpids_are_silently_absent_not_errors():
+    assert geniza.select_documents(make_store(), {"pgpids": [999]}) == []
+
+
+def test_select_by_library_matches_any_of_the_fragments_libraries():
+    store = make_store()
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        store, {"library": "JTS"})] == [1]
+    store["documents"][1]["library"] = ["CUL", "AIU"]
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        store, {"library": ["AIU", "JTS"]})] == [1, 2]
+
+
+def test_select_has_image_filters_on_manifest_presence():
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        make_store(), {"has_image": True})] == [1]
+
+
+def test_select_date_range_uses_overlap_not_containment():
+    # 1050-1080 overlaps a 1070-1100 query even though neither contains the other
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        make_store(), {"date_start": 1070, "date_end": 1100})] == [2]
+    # a range after every document's end matches nothing
+    assert geniza.select_documents(
+        make_store(), {"date_start": 1300, "date_end": 1400}) == []
+    assert sorted(doc["pgpid"] for doc in geniza.select_documents(
+        make_store(),
+        {"date_start": 1000, "date_end": 1250},
+    )) == [1, 2]
+
+
+def test_select_date_range_excludes_undated_documents():
+    # doc 4 has no derived years; an overlap query cannot honestly include it
+    assert all(doc["pgpid"] != 4 for doc in geniza.select_documents(
+        make_store(), {"date_start": 800, "date_end": 1900}))
+
+
+def test_select_free_text_searches_description_and_tags_case_insensitive():
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        make_store(), {"text": "inkwell"})] == [1]
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        make_store(), {"text": "KOLMUS"})] == [1]
+    assert [doc["pgpid"] for doc in geniza.select_documents(
+        make_store(), {"text": "tefillin"})] == [3]
+    # multiple terms are ANDed
+    assert geniza.select_documents(
+        make_store(), {"text": "inkwell tefillin"}) == []
+
+
+def test_select_free_text_is_word_anchored_not_substring():
+    # the project's documented generic-term trap: bare `pen` once harvested
+    # "Pendant", `stand` once matched "standing". Text selection must not
+    # reintroduce it.
+    store = make_store()
+    doc = make_doc(9)
+    doc["description"] = "He opened the case beside the pendant display"
+    store["documents"].append(doc)
+    assert [d["pgpid"] for d in geniza.select_documents(
+        store, {"text": "pen"})] == [1], (
+        "'pen' must match 'reed pens' but never 'opened' or 'pendant'"
+    )
+    assert geniza.select_documents(store, {"text": "open"}) == []
+    assert [d["pgpid"] for d in geniza.select_documents(
+        store, {"text": "pendant"})] == [9]
+    # the plural query form also works against plural text
+    assert [d["pgpid"] for d in geniza.select_documents(
+        store, {"text": "pens"})] == [1]
+
+
+def test_select_accepts_a_bare_document_list_and_combines_filters():
+    docs = make_store()["documents"]
+    combined = geniza.select_documents(docs, {
+        "has_image": True, "library": "JTS",
+        "date_start": 1100, "date_end": 1250, "text": "pens",
+    })
+    assert [doc["pgpid"] for doc in combined] == [1]
+
+
+def test_select_with_empty_query_returns_everything_deterministically():
+    store = make_store()
+    selected = geniza.select_documents(store, {})
+    assert [doc["pgpid"] for doc in selected] == [1, 2, 3, 4]
+
+
+# --- documentary tier machinery ---------------------------------------------
+
+def valid_documentary_claim():
+    return {
+        "claim_id": "geniza-doc-1",
+        "passage_refs": ("Mishneh Torah, Matnot Aniyim 8:10",),
+        "assertion": "A Geniza circular about ransoming captives.",
+        "link_type": "documentary",
+        "pgpid": 900,
+        "shelfmark": "JTS MS 8254.7",
+        "manifest_url": "https://figgy.princeton.edu/concern/scanned_resources/x/manifest",
+        "rights_note": "https://creativecommons.org/publicdomain/zero/1.0/",
+    }
+
+
+def test_valid_documentary_claim_passes():
+    assert geniza.validate_documentary_claim(valid_documentary_claim()) == []
+
+
+def test_documentary_claim_missing_each_element_fails_with_named_error():
+    base = valid_documentary_claim()
+    cases = {
+        "document reference": {"pgpid": None, "shelfmark": ""},
+        "image-or-manifest link": {"manifest_url": "", },
+        "rights note": {"rights_note": "  "},
+        "passage_ref": {"passage_refs": ()},
+    }
+    for expected_fragment, overrides in cases.items():
+        claim = dict(base)
+        claim.update(overrides)
+        if expected_fragment == "document reference":
+            del claim["pgpid"], claim["shelfmark"]
+        if expected_fragment == "passage_ref":
+            claim.pop("passage_refs")
+        problems = geniza.validate_documentary_claim(claim)
+        assert problems, f"{expected_fragment} removal must produce a problem"
+        joined = " | ".join(problems)
+        assert expected_fragment.split()[0] in joined.lower() or \
+            expected_fragment in joined, (
+            f"removing {expected_fragment} must name it; got: {joined}"
+        )
+
+
+def test_documentary_claim_requires_a_real_link_shape():
+    claim = valid_documentary_claim()
+    claim["manifest_url"] = "not-a-url"
+    problems = geniza.validate_documentary_claim(claim)
+    assert any("image-or-manifest" in problem.lower() for problem in problems)
+
+
 # --- documentary tier spec (design only; not wired) -------------------------
 
 def test_documentary_tier_is_specified():
@@ -280,6 +447,19 @@ def test_documentary_tier_is_not_wired_into_claim_gating():
     )
     problems = claims.validate([claim])
     assert any("unknown link_type 'documentary'" in p for p in problems)
+
+
+# --- evidence-tier gate (spec only; enabling is a deliberate one-line act) ---
+
+def test_documentary_tier_is_not_enabled_and_gate_reports_that():
+    assert "documentary" not in geniza.EVIDENCE_TIERS_ENABLED
+    assert geniza.tier_is_enabled("parallel")
+    assert geniza.tier_is_enabled("contextual")
+    assert not geniza.tier_is_enabled("documentary"), (
+        "the gate must stay closed until Sam rules on the documentary tier; "
+        "enabling is adding 'documentary' to EVIDENCE_TIERS_ENABLED and "
+        "nothing else"
+    )
 
 
 # --- CLI wiring -------------------------------------------------------------

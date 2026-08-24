@@ -71,6 +71,165 @@ MAIMONIDES_EVIDENCE_FIELDS = (
     "formerly_believed_to_be_mentioned",
 )
 
+# --- evidence-tier gate ------------------------------------------------------
+
+# The publication gate for evidence link types. Build/world code consults
+# `tier_is_enabled` before accepting any pairing whose link_type is not in
+# this set; the set below mirrors bridge.claims.LINK_TYPES today.
+#
+# ENABLING THE DOCUMENTARY TIER LATER IS A ONE-LINE CHANGE: add "documentary"
+# to EVIDENCE_TIERS_ENABLED. That single edit is the whole switch. Everything
+# else is already built and tested: DOCUMENTARY_TIER records the spec,
+# validate_documentary_claim enforces it per claim, and the prototype family
+# artifact (data/geniza/scribal-family.json) already carries per-document
+# rights notes captured verbatim from live IIIF manifests. Until that line
+# changes, claims.validate() rejects 'documentary' (pinned by test), so no
+# pairing carrying it can reach any build or publishing path.
+#
+# Deliberately NOT wired here: no site code, world-build compiler, or CLI
+# command reads geniza.EVIDENCE_TIERS_ENABLED yet. Wiring those consumers in
+# is part of the same future decision, not a prerequisite hidden in this
+# module. Nothing public changes until Sam rules and a consumer lands.
+EVIDENCE_TIERS_ENABLED = frozenset({"direct", "contextual", "parallel"})
+
+
+def tier_is_enabled(name: str) -> bool:
+    return name in EVIDENCE_TIERS_ENABLED
+
+
+# --- selection ----------------------------------------------------------------
+
+
+def _as_documents(store) -> list[dict]:
+    """Accept either a full payload dict or a bare list of documents."""
+    if isinstance(store, dict):
+        return store.get("documents", [])
+    return list(store)
+
+
+def select_documents(store, query_spec: dict | None = None) -> list[dict]:
+    """Pure selection over the committed document store. No network.
+
+    `query_spec` keys (all optional, combined with AND):
+      pgpids      -- list of PGPIDs to keep (unknown ids are silently absent)
+      library     -- str or list; keeps documents where ANY fragment's library
+                     matches one of the given names
+      has_image   -- bool; True keeps only documents with IIIF manifests
+      date_start / date_end -- keep documents whose [date_start, date_end]
+                     range overlaps the query range. Overlap, not containment:
+                     1050-1080 overlaps a 1055-1060 query. Undated documents
+                     are excluded by a date filter because absence of dates
+                     cannot honestly overlap anything (the unknown-findspot
+                     gotcha generalized: missing data must not be rewarded).
+      text        -- free text; every whitespace-separated term must appear
+                     case-insensitively in the description or tags. Terms are
+                     word-boundary-anchored at BOTH ends with an optional
+                     plural suffix, so `pen` never matches "pendant" or
+                     "opened" (the generic-substring trap documented in the
+                     world-discovery matcher; see AI Handoff Gotchas)
+
+    Returns documents ordered deterministically by pgpid.
+    """
+    query_spec = query_spec or {}
+    pgpid_filter = query_spec.get("pgpids")
+    libraries = query_spec.get("library")
+    if isinstance(libraries, str):
+        libraries = {libraries}
+    elif libraries is not None:
+        libraries = set(libraries)
+    has_image = query_spec.get("has_image")
+    query_start = query_spec.get("date_start")
+    query_end = query_spec.get("date_end")
+    text_terms = (query_spec.get("text") or "").lower().split()
+
+    selected = []
+    for doc in sorted(_as_documents(store), key=lambda doc: doc["pgpid"]):
+        if pgpid_filter is not None and doc["pgpid"] not in set(pgpid_filter):
+            continue
+        if libraries is not None and not libraries.intersection(doc["library"]):
+            continue
+        if has_image is not None and doc["has_image"] != has_image:
+            continue
+        if query_start is not None or query_end is not None:
+            if doc["date_start"] is None or doc["date_end"] is None:
+                continue
+            if doc["date_start"] > (query_end or float("inf")):
+                continue
+            if doc["date_end"] < (query_start or float("-inf")):
+                continue
+        if text_terms:
+            haystack_parts = [doc["description"], *doc["tags"]]
+            haystack = " ".join(haystack_parts).lower()
+            if not all(
+                re.search(rf"\b{re.escape(term)}s?\b", haystack)
+                for term in text_terms
+            ):
+                continue
+        selected.append(doc)
+    return selected
+
+
+# --- documentary-tier claim validation ---------------------------------------
+
+
+_URL_SHAPE = re.compile(r"^https?://\S+$")
+
+
+def validate_documentary_claim(claim: dict) -> list[str]:
+    """Enforce DOCUMENTARY_TIER on one proposed documentary evidence claim.
+
+    A documentary claim asserts that a specific primary Geniza document
+    attests an object/practice beside a specific passage. Per the recorded
+    spec it must carry, with problems named after what is missing:
+
+      1. a document reference -- PGPID and/or shelfmark,
+      2. an image-or-manifest link -- an http(s) IIIF manifest URL (or image URL),
+      3. a rights note -- the license/holder statement for the cited image,
+         recorded VERBATIM from the live manifest at capture time, and
+      4. passage_refs -- the text side of the pairing.
+
+    This validates the CLAIM'S OWN completeness only. It does NOT publish
+    anything and does not open the gate: bridge.claims.validate() still
+    rejects link_type 'documentary', and the tier stays closed until it is
+    added to EVIDENCE_TIERS_ENABLED (see the gate block above).
+
+    Returns human-readable problems; empty list means the claim is complete.
+    """
+    problems: list[str] = []
+    claim_id = claim.get("claim_id", "<unnamed>")
+
+    pgpid = claim.get("pgpid")
+    shelfmark = (claim.get("shelfmark") or "").strip()
+    if not (isinstance(pgpid, int) and pgpid > 0) and not shelfmark:
+        problems.append(
+            f"{claim_id}: missing document reference "
+            "(a documentary claim needs a PGPID and/or shelfmark)"
+        )
+
+    manifest_url = (claim.get("manifest_url") or "").strip()
+    image_url = (claim.get("image_url") or "").strip()
+    link = manifest_url or image_url
+    if not link or not _URL_SHAPE.match(link):
+        problems.append(
+            f"{claim_id}: missing image-or-manifest link "
+            "(an http(s) IIIF manifest URL or image URL is required)"
+        )
+
+    rights_note = (claim.get("rights_note") or "").strip()
+    if not rights_note:
+        problems.append(
+            f"{claim_id}: missing rights note "
+            "(the license/holder statement must be recorded verbatim from "
+            "the live manifest at capture time)"
+        )
+
+    passage_refs = claim.get("passage_refs") or ()
+    if not tuple(passage_refs):
+        problems.append(f"{claim_id}: missing passage_ref (no text side)")
+
+    return problems
+
+
 DOCUMENTARY_TIER = {
     "name": "documentary",
     # Fifth evidence class alongside parallel/contextual/direct.

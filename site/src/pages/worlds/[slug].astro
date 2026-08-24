@@ -2,9 +2,11 @@
 import { withBase } from '../../lib/base.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorldResearchNotebook from '../../components/WorldResearchNotebook.astro';
+import RambamResearchNotebook from '../../components/RambamResearchNotebook.astro';
 import { worlds } from '../../data/worlds.js';
 import pilotSummaries from '../../data/world-pilots.json';
 import { bavliResearch } from '../../data/bavli-research.js';
+import { rambamResearch } from '../../data/rambam-research.js';
 
 export function getStaticPaths() {
   return worlds.map((world) => ({ params: { slug: world.slug }, props: { world } }));
@@ -14,7 +16,9 @@ const { world } = Astro.props;
 const currentIndex = worlds.findIndex((item) => item.slug === world.slug);
 const next = worlds[(currentIndex + 1) % worlds.length];
 const pilot = pilotSummaries[world.slug];
-const research = world.slug === 'babylonian-talmud' ? bavliResearch : null;
+const research = world.slug === 'babylonian-talmud' ? bavliResearch
+  : world.slug === 'rambam' ? rambamResearch
+  : null;
 ---
 <BaseLayout title={world.title} description={world.deck} canonicalPath={`/worlds/${world.slug}/`} pageClass="world-page">
   <article>
@@ -54,7 +58,9 @@ const research = world.slug === 'babylonian-talmud' ? bavliResearch : null;
       </section>
     )}
 
-    {research && <WorldResearchNotebook research={research} />}
+    {research && (world.slug === 'rambam'
+      ? <RambamResearchNotebook research={research} />
+      : <WorldResearchNotebook research={research} />)}
 
     <section class="world-scope">
       <div class="world-scope-heading">
