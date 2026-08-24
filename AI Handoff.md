@@ -38,15 +38,17 @@ Read Gotchas before touching anything — several were paid for in wasted runs. 
 2. **Approved world pairings now have a publication path**: `pipeline world-build` compiles
    them (rights gate first, citation gate for contextual) into
    `site/src/data/world-pairings.json`, rendered as an "Approved pairings" section on the
-   Bavli world page. **Nothing is public until deployment**, which remains blocked on
-   Sam choosing a target.
+   Bavli world page. Six approved Geniza documentary pairings also compile into
+   `site/src/data/documentary-pairings.json` and lead the Rambam page. **Nothing is public
+   until deployment**, which is currently blocked only on reauthenticating GitHub and
+   creating the intended repository.
 3. **The binding constraint remains the object side.** §7 of
    `data/worlds/babylonian-talmud-review-report.md` lists ten acquisition targets. New
    discovery runs against the same collection cannot produce better results.
 4. **Archive before overwriting anything in `data/worlds/`; none of it is in git.**
    A previous agent destroyed the v1 review JSON this way.
 
-Run tests with `.venv/bin/python -m pytest pipeline` from the repo root (343 passing).
+Run tests with `.venv/bin/python -m pytest pipeline` from the repo root (414 passing).
 The CLI additionally needs the package installed (`pip install -e ./pipeline` — done in
 `.venv`). The system Python on this machine has neither `pytest` nor `requests` — use the
 venv.
@@ -59,23 +61,23 @@ venv.
 | Atlas plan | Written: `docs/superpowers/plans/2026-07-24-sefaria-museums-v1.md`, 15 tasks |
 | Bridge spec | Written, pending Sam's review |
 | Bridge plan | Written: `docs/superpowers/plans/2026-07-24-bridge-layer.md`, 9 tasks |
-| Atlas pipeline | **Built and tested**, 214 tests passing |
+| Atlas pipeline | **Built and tested**, 414 repository-wide pipeline tests passing |
 | Museum ingest | Local DB currently **156,074 objects** — Met 104,545 · Cleveland 40,565 · AIC 10,964. This differs from the 156,941 recorded after the original ingest; cause uninvestigated. A British Museum CSV-export adapter is built but no real British Museum export has been ingested yet. |
 | Concept spine | 12 concepts, all AAT ids verified against live Getty |
 | Candidates | 215 generated across all 12 concepts |
 | Review page | Built, **not used** — the provisional pass was scripted, not reviewed |
-| Material Midrash site | **Reimagined as a world-led research museum**: 42 static routes. The homepage and primary nav lead with textual worlds. The Bavli world is a populated **research notebook** that now leads with an **Approved pairings section (13 cards: 5 contextual, 8 parallel)** compiled from the review JSON by `pipeline world-build` into `site/src/data/world-pairings.json`, followed by 20 explicitly unapproved research questions and 2 collection gaps, plus the complete material-family ledger and object/corpus join. Meiri and Rambam remain prospectuses; the six earlier exhibitions remain secondary object studies alongside 10 object and 9 text records. |
-| World-first discovery | **v7, 2026-08-03.** 66 objects, **438 candidates**; 38 objects have a Bavli-region findspot, 0 `elsewhere`. Ten fixes in: Met ordinal-century date repair, prefix-anchored term matching, iconography-after-colon exclusion, (title+medium) diversity keying, colophon filter, findspot specificity, sticky reviewed pairings, config `exclude_terms`, and the **generic-term purge** (bare `stand`, `clay`, `pin`). Queue `babylonian-talmud-pilot.json`; report `-report.md`. v1-v6 archived alongside; config backup `babylonian-talmud.json.pre-generic-term-purge`. |
+| Material Midrash site | **World-led research museum, 67 static routes.** The Bavli page leads with 13 approved pairings (5 contextual, 8 parallel) and keeps the remaining notebook questions explicitly unapproved. The Rambam page leads with **6 approved documentary pairings**, then clearly separates its unapproved research notebook. Meiri remains a prospectus. The earlier six object studies remain secondary; approved Bavli pairings also have first-class Object and Text records. |
+| World-first discovery | **v8 closed, 2026-08-24.** Current Bavli queue: **430/430 adjudicated — 21 shortlisted · 2 held · 407 rejected**. All 22 prior non-reject decisions survived the carry-forward with identical ids, and all 13 approvals were byte-identical. Do not rerun discovery until genuinely new dated objects land; the carry-forward proof is load-bearing. |
 | World inventory | **1050 records → 1042 catalog groups** (was 724 → 716) after the Met date repair. 225 Bavli-region, 477 Iranian plateau, 172 ambiguous, 160 unknown. Includes the **four Met incantation bowls** the date bug had hidden. Archived: `-inventory-v1-archived.json`, `-inventory-report-v1-archived.md`. **2026-08-23: sub-family refinement added** (`world_inventory.classify_subfamily`, table-driven) — 253 of 1042 groups now carry a `sub_family` (jewelry→ring/earring/bracelet/…, architecture→brick/window/pipe/stucco-relief/…); parent families and all place data byte-identical to before (verified by full diff against `-inventory-v2-pre-subfamily-archived.*`). Offline regen caveat below. |
-| Rambam world | **Census stood up 2026-08-23 (ox-alpha); place-evidence tier landed 2026-08-24.** `data/worlds/rambam.json` validates clean; live `world-inventory` run produced **473 records → 449 catalog groups**, 445 image-ready, all public-domain. Perimeter scope now labeled **`in_perimeter`** (140 = all Egypt, incl. **105 Met glass coin weights** recovered by title-proxy terms); **99 groups moved unknown→`culture_derived_place` weak tier (87 Egypt)** via dynastic culture strings, unknown 270→171; Iranian inkwells/Qasr-i Abu Nasr correctly excluded. Pre-change artifacts archived as `rambam-inventory-v1-pre-placetier-archived.{json,md}` (the archived report holds the full 2026-08-23 Editor's audit; the current report carries a 2026-08-24 addendum). Lexemes are MEASURED (see config notes); no discovery has run. |
+| Rambam world | **Census, discovery, and review complete for the current collection.** Inventory: 473 records → 449 catalog groups, 445 image-ready, all public-domain; 99 groups gained the conservative `culture_derived_place` tier. Discovery produced **321 candidates, all adjudicated — 5 shortlisted · 1 held · 315 rejected**. No object–passage pairing is approved yet, but **6 separately approved documentary pairings** are live in the build and lead the page. |
 | Image-rights policy | **Tiered and build-enforced.** Public-domain, attribution, noncommercial, and research-only are distinct. The default site build is explicitly noncommercial; attributed images require a credit line and museum record URL; stricter commercial or public-domain-only builds reject incompatible approved images. British Museum image records use CC BY-NC-SA 4.0 + `© The Trustees of the British Museum`. |
-| Bavli review | **COMPLETE for the current queue: 438/438 adjudicated — 20 shortlisted · 2 held · 416 rejected.** 5 leads `contextual`, 15 `parallel`, 0 `direct`. Five works read with page-level citations (Azarpay 2001, Brunner 1978, Shaked/Ford/Bhayro 2013, Naveh & Shaked, Bohak); a 2026-08-23 open-access pass added Ehsani-Chombeli 2025 (verifies גושפנקא), Minov 2021, Kossowska-Janik 2016 and Bivar. **EDITORIAL DECISION MADE 2026-08-23 under Sam's delegation: 13 approved** — recorded per-decision in the review JSON and narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
+| Bavli review | **COMPLETE for v8: 430/430 adjudicated — 21 shortlisted · 2 held · 407 rejected.** The 2026-08-23 editorial decision approves 13 (5 contextual, 8 parallel); the defense pass recommended zero revocations and corrected two citations. Decisions live per-entry in the review JSON and are narrated in `docs/decisions/2026-08-23-bavli-editorial-decisions.md`. |
 | Corpus-side lexical inventory | **Built and measured.** 122 candidate Bavli terms searched across 11 families with the pipeline's own exact-search method, then classified by reading matched forms in context: 37 strong · 31 usable · 8 review-only · 3 relocate · 12 weak · 15 homograph rejects · 16 zero. A second run added 32 more terms (145 total) and **corrected two published findings** — games and images-sculpture were both reported empty and both have terms. Joined per-family to the object inventory. Outputs: `data/worlds/babylonian-talmud-lexical-inventory.json` and `-lexical-inventory-report.md`. **The measured lexemes are now wired into the world config and the discovery run.** |
 | Social preview | Bespoke `site/public/og.png` generated and wired into metadata; set `SITE_URL` during deployment for absolute canonical/social URLs. |
-| Curation | **Provisional only — 10 pairings picked by Claude. Redo this.** |
+| Concept curation | **Reviewed 2026-08-23.** All 10 earlier concept pairings were rechecked and retained as honest `parallel` object studies; see `docs/decisions/2026-08-23-concept-pairing-review.md`. |
 | Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
 | Bridge Path B | **Built and tested 2026-08-23**: OpenAlex client, OpenAlex→Unpaywall OA resolution (returns `None` for pre-DOI works by design), gazetteer-vs-text entity prospecting (always emits `promoted: False` — promotion is human-only), append-only JSONL coverage log with an honest `verdict()` that recommends deleting Path B at ≥50 runs with <2% promotion rate. CLI: `bridge prospect --ref` / `bridge report`. First real smoke run: 5 candidates for Bava Kamma 117a, all irrelevant — **0% promotion recorded honestly**. Gazetteer is a module constant in `prospect.py`, not `data/gazetteer.json`. |
-| Deployment | **CI ready, awaiting first push.** `.github/workflows/deploy.yml` builds the site on every push to `main` (computing `SITE_URL`/`BASE_PATH` from the repo name) and deploys via GitHub Pages, enabling Pages itself on first run. The site is now **base-path-aware**: a `withBase()` helper (`site/src/lib/base.js`) prefixes every internal link and the og-image fallback; `astro.config.mjs` reads `SITE_URL` + `BASE_PATH`. Both build modes verified locally (root-relative unchanged; subpath build has 0 un-prefixed or broken internal anchors across all 42 pages). One-time setup is two commands in README; no gh CLI on this machine, so an agent cannot create the repo. |
+| Deployment | **Pre-deployment audit passed 2026-08-24; awaiting GitHub authentication.** Astro upgraded 4.16 → 7.2.5, npm audit is 0, both workflows use Node 22.12, and the weekly refresh now has the `contents: write` permission it needs. Full verification: 414 tests; root and GitHub subpath builds each produce 67 pages; 1,123 internal references have 0 broken/unprefixed targets; 67 canonicals and 66 sitemap URLs (404 excluded). The intended `berkovitzsam-arch/material-midrash` repository does not exist; `gh` is installed but its saved token is invalid, and no usable GitHub SSH key is available. |
 
 **Known-stale items: both fixed 2026-08-02 (Claude).** The review ledger now labels its 108 as the
 *first* queue, states the current queue's size/families/objects/Bavli-region count beside it as
@@ -83,10 +85,9 @@ explicitly unreviewed, and renders `review.revisionNote`. All of it is derived f
 build time via `bavli-research.js` (`research.currentQueue`) — no count is typed into a component.
 
 **Pending Sam actions:**
-- **Choose a deployment target** — the only remaining gate between the 13 approved pairings
-  and the public. Sites publishing is disabled on this workspace (attempted 2026-08-01).
-- **Redo the provisional concept curation** in `review/index.html`; the ten old
-  Claude-selected pairings still render as secondary object studies.
+- **Reauthenticate GitHub** so the intended public repository
+  `berkovitzsam-arch/material-midrash` can be created and pushed. This is the only launch
+  blocker after the 2026-08-24 audit.
 - **Request PDFs of Shaked 1994 ("Items of Dress… Iranian Loanwords in Jewish Babylonian
   Aramaic," *Irano-Judaica* III, pp. 106–115) and Gignoux & Gyselen 1989** — these are now
   the top scholarly asks: five leads rest on Middle Persian words (kamar, zarda, sanvarta,
@@ -185,6 +186,12 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
 - **Deployed builds need `SITE_URL`.** Without it the static build intentionally omits
   canonical URLs and uses a root-relative social-image path rather than writing localhost
   into metadata.
+- **The site build now requires Node 22.12 or newer.** Astro 7 dropped Node 20; both GitHub
+  workflows are pinned to `22.12.0`. Do not downgrade Astro to 4.x: the 2026-08-24 launch
+  audit found six published advisories in that dependency tree, including five high-severity.
+- **GitHub authentication is the current deployment landmine.** `gh` is installed, but the
+  saved token for `berkovitzsam-arch` is invalid. Standard SSH is blocked on this network and
+  the HTTPS SSH endpoint finds no usable key. Reauthenticate `gh`; do not keep retrying SSH.
 - **Public Explore is curated-only, not a live API search.** Its 25 records come entirely
   from approved content in `site/src/data/pairings.json`: 6 exhibitions, 10 objects, and
   9 texts. Never mix `data/candidates.json` into this surface without review.
@@ -2001,3 +2008,35 @@ this compile (cache-miss fallback) — disclosed in payload AND on the page; an 
 
 **Follow-ups flagged:** IIIF thumbnail derivation for document cards; documentary records into Explore;
 passage re-fetch upgrade; Sam's remaining actions are now just TWO: push to deploy, Humboldt brick date.
+
+### 2026-08-24 — Pre-deployment audit and launch hardening (Codex)
+
+Audited the full post-`addd09b` change set (89 files, including Rambam discovery/review,
+Geniza documentary publication, place tiers, registrar CI, and the 67-route site) before
+the first public push. Publication boundaries remain intact: 13 approved Bavli pairings
+and 6 approved documentary pairings are public-build inputs; Rambam object questions and
+the remaining Bavli notebook questions stay explicitly unapproved. Browser QA confirmed
+the world-led homepage and the Rambam page's six documentary cards above the unapproved
+notebook. The stale Rambam world-card label was changed from "research notebook,
+unapproved" to "documentary evidence on view" so it no longer contradicts the approved
+documentary section.
+
+The dependency audit found six advisories in Astro 4.16's tree (five high). Astro was
+upgraded to 7.2.5, the transitive `js-yaml` fix was applied, and both workflows were moved
+to Node 22.12. The weekly refresh workflow also lacked the `contents: write` permission
+required by its own commit/push step; that permission is now explicit.
+
+**Verification:** `.venv/bin/python -m pytest pipeline` → **414 passed**; `npm ci` and plain
+build → **67 pages**; GitHub subpath build → **67 pages** and 66 sitemap URLs; custom static
+check → **1,123 internal references, 0 broken or unprefixed**; 67 canonical tags with the
+noindex 404 excluded from the sitemap; `npm audit --omit=dev` → **0 vulnerabilities**;
+`git diff --check` clean. Local browser QA loaded page structure and navigation and verified
+all six documentary cards. External museum images did not load in the sandboxed browser,
+so this session did not repeat the registrar's live image audit; the committed registrar
+report remains the relevant evidence and its two known dead images are not public.
+
+**Not deployed:** the intended public repository `berkovitzsam-arch/material-midrash` does
+not exist. The installed GitHub CLI's saved token is invalid; port 22 is blocked and the
+SSH-over-443 endpoint has no authorized key. Next agent should reauthenticate `gh`, create
+the repository, push this exact audited commit, watch both GitHub Actions jobs, verify the
+live URL, then update this handoff. Do not retry SSH or repeat the dependency/anchor audit.
