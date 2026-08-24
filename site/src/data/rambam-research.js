@@ -1,10 +1,14 @@
 import inventory from '../../../data/worlds/rambam-inventory.json';
 import review from '../../../data/worlds/rambam-review.json';
 import pilot from '../../../data/worlds/rambam-pilot.json';
+import documentaryPairings from './documentary-pairings.json';
 
-// The Rambam world has no lexical-inventory JSON and no editorial-decision
-// layer yet (see rambam-review-report.md §9), so this module derives only from
-// inventory + pilot + review. It adds no pairing and approves nothing.
+// The Rambam world has no lexical-inventory JSON and no approved object–
+// passage pairings yet (see rambam-review-report.md §9), so this module
+// derives only from inventory + pilot + review, plus the documentary tier:
+// `documentary-pairings.json` is compiled by `pipeline geniza-build` from
+// editorial_decision == "approved" in scribal-family.json and is gated,
+// verified output — not research questions. Nothing here approves anything else.
 
 const objectByKey = new Map();
 for (const object of inventory.objects) {
@@ -68,13 +72,48 @@ function researchLead(decision) {
   };
 }
 
+// Documentary evidence: compiled by `pipeline geniza-build` from the
+// scribal-family editorial decisions. Every document below carries a
+// verbatim assertion, a verified rights note, and a Sefaria passage ref.
+export const rambamDocumentary = {
+  family: documentaryPairings.family,
+  world: documentaryPairings.world,
+  publicationMode: documentaryPairings.publication_mode,
+  decidedAt: documentaryPairings.decided_at,
+  decidedBy: documentaryPairings.decided_by,
+  ruling: documentaryPairings.ruling,
+  passageVerification: documentaryPairings.passage_verification,
+  documents: (documentaryPairings.documents ?? []).map((doc) => ({
+    id: doc.id,
+    pgpid: doc.pgpid,
+    shelfmark: doc.shelfmark,
+    library: doc.library,
+    documentType: doc.document_type,
+    dateDisplay: doc.date_display,
+    descriptionExcerpt: doc.description_excerpt,
+    imageUrl: doc.image_url,
+    manifestUrl: doc.manifest_url,
+    pageUrl: doc.page_url,
+    rightsLabel: doc.rights_label,
+    rightsUrl: doc.rights_url,
+    creditLine: doc.credit_line,
+    linkType: doc.link_type,
+    assertion: doc.assertion,
+    passageRef: doc.proposed_passage_ref,
+    sefariaUrl: sefariaUrl(doc.proposed_passage_ref),
+  })),
+};
+
 export const rambamResearch = {
   generatedAt: inventory.generated_at,
   reviewedAt: review.reviewed_at,
-  // No approved pairings exist for this world. The field stays null so any
-  // future component fails loud rather than silently rendering an empty set.
+  // No approved object–passage pairings exist for this world. The field stays
+  // null so any future component fails loud rather than silently rendering an
+  // empty set. Documentary evidence is separate: see rambamDocumentary.
   approvedPairings: [],
   approvedDecision: null,
+  // Documentary evidence (top billing) — compiled by `pipeline geniza-build`.
+  documentary: rambamDocumentary,
   inventory: {
     stats: inventory.stats,
     families: inventory.families,

@@ -38,6 +38,10 @@ WORLDS_DIR = DATA_DIR / "worlds"
 GENIZA_DIR = DATA_DIR / "geniza"
 GENIZA_STORE_PATH = GENIZA_DIR / "pgp-documents.json"
 GENIZA_REPORT_PATH = GENIZA_DIR / "pgp-report.md"
+GENIZA_FAMILY_PATH = GENIZA_DIR / "scribal-family.json"
+SITE_DOCUMENTARY_PAIRINGS_PATH = (
+    REPO_ROOT / "site" / "src" / "data" / "documentary-pairings.json"
+)
 
 
 def _ingest_met(conn) -> int:
@@ -469,6 +473,62 @@ def cmd_geniza_report(args) -> int:
     return 0
 
 
+def cmd_geniza_build(args) -> int:
+    """Compile approved documentary documents into site data. Never invents.
+
+    Passage refs are verified offline: first against the Sefaria disk cache,
+    then — only if every ref misses the cache — by trusting the family
+    artifact's recorded verified_live flags, which the output states
+    explicitly. Any gate failure aborts the write and lists ALL problems.
+    """
+    from pipeline import documentary_build, world_build
+
+    input_path = Path(args.input) if args.input else GENIZA_FAMILY_PATH
+    if not input_path.exists():
+        print(
+            f"no Geniza family artifact at {input_path}",
+            file=sys.stderr,
+        )
+        return 1
+    family = documentary_build.load_family(input_path)
+
+    refs = sorted({
+        doc["proposed_passage_ref"]
+        for doc in family.get("documents", [])
+        if doc.get("editorial_decision") == "approved"
+           and doc.get("proposed_passage_ref")
+    })
+    passages = None
+    try:
+        passages = world_build.fetch_passages(refs, CACHE_DIR, offline=True)
+    except world_build.OfflineCacheMissError:
+        print(
+            "passage refs not in the Sefaria cache; trusting the artifact's "
+            "verified_live flags (recorded in the output)",
+            file=sys.stderr,
+        )
+
+    try:
+        payload = documentary_build.compile_payload(
+            family,
+            passages_by_ref=passages,
+            publication_mode=args.publication_mode,
+        )
+    except documentary_build.DocumentaryBuildError as exc:
+        print(f"geniza-build refused to compile:\n{exc}", file=sys.stderr)
+        return 1
+
+    SITE_DOCUMENTARY_PAIRINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SITE_DOCUMENTARY_PAIRINGS_PATH.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(
+        f"wrote {len(payload['documents'])} documentary documents "
+        f"({payload['decided_at']}) to {SITE_DOCUMENTARY_PAIRINGS_PATH}"
+    )
+    return 0
+
+
 def cmd_verify_links(args) -> int:
     """Check every external URL the project publishes; write the health report."""
     root = Path(args.repo_root).resolve()
@@ -585,6 +645,22 @@ def main(argv=None) -> int:
         help="report path (default data/geniza/pgp-report.md)",
     )
     geniza_report_cmd.set_defaults(func=cmd_geniza_report)
+
+    geniza_build_cmd = sub.add_parser(
+        "geniza-build",
+        help="compile editorially approved documentary documents into site data",
+    )
+    geniza_build_cmd.add_argument(
+        "--input",
+        help="family artifact path (default data/geniza/scribal-family.json)",
+    )
+    geniza_build_cmd.add_argument(
+        "--publication-mode",
+        choices=["public-domain-only", "commercial", "noncommercial"],
+        default="noncommercial",
+        help="rights ceiling enforced for every published image",
+    )
+    geniza_build_cmd.set_defaults(func=cmd_geniza_build)
 
     verify_cmd = sub.add_parser(
         "verify-links",

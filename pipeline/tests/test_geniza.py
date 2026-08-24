@@ -417,7 +417,7 @@ def test_documentary_claim_requires_a_real_link_shape():
     assert any("image-or-manifest" in problem.lower() for problem in problems)
 
 
-# --- documentary tier spec (design only; not wired) -------------------------
+# --- documentary tier spec ---------------------------------------------------
 
 def test_documentary_tier_is_specified():
     assert geniza.DOCUMENTARY_TIER["name"] == "documentary"
@@ -435,31 +435,51 @@ def test_documentary_tier_is_specified():
     assert "scholarship" in geniza.DOCUMENTARY_TIER["definition"].lower()
 
 
-def test_documentary_tier_is_not_wired_into_claim_gating():
+def test_documentary_is_not_a_static_or_scholarly_link_type():
     from bridge import claims
 
+    # LINK_TYPES itself stays static; acceptance flows through the enabled-tier
+    # gate, and documentary is never a SCHOLARLY link type.
     assert "documentary" not in claims.LINK_TYPES
     assert "documentary" not in claims.SCHOLARLY_LINK_TYPES
-    # validate() still rejects it until the tier is deliberately wired in
-    claim = claims.Claim(
-        claim_id="c1", passage_refs=("Shabbat 61a:16",),
-        assertion="a Geniza letter attests this", link_type="documentary",
-    )
-    problems = claims.validate([claim])
-    assert any("unknown link_type 'documentary'" in p for p in problems)
 
 
-# --- evidence-tier gate (spec only; enabling is a deliberate one-line act) ---
+# --- evidence-tier gate (the documentary ruling is made; it is live) ---------
 
-def test_documentary_tier_is_not_enabled_and_gate_reports_that():
-    assert "documentary" not in geniza.EVIDENCE_TIERS_ENABLED
-    assert geniza.tier_is_enabled("parallel")
+def test_documentary_tier_is_now_enabled():
+    assert "documentary" in geniza.EVIDENCE_TIERS_ENABLED
+    assert geniza.tier_is_enabled("documentary")
+    # flipping the gate must not disturb the existing tiers
+    assert geniza.tier_is_enabled("direct")
     assert geniza.tier_is_enabled("contextual")
-    assert not geniza.tier_is_enabled("documentary"), (
-        "the gate must stay closed until Sam rules on the documentary tier; "
-        "enabling is adding 'documentary' to EVIDENCE_TIERS_ENABLED and "
-        "nothing else"
+    assert geniza.tier_is_enabled("parallel")
+
+
+def test_claim_store_accepts_documentary_claims_while_the_tier_is_enabled():
+    from bridge import claims
+
+    complete = claims.Claim(
+        claim_id="doc-ok",
+        passage_refs=("Mishneh Torah, Gifts to the Poor 8:10",),
+        assertion="A Geniza circular about ransoming captives.",
+        link_type="documentary",
     )
+    assert claims.validate([complete]) == [], (
+        "with the tier enabled, a complete documentary claim must validate"
+    )
+    # documentary is still NOT scholarship: no citation is required or invented
+    assert "documentary" not in claims.SCHOLARLY_LINK_TYPES
+
+
+def test_documentary_contract_still_enforced_per_claim_via_validator():
+    claim = valid_documentary_claim()
+    del claim["passage_refs"]
+    problems = geniza.validate_documentary_claim(claim)
+    assert any("passage_ref" in p for p in problems)
+    claim = valid_documentary_claim()
+    claim["rights_note"] = ""
+    problems = geniza.validate_documentary_claim(claim)
+    assert any("rights note" in p for p in problems)
 
 
 # --- CLI wiring -------------------------------------------------------------
@@ -495,3 +515,50 @@ def test_cli_geniza_report_reads_the_store(monkeypatch, tmp_path):
     assert exit_code == 0
     text = report.read_text(encoding="utf-8")
     assert "10" in text and "Maimonides" in text
+
+def test_cli_geniza_build_compiles_the_real_family(monkeypatch, tmp_path):
+    import json
+    from pathlib import Path as P
+
+    repo = P(__file__).resolve().parents[2]
+    output = tmp_path / "documentary-pairings.json"
+    monkeypatch.setattr(cli, "GENIZA_FAMILY_PATH", repo / "data" / "geniza" / "scribal-family.json")
+    monkeypatch.setattr(cli, "SITE_DOCUMENTARY_PAIRINGS_PATH", output)
+    # offline: the Sefaria cache may or may not hold these refs; either way
+    # the command must succeed by trusting verified_live flags
+    exit_code = cli.main(["geniza-build"])
+    captured = exit_code
+    assert exit_code == 0
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert [doc["pgpid"] for doc in payload["documents"]] == \
+        [900, 11114, 11395, 15830, 32286, 40551]
+
+
+def test_cli_geniza_build_fails_loudly_listing_all_problems(monkeypatch, tmp_path, capsys):
+    import json
+    from pathlib import Path as P
+
+    broken = {
+        "family": "broken", "world": "rambam",
+        "editorial": {"decided_at": "x", "decided_by": "y", "ruling": "z", "assertions": {}},
+        "documents": [
+            {"pgpid": 1, "editorial_decision": "approved",
+             "link_type": "contextual", "manifest_urls": [], "rights": {},
+             "shelfmark": "", "library": [], "proposed_passage_ref": ""},
+            {"pgpid": 2, "editorial_decision": "approved",
+             "link_type": "documentary", "manifest_urls": ["not-a-url"],
+             "rights": {}, "shelfmark": "s", "library": ["JTS"],
+             "proposed_passage_ref": ""},
+        ],
+    }
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(broken), encoding="utf-8")
+    monkeypatch.setattr(cli, "GENIZA_FAMILY_PATH", bad)
+    monkeypatch.setattr(
+        cli, "SITE_DOCUMENTARY_PAIRINGS_PATH", tmp_path / "out.json"
+    )
+    exit_code = cli.main(["geniza-build"])
+    assert exit_code == 1
+    err = capsys.readouterr().err
+    assert "PGPID 1" in err and "PGPID 2" in err
+    assert not (tmp_path / "out.json").exists()

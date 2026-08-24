@@ -13,25 +13,20 @@ LINK_TYPES = frozenset({"direct", "contextual", "parallel"})
 SCHOLARLY_LINK_TYPES = frozenset({"direct", "contextual"})
 PROVENANCE = frozenset({"manual", "resolved", "prospected"})
 
-# SPEC ONLY — NOT YET WIRED INTO PUBLICATION GATING.
+# The `documentary` link-type (see pipeline.geniza.DOCUMENTARY_TIER for the
+# canonical definition). A primary document contemporaneous with or near the
+# text's world attests the object/practice. It ranks strictly below `direct`
+# and is explicitly NOT scholarship: no scholar argues anything, the document
+# itself is the witness. It is therefore never in SCHOLARLY_LINK_TYPES and
+# must never be inflated into `direct`.
 #
-# Proposed FIFTH link-type: `documentary` (see pipeline.geniza.DOCUMENTARY_TIER
-# for the canonical definition). A primary document contemporaneous with or
-# near the text's world attests the object/practice — e.g. a 12th-century
-# Fustat order for a brass inkwell beside Hilkhot Tefillin. It ranks strictly
-# below `direct` and is explicitly NOT scholarship: no scholar argues anything,
-# the document itself is the witness. It therefore cannot be treated as
-# SCHOLARLY_LINK_TYPES and must never be inflated into `direct`.
-#
-# Validation rule when wired in — a `documentary` claim must carry:
-#   1. a document reference (PGPID and/or Geniza shelfmark),
-#   2. an image-or-manifest link (IIIF manifest URL),
-#   3. a rights note (license/holder statement for the cited image).
-# Until deliberately wired, validate() keeps rejecting 'documentary' so no
-# pairing can reach publication carrying it half-specified.
+# Acceptance is gated, not static: validate() admits 'documentary' only while
+# pipeline.geniza.tier_is_enabled('documentary') is true. A documentary claim
+# must additionally pass geniza.validate_documentary_claim (PGPID/shelfmark,
+# image-or-manifest link, verbatim rights note, passage refs).
 DOCUMENTARY_LINK_TYPE_SPEC = {
     "name": "documentary",
-    "status": "not-wired",
+    "status": "enabled-via-tier-gate",
     "rank": "below direct",
 }
 
@@ -65,17 +60,27 @@ def load(path: Path) -> list[Claim]:
     ]
 
 
+def allowed_link_types() -> frozenset:
+    """LINK_TYPES plus any evidence tier deliberately enabled in the gate."""
+    from pipeline.geniza import tier_is_enabled
+
+    if tier_is_enabled("documentary"):
+        return LINK_TYPES | {"documentary"}
+    return LINK_TYPES
+
+
 def validate(items: list[Claim]) -> list[str]:
     """Human-readable problems; empty list means the store is sound."""
     problems: list[str] = []
     seen: set[str] = set()
+    link_types = allowed_link_types()
 
     for claim in items:
         if claim.claim_id in seen:
             problems.append(f"duplicate claim_id: {claim.claim_id}")
         seen.add(claim.claim_id)
 
-        if claim.link_type not in LINK_TYPES:
+        if claim.link_type not in link_types:
             problems.append(
                 f"{claim.claim_id}: unknown link_type '{claim.link_type}'"
             )

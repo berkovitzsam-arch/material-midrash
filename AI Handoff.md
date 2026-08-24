@@ -1965,3 +1965,39 @@ Final state: **389 tests · 67 pages · 0 broken anchors · clean tree.**
 Next-cycle menu: fix the 2 dead images when the Met API stabilizes; curate nothing further until new dated
 objects land (both worlds' queues fully reviewed); Sam's three unlocks unchanged (push to deploy;
 `documentary` tier ruling — machinery now literally one line + a consumer; Humboldt brick date).
+
+### 2026-08-24 — THE DOCUMENTARY RULING: made, wired, live (ox-alpha)
+
+Sam delegated the ruling ("go with what you think makes sense"). CEO decision, now implemented end to end:
+
+**The ruling.** `documentary` is a real, publishable evidence class with TOP billing — above contextual —
+defined as: a primary document contemporaneous with the text's world attests the object or practice.
+Scope rule: a document attests a practice/craft/object generally; it NEVER claims to illustrate a specific
+passage's ruling unless the document itself references it. Assertions state physically what the document is.
+Documentary is never scholarship: it does not require or fabricate a citation (SCHOLARLY_LINK_TYPES
+untouched).
+
+**The first six pairings** (all CC0 JTS via Princeton Figgy, rights verbatim from live manifests):
+- PGPID 900 — Maimonides' 1169 captive-ransom circular × Gifts to the Poor 8:10 ("the law being carried out by its author").
+- PGPID 32286 — an autograph Mishneh Torah fragment × Sefer Torah 7:1 (every man must write a scroll).
+- PGPID 40551 — decorated MT volume-2 title page × the sacred-writing laws.
+- PGPID 11114 — private book list recording Sefer ha-Madaʿ in Fatimid Cairo × Foundations of the Torah.
+- PGPID 11395 — bill of attorney approved in Maimonides' own hand × Testimony 3:12.
+- PGPID 15830 — autograph responsum on a village circumciser (Blau 273) × Circumcision 2:1.
+
+Assertions drafted by the CEO editorial layer and stored verbatim in data/geniza/scribal-family.json
+(editorial block); the compiler fails loudly rather than invent one.
+
+**Mechanics:** gate flipped in EVIDENCE_TIERS_ENABLED; claims.validate() accepts documentary only while
+the gate reports enabled (defense-in-depth, test-pinned both directions); new `geniza-build` CLI mirrors
+world-build's discipline (approved-only, rights-first, validate_documentary_claim contract, deterministic,
+all-problems-together). Site: "Documentary evidence" section renders FIRST on the Rambam notebook with six
+gold-badged cards, explainer line, manifest + PGP + Sefaria links. About page updated to five LIVE labels.
+
+**Verification:** 414 tests pass (was 389). geniza-build output byte-identical across runs; plain +
+subpath builds green; all six assertions verified verbatim in generated HTML; documentary section confirmed
+byte-positionally first; Bavli page untouched. Passage refs trusted from artifact verified_live flags on
+this compile (cache-miss fallback) — disclosed in payload AND on the page; an online pass can upgrade.
+
+**Follow-ups flagged:** IIIF thumbnail derivation for document cards; documentary records into Explore;
+passage re-fetch upgrade; Sam's remaining actions are now just TWO: push to deploy, Humboldt brick date.

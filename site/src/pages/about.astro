@@ -17,6 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="evidence-key">
     <div><p class="eyebrow">How to read a connection</p><h2>Every claim carries a label.</h2></div>
     <dl>
+      <div><dt><span class="evidence-dot"></span>Primary document</dt><dd>A surviving primary document contemporaneous with the text's world attests the object, practice, or craft itself. Stronger than commentary, and labeled as what it is.</dd></div>
       <div><dt><span class="evidence-dot"></span>Visual parallel</dt><dd>The object and text are placed together for comparison. No scholar has claimed a link between them. Cited by passage reference and museum record alone.</dd></div>
       <div><dt><span class="evidence-dot context"></span>Scholarly context</dt><dd>A named scholar connects the passage to this kind of object, material, place, or practice. Requires a page-level citation to that work.</dd></div>
       <div><dt><span class="evidence-dot direct"></span>Direct scholarly link</dt><dd>A named scholar discusses the passage and the specific object, or a clearly defined group containing it. The rarest label; it requires citations covering both halves of the claim.</dd></div>
@@ -24,17 +25,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
   <section class="source-note status-note">
     <p class="eyebrow">The full ledger</p>
-    <p>Beyond the three public evidence labels, the project recognizes two internal states you may encounter on research pages:</p>
+    <p>Beyond the public evidence labels above, the project recognizes internal states you may encounter on research pages:</p>
     <table class="status-table">
       <tbody>
+        <tr><th scope="row"><span class="evidence-dot"></span>Documentary</th><td>A primary document contemporaneous with (or near) the text's world — the Cairo Geniza above all — attests an object, practice, or craft beside a passage. Scope rule: it never claims to illustrate a specific passage's ruling unless the document itself references it; assertions state what the document physically is. Live on the Maimonides world page, compiled through the same rights-and-verification build gate.</td></tr>
         <tr><th scope="row"><span class="evidence-dot"></span>Parallel</th><td>Side-by-side comparison only; no scholarly link claimed. Passage and object citations only.</td></tr>
         <tr><th scope="row"><span class="evidence-dot context"></span>Contextual</th><td>A named scholar ties the passage to this type of thing. Page-level citation required.</td></tr>
         <tr><th scope="row"><span class="evidence-dot direct"></span>Direct</th><td>A named scholar treats this passage and this specific object together. Both citations required; rarest.</td></tr>
-        <tr><th scope="row">Documentary</th><td>Evidence from documents themselves (the Cairo Geniza above all). A planned evidence class — not yet wired into the pipeline.</td></tr>
         <tr><th scope="row">Research question / hold</th><td>An unreviewed lead. Published as a question, labelled as such, never counted as a pairing or collection record.</td></tr>
       </tbody>
     </table>
-    <p>This ordering is deliberate: unreviewed questions publish <em>as questions</em>. The research notebooks on each world's page show leads, gaps, and holds in their raw state — they are not curated pairings, and they never mix into Explore or the collection records. A documentary track, beginning with Geniza material, is the planned next evidence class; nothing from it is wired in yet.</p>
+    <p>This ordering is deliberate: unreviewed questions publish <em>as questions</em>. The research notebooks on each world's page show leads, gaps, and holds in their raw state — they are not curated pairings, and they never mix into Explore or the collection records. Documentary evidence is live on the Maimonides world page; it does not yet appear in Explore.</p>
     <p>Current collection partners represented in the public museum include The Metropolitan Museum of Art, Cleveland Museum of Art, and Europeana. The underlying research pipeline also searches the Art Institute of Chicago and can ingest British Museum collection exports with their required noncommercial image attribution.</p>
     <p>Material Midrash is a non-commercial project. Sefaria text licenses are shown with each passage.</p>
   </section>

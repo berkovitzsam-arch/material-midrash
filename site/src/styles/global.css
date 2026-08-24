@@ -90,7 +90,9 @@ h3 { font-size: 1.5rem; }
 
 .evidence-badge { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font: 600 .7rem/1.2 'Work Sans', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
 .evidence-badge.compact { font-size: .64rem; }
+.evidence-documentary { color: var(--gold); }
 .evidence-dot { flex: 0 0 auto; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #d4ad4c20; }
+.evidence-documentary .evidence-dot { background: var(--gold); box-shadow: 0 0 0 3px #d4ad4c4d, 0 0 0 1.5px var(--gold); }
 .evidence-contextual .evidence-dot, .evidence-dot.context { background: var(--sage); box-shadow: 0 0 0 3px #90a08a20; }
 .evidence-direct .evidence-dot, .evidence-dot.direct { background: var(--blue); box-shadow: 0 0 0 3px #89a6b420; }
 
@@ -492,6 +494,23 @@ h3 { font-size: 1.5rem; }
 .approved-citations ol { margin: .8rem 0 0; padding-left: 1.2rem; }
 .approved-citations li { margin-top: .9rem; color: var(--muted); font-size: .85rem; }
 
+.documentary-evidence { padding: 9rem max(2rem, calc((100vw - var(--max)) / 2 + 2rem)); border-top: 4px solid var(--gold); border-bottom: 1px solid var(--gold-soft); background: #d4ad4c0d; }
+.documentary-evidence > header { display: grid; grid-template-columns: .6fr 1.4fr; gap: 2rem; margin-bottom: 6rem; }
+.documentary-evidence > header .eyebrow { grid-column: 1 / -1; color: var(--gold); }
+.documentary-evidence > header h2 { max-width: 14ch; }
+.documentary-explainer { font-size: 1.2rem; }
+.documentary-evidence > header > p:last-child { max-width: 46rem; color: var(--muted); }
+.documentary-list { display: grid; gap: 7rem; }
+.doc-card { display: grid; grid-template-columns: minmax(18rem, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 6vw, 6rem); padding-top: 2rem; border-top: 3px solid var(--gold); }
+.doc-plate { position: relative; min-height: 27rem; display: grid; place-items: center; padding: 1.5rem; background: #080706; }
+.doc-plate img { width: 100%; height: 100%; object-fit: contain; }
+.doc-plate-noimage { display: grid; gap: .7rem; text-align: center; color: var(--faint); font: .68rem/1.5 'Work Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.doc-plate-noimage strong { color: var(--gold); font-size: 1rem; letter-spacing: .04em; }
+.doc-plate > span { position: absolute; top: 1rem; left: 1rem; color: var(--gold); font: 600 .65rem 'Work Sans', sans-serif; }
+.doc-copy h3 { max-width: 20ch; margin: 1.5rem 0 .5rem; font-size: clamp(1.8rem, 3.4vw, 3rem); }
+.doc-copy h3 i { color: var(--faint); font-weight: 400; }
+.documentary-verification { margin: 5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--faint); font: .68rem 'Work Sans', sans-serif; letter-spacing: .03em; }
+
 .corpus-join { padding: 9rem max(2rem, calc((100vw - var(--max)) / 2 + 2rem)); }
 .corpus-join > header { display: grid; grid-template-columns: .6fr 1.4fr; gap: 2rem; }
 .corpus-join > header .eyebrow { grid-column: 1 / -1; }
@@ -593,9 +612,10 @@ h3 { font-size: 1.5rem; }
   .geography-grid article:not(:nth-child(3n + 1)) { border-left: 0; }
   .geography-grid article:nth-child(even) { border-left: 1px solid var(--line); }
   .research-question-card { grid-template-columns: 1fr; }
-  .approved-card { grid-template-columns: 1fr; }
+  .approved-card, .doc-card { grid-template-columns: 1fr; }
   .approved-image { min-height: 34rem; }
-  .approved-pairings > header { grid-template-columns: 1fr; }
+  .doc-plate { min-height: 22rem; }
+  .approved-pairings > header, .documentary-evidence > header { grid-template-columns: 1fr; }
   .research-question-image { min-height: 34rem; }
 }
 
@@ -637,7 +657,7 @@ h3 { font-size: 1.5rem; }
   .inventory-results, .review-ledger { padding: 6rem 1.25rem; }
   .inventory-results dl, .review-ledger dl { grid-template-columns: 1fr; }
   .inventory-results dl > div:nth-child(even), .review-ledger dl > div + div { border-left: 0; }
-  .geography-ledger, .research-notebook, .approved-pairings { padding: 6rem 1.25rem; }
+  .geography-ledger, .research-notebook, .approved-pairings, .documentary-evidence { padding: 6rem 1.25rem; }
   .geography-grid { grid-template-columns: 1fr; }
   .geography-grid article, .geography-grid article:nth-child(even) { min-height: 0; padding: 1.5rem 0; border-left: 0; }
   .research-question-list { gap: 5rem; }

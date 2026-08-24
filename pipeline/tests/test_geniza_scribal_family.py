@@ -2,9 +2,8 @@
 
 The prototype family artifact is hand-curated but must stay mechanically
 honest: every entry resolves against the committed Geniza store, every entry
-passes the documentary-claim validator (the machinery is complete even though
-the tier is gated), and NOTHING in it may publish while 'documentary' stays
-out of EVIDENCE_TIERS_ENABLED.
+passes the documentary-claim validator (the tier was enabled 2026-08-24), and
+the artifact's own tier-status fields must say so.
 """
 
 import json
@@ -69,16 +68,19 @@ def test_every_entry_passes_the_documentary_claim_validator():
         assert geniza.validate_documentary_claim(claim) == []
 
 
-def test_nothing_here_publishes_the_gate_holds():
+def test_the_gate_is_now_open_and_the_artifact_records_it():
     from bridge import claims
 
-    assert FAMILY["evidence_tier_status"].startswith("documentary tier: NOT ENABLED")
+    assert FAMILY["evidence_tier_status"].startswith("documentary tier: ENABLED")
     for entry in FAMILY["documents"]:
-        assert "NOT ENABLED" in entry["evidence_tier_status"]
-    # and the publication gate itself is still closed
-    assert not geniza.tier_is_enabled("documentary")
+        assert "documentary tier: ENABLED" in entry["evidence_tier_status"]
+        assert "NOT ENABLED" not in entry["evidence_tier_status"]
+    assert geniza.tier_is_enabled("documentary")
+    entry = FAMILY["documents"][0]
     probe = claims.Claim(
-        claim_id="probe", passage_refs=("Mishneh Torah, Gifts to the Poor 8:10",),
+        claim_id="probe", passage_refs=(entry["proposed_passage_ref"],),
         assertion="x", link_type="documentary",
     )
-    assert any("unknown link_type 'documentary'" in p for p in claims.validate([probe]))
+    assert claims.validate([probe]) == [], (
+        "with the tier enabled, the claim store must accept documentary claims"
+    )

@@ -1,0 +1,68 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+
+const { documentary = null } = Astro.props;
+const documents = documentary?.documents ?? [];
+---
+
+{documents.length > 0 && (
+<section class="documentary-evidence" aria-labelledby="documentary-heading">
+  <header>
+    <p class="eyebrow">Documentary evidence — top billing</p>
+    <h2 id="documentary-heading">The documents themselves.</h2>
+    <p class="documentary-explainer">A primary document from Maimonides' own world — stronger than commentary, and labeled as what it is.</p>
+    <p>
+      Each card pairs one surviving Geniza document with a passage from the
+      Mishneh Torah. Under the scope rule, a document attests a practice,
+      craft, or object in the text's world; it never claims to illustrate a
+      specific ruling unless the document itself references it. Assertions are
+      published verbatim from the editorial decision of
+      {documentary.decidedAt}; every image is rights-cleared for this
+      noncommercial build and checked again at compile time.
+    </p>
+  </header>
+  <div class="documentary-list">
+    {documents.map((doc, index) => (
+      <article class="doc-card">
+        <div class="doc-plate">
+          {doc.imageUrl
+            ? <img src={doc.imageUrl} alt={doc.shelfmark} loading="lazy" />
+            : (
+              <div class="doc-plate-noimage">
+                <strong>{doc.shelfmark}</strong>
+                <span>{doc.library}</span>
+                <em>Image viewable via the IIIF manifest below</em>
+              </div>
+            )}
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <small class="research-image-credit">
+            {doc.creditLine} ·
+            {doc.rightsUrl
+              ? <a href={doc.rightsUrl} target="_blank" rel="license noopener">{doc.rightsLabel}</a>
+              : doc.rightsLabel}
+          </small>
+        </div>
+        <div class="doc-copy">
+          <div class="research-question-kicker">
+            <span>PGPID {doc.pgpid} · {doc.documentType}</span>
+            <EvidenceBadge type={doc.linkType} compact />
+          </div>
+          <h3>{doc.shelfmark} <i>beside</i> {doc.passageRef}</h3>
+          <p class="approved-assertion">{doc.assertion}</p>
+          <div class="question-facts">
+            <span>{doc.dateDisplay || 'Undated (derived dating only)'}</span>
+            <span>{doc.library}</span>
+            <span>{doc.documentType}</span>
+          </div>
+          <div class="question-actions">
+            <a href={doc.sefariaUrl} target="_blank" rel="noreferrer">Read the passage on Sefaria ↗</a>
+            <a href={doc.manifestUrl} target="_blank" rel="noreferrer">IIIF manifest ↗</a>
+            <a href={doc.pageUrl} target="_blank" rel="noreferrer">PGP record ↗</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="documentary-verification">{documentary.passageVerification}</p>
+</section>
+)}

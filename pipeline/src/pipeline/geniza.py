@@ -12,19 +12,24 @@ Cambridge T-S material is research-only, JTS-via-Figgy is CC0. See
 docs/research/rambam-world-scoping.md §1.2 for the verified per-holder table.
 Nothing here fetches or republishes images.
 
-Documentary evidence tier (SPEC ONLY — NOT YET WIRED INTO PUBLICATION GATING):
+Documentary evidence tier (ENABLED 2026-08-24):
 
     DOCUMENTARY_TIER defines a fifth link-type class alongside
-    parallel / contextual / direct (and the proposed `documentary` would sit
-    strictly below `direct`, explicitly NOT scholarship). It is recorded here
-    and in bridge.claims' vocabulary as a design decision only; neither
-    claims.validate() nor any build gate accepts it yet.
+    parallel / contextual / direct, sitting strictly below `direct`,
+    explicitly NOT scholarship. It is enabled in EVIDENCE_TIERS_ENABLED and
+    enforced per claim by validate_documentary_claim; the only publication
+    path is the `geniza-build` compiler (pipeline.documentary_build).
 
     Definition: "a primary document contemporaneous with (or near) the text's
     world attests the object/practice" — e.g. a 12th-century Fustat order for
     a brass inkwell beside Hilkhot Tefillin's discussion of writing implements.
 
-    Validation rule when wired in: a `documentary` claim must carry
+    Scope rule (conservative): a document attests a practice, craft, or
+    object in the text's world; it NEVER claims to illustrate a specific
+    passage's ruling unless the document itself references it. Assertions
+    state what the document physically is.
+
+    A `documentary` claim must carry
       1. a document reference (PGPID and/or shelfmark),
       2. an image-or-manifest link (IIIF manifest URL), and
       3. a rights note (license/holder statement for the cited image).
@@ -75,22 +80,20 @@ MAIMONIDES_EVIDENCE_FIELDS = (
 
 # The publication gate for evidence link types. Build/world code consults
 # `tier_is_enabled` before accepting any pairing whose link_type is not in
-# this set; the set below mirrors bridge.claims.LINK_TYPES today.
+# this set; the set mirrors bridge.claims.LINK_TYPES plus any deliberately
+# enabled evidence tier.
 #
-# ENABLING THE DOCUMENTARY TIER LATER IS A ONE-LINE CHANGE: add "documentary"
-# to EVIDENCE_TIERS_ENABLED. That single edit is the whole switch. Everything
-# else is already built and tested: DOCUMENTARY_TIER records the spec,
-# validate_documentary_claim enforces it per claim, and the prototype family
-# artifact (data/geniza/scribal-family.json) already carries per-document
-# rights notes captured verbatim from live IIIF manifests. Until that line
-# changes, claims.validate() rejects 'documentary' (pinned by test), so no
-# pairing carrying it can reach any build or publishing path.
-#
-# Deliberately NOT wired here: no site code, world-build compiler, or CLI
-# command reads geniza.EVIDENCE_TIERS_ENABLED yet. Wiring those consumers in
-# is part of the same future decision, not a prerequisite hidden in this
-# module. Nothing public changes until Sam rules and a consumer lands.
-EVIDENCE_TIERS_ENABLED = frozenset({"direct", "contextual", "parallel"})
+# THE DOCUMENTARY RULING (2026-08-24): documentary is a real, publishable
+# evidence class with TOP billing (above contextual), under a conservative
+# scope rule — a document attests a practice, craft, or object in the text's
+# world; it never claims to illustrate a specific passage's ruling unless the
+# document itself references it; assertions state what the document physically
+# is. Enabling was this edit plus wiring consumers: validate_documentary_claim
+# enforces the per-claim contract, and `pipeline geniza-build` is the only
+# publication path for it.
+EVIDENCE_TIERS_ENABLED = frozenset(
+    {"direct", "contextual", "parallel", "documentary"}
+)
 
 
 def tier_is_enabled(name: str) -> bool:
@@ -188,10 +191,10 @@ def validate_documentary_claim(claim: dict) -> list[str]:
          recorded VERBATIM from the live manifest at capture time, and
       4. passage_refs -- the text side of the pairing.
 
-    This validates the CLAIM'S OWN completeness only. It does NOT publish
-    anything and does not open the gate: bridge.claims.validate() still
-    rejects link_type 'documentary', and the tier stays closed until it is
-    added to EVIDENCE_TIERS_ENABLED (see the gate block above).
+    This validates the CLAIM'S OWN completeness only. It does not fetch
+    anything or compile any pairing: the publication path is
+    `geniza-build`, which additionally enforces the rights tier and passage
+    verification per document.
 
     Returns human-readable problems; empty list means the claim is complete.
     """

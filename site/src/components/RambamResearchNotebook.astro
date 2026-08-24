@@ -1,8 +1,10 @@
 ---
+import DocumentaryEvidence from './DocumentaryEvidence.astro';
 import { rightsName, rightsUrl } from '../lib/exhibitions.js';
 
 const { research } = Astro.props;
 const { coverage, questions, holds } = research.review;
+const documentary = research.documentary;
 const { currentQueue, emptyFamilies, inventory } = research;
 
 const scopeLabels = {
@@ -17,6 +19,8 @@ const scopeLabels = {
 const gapQuestions = questions.filter((lead) =>
   (lead.workingAssertion ?? '').includes('collection-gap'));
 ---
+
+<DocumentaryEvidence documentary={documentary} />
 
 <section class="inventory-results" aria-labelledby="inventory-heading">
   <header>
@@ -103,7 +107,7 @@ const gapQuestions = questions.filter((lead) =>
   <header>
     <p class="eyebrow">Open research notebook — unapproved</p>
     <h2 id="questions-heading">Publish the question. Preserve the doubt.</h2>
-    <p>These are the reviewer’s shortlisted comparisons. Each card states what is being tested and what remains unresolved. Two are labelled <em>contextual</em>: published scholarship—read in full, cited below the card—connects the passage to this kind of object, though no source read discusses the passage itself. Three are <em>parallel</em>: careful comparisons that no scholar has asserted. None of these cards has been approved; no editorial decision exists yet for this world.</p>
+    <p>These are the reviewer’s shortlisted comparisons. Each card states what is being tested and what remains unresolved. Two are labelled <em>contextual</em>: published scholarship—read in full, cited below the card—connects the passage to this kind of object, though no source read discusses the passage itself. Three are <em>parallel</em>: careful comparisons that no scholar has asserted. None of these cards has been approved; no editorial decision exists yet for any object–passage pairing in this world.</p>
   </header>
   <div class="research-question-list">
     {questions.map((lead, index) => (
@@ -213,5 +217,5 @@ const gapQuestions = questions.filter((lead) =>
 
 <aside class="research-disclosure">
   <p class="eyebrow">What this page is—and is not</p>
-  <p>The census is live museum metadata. Every card above is an explicitly unapproved research question: there is no editorial-decision layer for this world yet, so nothing here is a pairing, nothing enters the curated object or text collections, and none of it appears in Explore. Citations are reproduced as the reviewer recorded them; Khamis 2014 establishes the object class and function but does not discuss Mishneh Torah, which is exactly why those leads stop at <em>contextual</em>. No pairing anywhere on this site derives from this page.</p>
+  <p>The census is live museum metadata. The documentary-evidence section at the top of this page is different: those documents carry a real editorial decision and were compiled through a rights-and-verification build gate. Everything below it is still an explicitly unapproved research question — no object–passage pairing has been approved for this world, so none enters the curated object or text collections or Explore. Citations are reproduced as the reviewer recorded them; Khamis 2014 establishes the object class and function but does not discuss Mishneh Torah, which is exactly why those leads stop at <em>contextual</em>.</p>
 </aside>
