@@ -77,7 +77,7 @@ venv.
 | Concept curation | **Reviewed 2026-08-23.** All 10 earlier concept pairings were rechecked and retained as honest `parallel` object studies; see `docs/decisions/2026-08-23-concept-pairing-review.md`. |
 | Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
 | Bridge Path B | **Built and tested 2026-08-23**: OpenAlex client, OpenAlex→Unpaywall OA resolution (returns `None` for pre-DOI works by design), gazetteer-vs-text entity prospecting (always emits `promoted: False` — promotion is human-only), append-only JSONL coverage log with an honest `verdict()` that recommends deleting Path B at ≥50 runs with <2% promotion rate. CLI: `bridge prospect --ref` / `bridge report`. First real smoke run: 5 candidates for Bava Kamma 117a, all irrelevant — **0% promotion recorded honestly**. Gazetteer is a module constant in `prospect.py`, not `data/gazetteer.json`. |
-| Deployment | **LIVE on GitHub Pages:** `https://berkovitzsam-arch.github.io/material-midrash/` from public repo `berkovitzsam-arch/material-midrash`. First production run succeeded after Pages was explicitly enabled through the GitHub API. Live verification: HTTPS 200, correct canonical/base path and navigation, six Rambam documentary cards ahead of the explicitly unapproved notebook. Pre-launch verification remains: 414 tests; npm audit 0; root/subpath builds 67 pages; 1,123 internal references with 0 broken/unprefixed targets. Official Actions majors were updated after GitHub flagged their old embedded Node 20 runtimes; clean-run verification is the immediate follow-up. |
+| Deployment | **LIVE on GitHub Pages:** `https://berkovitzsam-arch.github.io/material-midrash/` from public repo `berkovitzsam-arch/material-midrash`. First production run succeeded after Pages was explicitly enabled through the GitHub API. Live verification: HTTPS 200, correct canonical/base path and navigation, six Rambam documentary cards ahead of the explicitly unapproved notebook. Pre-launch verification remains: 414 tests; npm audit 0; root/subpath builds 67 pages; 1,123 internal references with 0 broken/unprefixed targets. Official Actions majors were updated after GitHub flagged their old embedded Node 20 runtimes; the follow-up build and Pages deploy both passed cleanly. |
 
 **Known-stale items: both fixed 2026-08-02 (Claude).** The review ledger now labels its 108 as the
 *first* queue, states the current queue's size/families/objects/Bavli-region count beside it as
@@ -2039,3 +2039,28 @@ not exist. The installed GitHub CLI's saved token is invalid; port 22 is blocked
 SSH-over-443 endpoint has no authorized key. Next agent should reauthenticate `gh`, create
 the repository, push this exact audited commit, watch both GitHub Actions jobs, verify the
 live URL, then update this handoff. Do not retry SSH or repeat the dependency/anchor audit.
+
+### 2026-08-24 — First public deployment complete (Codex)
+
+Created the public GitHub repository `berkovitzsam-arch/material-midrash`, added it as
+`origin`, and pushed the audited `main` branch. GitHub required a second device approval for
+the `workflow` OAuth scope before it would accept `.github/workflows/*.yml`. The first Pages
+run then failed at `configure-pages` because a repository Actions token could not create the
+Pages site on first use (`Resource not accessible by integration`). Enabled Pages once with
+the authenticated GitHub API (`build_type=workflow`) and reran the exact commit; build and
+deploy both succeeded.
+
+Live URL: `https://berkovitzsam-arch.github.io/material-midrash/`. Verified HTTPS 200,
+canonical `https://berkovitzsam-arch.github.io/material-midrash/`, six main-nav links with no
+unprefixed base-path links, and zero failed images above the homepage fold. On the live Rambam
+page, verified all six documentary cards, documentary-before-notebook ordering, and the
+explicit sentence that everything below remains unapproved. Lazy museum images below the
+fold were not forced to load in this check; the committed registrar report remains their
+live-link evidence.
+
+GitHub's successful first run warned that older official action majors embedded retired
+Node 20. Updated to the then-current official releases: checkout v7, setup-node v7,
+setup-python v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5, and
+upload-artifact v7. Follow-up Actions run `32767262690` passed cleanly: build 18s, deploy 11s,
+no deprecation annotation. Repository source is now ready for normal push-to-deploy operation;
+do not repeat Pages enablement or authentication setup.
