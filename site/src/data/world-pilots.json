@@ -18,5 +18,25 @@
         "unknown": 6
       }
     }
+  },
+  "rambam": {
+    "slug": "rambam",
+    "title": "The Physical World of the Rambam",
+    "generated_at": "2026-08-24T11:30:44.172810+00:00",
+    "status": "Pilot run complete; lexical and curatorial review underway",
+    "stats": {
+      "families": 11,
+      "catalog_objects": 26,
+      "unique_text_refs": 330,
+      "pairing_candidates": 321,
+      "place_scopes": {
+        "culture_derived_place": 7,
+        "elsewhere": 1,
+        "in_perimeter": 8,
+        "iranian_plateau": 7,
+        "other_recorded_place": 2,
+        "unknown": 1
+      }
+    }
   }
 }

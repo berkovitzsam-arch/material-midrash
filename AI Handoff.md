@@ -1894,3 +1894,37 @@ Landed the three defects/next-steps from the Rambam census audit. TDD throughout
 **Untouched by me (pre-existing uncommitted edits seen in git status):** review JSON/report, sitemap.mjs, about.astro, global.css — from earlier sessions; do not mistake them for this work.
 
 **Do not redo:** the culture-string census that calibrated the rules (run before implementation), the or-refinement measurement, the archive/carry-forward dance. **Do not** add dynasties to the table casually — each entry must name where the dynasty ruled, and Sasanian stays out forever.
+
+### 2026-08-24 — Org-chart session: four role-agents, defense pass, place tiers, Rambam pilot born (ox-alpha)
+
+Sam asked for backwards org design → subagent roles. Assigned: Registrar (unlaunched — folded into
+future cycles after the Scholarship Defender and Engineer absorbed the urgent work), **Scholarship
+Defender**, **Data Engineer**, **Product Editor**, plus CEO-run discovery pilot.
+
+- **Defense pass on all 13 approvals: CLEAN.** Zero counter-evidence, zero revocations. Two citation
+  defects caught and corrected in place (Minov is *Entangled Religions* 13(3) 2022, not 12/2021; the
+  CAIS Dēn essay is Gnoli 1993 quoting Bivar, not Bivar). Four genuinely new verified sources (Chaves
+  Yates 2018 on Met Ctesiphon; Connan et al. 1999 via PMC; two Met object records). Nuances recorded
+  without touching decisions: Persian naphtha seeps (Herodotus 6.119) — CEO softened the lamp lead's
+  assertion accordingly — and partage history for Ctesiphon finds. Per-decision `defense_review` fields
+  added; backup archived.
+- **Data engineering:** world-aware place-scope labels (`in_perimeter_scope_label` config key; Bavli
+  default byte-stable, pinned by `test_inventory_byte_stability.py`); new conservative
+  `culture_derived_place` tier — **99 Cleveland groups rescued from `unknown`: 87 weak-Egypt, 8 Syria,
+  2 Spain, 2 Iraq**; Sasanian culture can never derive place (invariant test-pinned); report template
+  parameterized (`culture: Fatimid` renders correctly now). Tests 333 → 343.
+- **Product completeness:** 404 page (noindex, both modes), About page rewritten to the world-first
+  method with a five-row evidence-status table incl. documentary-planned-not-wired, docs/README.md
+  index. Sitemap↔canonical equality held; 404 correctly excluded from sitemap.
+- **Rambam discovery pilot v1 ran live: 321 unreviewed candidates across 11 families** — world #2 now
+  has its own queue and report, explicitly unreviewed, same posture as Bavli v1. The ledger already
+  teaches: scribal-book-culture is the richest family (70 candidates); ritual-objects has strong
+  lexemes but ZERO objects in perimeter (the Bavli's lighting lesson, inverted); house-fittings and
+  medicine are empty on the object side.
+
+Final state: **343 tests · 67 pages · 0 broken anchors · clean tree.** Both worlds' notebooks derive
+everything from artifacts at build time.
+
+Next-cycle menu (CEO's): curate the Rambam 321 (needs its own reviewer prompt variant); Registrar
+role still to stand up as standing link-health CI; Geniza prototype family once Sam rules on
+`documentary`; deployment still two commands away.
