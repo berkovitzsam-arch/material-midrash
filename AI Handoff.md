@@ -77,7 +77,7 @@ venv.
 | Concept curation | **Reviewed 2026-08-23.** All 10 earlier concept pairings were rechecked and retained as honest `parallel` object studies; see `docs/decisions/2026-08-23-concept-pairing-review.md`. |
 | Bridge layer | Vocabulary, normalization, facet search, claim store, Path A CLI built |
 | Bridge Path B | **Built and tested 2026-08-23**: OpenAlex client, OpenAlex→Unpaywall OA resolution (returns `None` for pre-DOI works by design), gazetteer-vs-text entity prospecting (always emits `promoted: False` — promotion is human-only), append-only JSONL coverage log with an honest `verdict()` that recommends deleting Path B at ≥50 runs with <2% promotion rate. CLI: `bridge prospect --ref` / `bridge report`. First real smoke run: 5 candidates for Bava Kamma 117a, all irrelevant — **0% promotion recorded honestly**. Gazetteer is a module constant in `prospect.py`, not `data/gazetteer.json`. |
-| Deployment | **Pre-deployment audit passed 2026-08-24; awaiting GitHub authentication.** Astro upgraded 4.16 → 7.2.5, npm audit is 0, both workflows use Node 22.12, and the weekly refresh now has the `contents: write` permission it needs. Full verification: 414 tests; root and GitHub subpath builds each produce 67 pages; 1,123 internal references have 0 broken/unprefixed targets; 67 canonicals and 66 sitemap URLs (404 excluded). The intended `berkovitzsam-arch/material-midrash` repository does not exist; `gh` is installed but its saved token is invalid, and no usable GitHub SSH key is available. |
+| Deployment | **LIVE on GitHub Pages:** `https://berkovitzsam-arch.github.io/material-midrash/` from public repo `berkovitzsam-arch/material-midrash`. First production run succeeded after Pages was explicitly enabled through the GitHub API. Live verification: HTTPS 200, correct canonical/base path and navigation, six Rambam documentary cards ahead of the explicitly unapproved notebook. Pre-launch verification remains: 414 tests; npm audit 0; root/subpath builds 67 pages; 1,123 internal references with 0 broken/unprefixed targets. Official Actions majors were updated after GitHub flagged their old embedded Node 20 runtimes; clean-run verification is the immediate follow-up. |
 
 **Known-stale items: both fixed 2026-08-02 (Claude).** The review ledger now labels its 108 as the
 *first* queue, states the current queue's size/families/objects/Bavli-region count beside it as
@@ -85,9 +85,6 @@ explicitly unreviewed, and renders `review.revisionNote`. All of it is derived f
 build time via `bavli-research.js` (`research.currentQueue`) — no count is typed into a component.
 
 **Pending Sam actions:**
-- **Reauthenticate GitHub** so the intended public repository
-  `berkovitzsam-arch/material-midrash` can be created and pushed. This is the only launch
-  blocker after the 2026-08-24 audit.
 - **Request PDFs of Shaked 1994 ("Items of Dress… Iranian Loanwords in Jewish Babylonian
   Aramaic," *Irano-Judaica* III, pp. 106–115) and Gignoux & Gyselen 1989** — these are now
   the top scholarly asks: five leads rest on Middle Persian words (kamar, zarda, sanvarta,
@@ -189,9 +186,11 @@ Verified by direct API probe on 2026-07-24. Do not re-derive these.
 - **The site build now requires Node 22.12 or newer.** Astro 7 dropped Node 20; both GitHub
   workflows are pinned to `22.12.0`. Do not downgrade Astro to 4.x: the 2026-08-24 launch
   audit found six published advisories in that dependency tree, including five high-severity.
-- **GitHub authentication is the current deployment landmine.** `gh` is installed, but the
-  saved token for `berkovitzsam-arch` is invalid. Standard SSH is blocked on this network and
-  the HTTPS SSH endpoint finds no usable key. Reauthenticate `gh`; do not keep retrying SSH.
+- **GitHub Pages first-run enablement can fail from Actions.** The initial deploy token could
+  not create the Pages site (`Resource not accessible by integration`); enabling Pages once
+  through the authenticated GitHub API fixed it, and the rerun deployed successfully. `gh`
+  authentication is now restored with `repo` + `workflow` scopes; HTTPS is the working Git
+  transport on this network.
 - **Public Explore is curated-only, not a live API search.** Its 25 records come entirely
   from approved content in `site/src/data/pairings.json`: 6 exhibitions, 10 objects, and
   9 texts. Never mix `data/candidates.json` into this surface without review.
